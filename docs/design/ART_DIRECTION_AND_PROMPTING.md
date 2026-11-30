@@ -77,6 +77,7 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 | **Leopold (`LEOPOLD-05`)** | Ultra-tall, razor-thin, narrow-shouldered, wasp-waisted, stilt-legged **~6–6.5 heads tall** gentleman caricature (`~195–205 px` on stage) with **Kira/Božena-matched comic head scale and sharp, theatrical facial expressions**, waxed upturned mustache, spring-loaded holographic **smart-monocle**, rakishly tilted tall **Sapphire-and-Chrome Opera Top Hat** with glowing Tangerine-Orange hatband, glossy Midnight Cobalt/Royal Sapphire swallowtail fencing coat with Mirror Chrome-Silver armored plastron & bell-guard, Blazing Tangerine-Orange silk cravat/lining, and a whip-bright **Solar Tangerine-to-White-Hot Light-Saber Rapier**; `9:16` tall portrait framing with `~8–10%` headroom above top hat | **Glossy Midnight Cobalt-Blue / Royal Sapphire**, **Mirror Chrome-Silver**, **Blazing Tangerine-Orange** silk accents | **Solar Tangerine-to-White-Hot** light-saber rapier blade & smart-monocle HUD, **Electric Cobalt-Blue** coat bevel reflections | **Blazing Tangerine-Orange** + **Electric Cobalt-Blue** |
 | **Ignác (`IGNAC-04`)** | Stocky, barrel-bellied, Popeye-forearmed **~4.5–4.8 heads tall** strongman caricature wearing an external **Pot-Belly Hearth-Kiln** cast-iron & copper oven cuirass with glowing belly furnace door, tall starched white Baker's Toque with smoking brass chimney-pipe, brass Thermal Kiln-Goggles on collar (flipped down in Surge/Overdrive), glossy Deep Peacock-Teal thermal guild apron, oversized Burnished Copper induction gauntlets, and colossal two-handed **Solar-Kiln Oven Peel**; `9:16` tall portrait framing with `~8–10%` headroom above chimney-pipe | **Glossy Burnished Copper-Bronze**, **Deep Peacock-Teal / Lacquered Turquoise**, **Mirror Chrome** | **Incandescent Furnace-Amber / White-Hot** (belly furnace grate, molten sourdough cannonballs & Peel induction edge), **Electric Turquoise-Mint** (clean-nuclear gauges & locomotive toque steam) | **Electric Turquoise-Mint** + **Molten Furnace-Amber** |
 | **Kuba (`KUBA-02`)** | Scrappy **11-year-old punk kid** (`~4–4.5` heads tall comic kid scale) with giant spiky **Electric-Yellow-to-Hot-Pink mohawk**, forehead goggles, glossy jet-black spiked leather vest, shocking neon-pink plaid shirt, and high-top sneakers surfing a chubby **Hazard Caution-Yellow & Black Checkerboard** **Fat Boy Hover-Rocket** with painted white shark-teeth hinged nosecone, chrome BMX handlebars, and huge translucent **Holo-Beast** jaws; wide `3×2` (`400×400`) cells | **Hazard Caution-Yellow & Black Checkerboard**, **Glossy Jet-Black** leather, **Shocking Neon-Pink**, **Mirror Chrome** | **Electric-Yellow-to-Hot-Pink** mohawk, **Laser-Cyan + Hot-Pink** translucent **Holo-Beasts**, **Turquoise-White** hover thruster plume | **Laser Caution-Yellow** + **Electric Punk-Magenta** |
+| **Captain CleanUp (`CLEANUP-06`)** | Flying, absurdly triangular **~5.5 heads tall** superhero-mascot caricature with giant chiseled chin, **oversized blindingly white perfect teeth** flashing a 4-point *"DING!"* flare, glossy **Electric Soap-Aqua** domino mask, boots & billowing **Microfiber Superhero Cape**, **Glossy Crisp Bleach-White** bodysuit with Bubble-Emblem, oversized **Canary-Chrome** rubber dish-gloves, spray-bottle belt, **Suds-Jet Jetpack** under cape, **Foam-Sprayer** & **Chrome Squeegee-Lance**; wide `3×2` (`400×400`) cells | **Glossy Crisp Bleach-White**, **Electric Soap-Aqua**, **Glossy Canary-Chrome**, **Mirror Chrome** | **Iridescent Pearlescent-Aqua** soap suds & **Suds-Jet** plumes, **Pure-White** 4-point tooth & chest lens flares | **Electric Ice-Aqua** + **Sparkling Lemon-White** |
 | **Mutants** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
 
 ---
@@ -352,4 +353,30 @@ CHARACTER DESIGN (KUBA — WIDE SQUARE/4:3 COMPOSITION):
 LIGHTING & BACKGROUND:
 - Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
 - Tight, crisp dual neon rim lighting hugging the outer ink outlines (no bloated blurry outer halo): Laser Caution-Yellow on the left edge and Electric Punk-Magenta on the right edge, cleanly separating every dark ink outline from the #000000 background.
+```
+
+---
+
+### Ready-to-Run Prompt: Captain CleanUp (`CLEANUP-06`) Stage 1 **Hero Key-Art**
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+
+```text
+Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of CAPTAIN CLEANUP, an over-the-top 90s arcade caricature of a flying, masked, caped superhero who is also a Neo-Prague soap and cleaning-accessories brand mascot.
+
+STYLE & RENDERING (CRITICAL):
+- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Kira Hero Key-Art.
+- Exaggerated 90s superhero caricature proportions (~5.5 heads tall heroic V-taper): impossibly broad triangular chest, tiny waist, giant chiseled chin, and a huge beaming grin of oversized blindingly white perfect teeth with a crisp 4-point comic lens-flare sparkle.
+- Simplified, bold, readable shapes that survive downscaling to combat sprite size.
+- Deep crushed near-black shadow troughs contrasted against razor-sharp glossy bleach-white vinyl, mirror chrome, electric soap-aqua enamel, canary-yellow rubber, and iridescent soap-bubble highlights.
+- Hyper-saturated jewel and neon colors—hilariously earnest, dazzling 90s arcade mascot-superhero attitude.
+
+CHARACTER DESIGN (CAPTAIN CLEANUP — FLYING 9:16 PORTRAIT):
+- Composition: Compose Captain CleanUp hovering heroically mid-air in a dynamic 3/4 flying pose with ~8–10% clean #000000 headroom and full clearance for his billowing cape and soap-bubble jet plumes.
+- Costume & Mascot Gear: Glossy Vibrant Sky-Cerulean / Electric Soap-Aqua domino mask, polished superhero boots, and a giant billowing Microfiber Superhero Cape; Glossy Crisp Bleach-White hero bodysuit with a sparkling Soap-Bubble Emblem on his huge chest; oversized armored Canary-Chrome rubber dish-gloves (with folded cuffs); and a utility belt packed with miniature spray bottles and sponges.
+- External Flight & Weapons: A twin pressurized Suds-Jet Detergent Jetpack strapped under his cape blasting iridescent pearlescent-aqua soap-bubble plumes; holding a Pressurized Foam-Sprayer in one gloved hand and a gleaming Telescopic Chrome Squeegee-Lance in the other.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging his outer ink outlines (no bloated blurry outer halo): Electric Ice-Aqua on the left edge and Sparkling Lemon-White on the right edge, cleanly separating his Bleach-White suit and dark ink outlines from the #000000 background.
 ```

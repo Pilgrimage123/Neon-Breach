@@ -7,7 +7,7 @@ A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pa
 ### Heroes & Loadout
 
 **Hero**:
-A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, or Kuba; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
+A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, Kuba, or Captain CleanUp; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
@@ -129,6 +129,26 @@ _Avoid_: Rocket Block, Wheelie Shield
 **Mega-Megalodon Drop**:
 Kuba's signature Overdrive slamming the big red *"DO NOT PRESS"* button to split the nosecone wide open skyward and launch a colossal Holo-Megalodon across all living Mutants while granting a fresh Shield wheelie.
 _Avoid_: Shark Ultimate, Nuke Drop
+
+**Captain CleanUp**:
+The flying, masked-and-caped Neo-Prague Soap-Makers' Guild mascot Hero (`CLEANUP-06`; Czech: _Kapitán Čistka_) with blindingly oversized perfect teeth who turns `TECH` hazard cleansing into **Spotless Finish** attack surges, shreds Mutant defenses with **Squeaky-Clean Scrub**, and pitches *"ČISTKA ULTRA-SUDS™"* in his victory infomercial.
+_Avoid_: Soap Man, CleanUp-6, Hygiene Operative
+
+**Suds-Jet Jetpack**:
+Captain CleanUp's twin pressurized detergent-bottle flight pack strapped beneath his Microfiber Superhero Cape.
+_Avoid_: Flight Implant, Magic Flight
+
+**Spotless Finish**:
+Captain CleanUp's cleanse-to-power passive scrubbing `Corrode` and purging `Caustic Slag` / `Jammed` hazards on `TECH` Turns, flaring **`Spotless`** to supercharge his next `Attack` whenever he cleanses or remains pristine.
+_Avoid_: Clean Buff, Pure Stack
+
+**Squeaky-Clean Scrub**:
+Captain CleanUp's anti-defense and sweep passive adding bonus `Armor` shred and `Aegis Pip` cracks to `Attack` Turns while triggering a **"Spotless Sweep!"** `Shield` and `Overdrive` burst on defeating a Mutant.
+_Avoid_: Scrub Hit, Kill Polish
+
+**Commercial Break: Ultra-Suds Blast!**:
+Captain CleanUp's signature Overdrive flying superman-dive trailing an Iridescent Soap-Suds Tidal Wave across all living Mutants—stripping `Armor`, cracking `Aegis Pips`, cleansing all Board hazards, and granting a **`Bubble-Shield`**.
+_Avoid_: Soap Ultimate, Suds Wave
 
 **AI Skill Chip**:
 An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.

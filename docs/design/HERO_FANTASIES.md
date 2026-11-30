@@ -73,3 +73,13 @@
   * **Rocket Wheelie (Defensive Overdrive Engine):** Resolving `Defense` pops a reckless hovering rocket wheelie that grants Shield and accelerates Overdrive charge.
   * **External Punk-Rocket Gear & Arcade Gags:** 100% external gear—a decommissioned Nuclear Day Parade rocket casing retrofitted with a hard-light projector and chrome BMX handlebars—with a giant chrome wrench whack in `TECH`, a cartoon **Tailfin Flag** hang on `Hit`, and a **Lawn-Dart Nose-Dive** on `Defeat`.
   * **Overdrive (`Mega-Megalodon Drop`):** Kuba slams the big red *"DO NOT PRESS"* button, splitting the nosecone wide open skyward to launch a skyscraper-sized **Holo-Megalodon** that chomps all Mutants (Armor-piercing damage + Aegis Pip crack + stagger pressure) while launching Kuba into a fresh Shield wheelie.
+
+---
+
+## 8. Captain CleanUp (`CLEANUP-06`, CS: *Kapitán Čistka*) — *Masked Civic Hygiene Mascot*
+* **Core Fantasy:** An over-the-top 90s flying, masked-and-caped Neo-Prague Soap-Makers' Guild mascot with an absurdly huge triangular chest, blindingly oversized perfect teeth, and a live cleaning-product infomercial on victory who treats Dr. Lindqvist's Mutants as *"the worst stubborn stain in municipal history."*
+* **Conceptual Pillars:**
+  * **Spotless Finish (Cleanse-to-Power):** Every `TECH` Turn scrubs `Corrode` and purges `Caustic Slag` / `Jammed` hazards on the Board; cleansing any hazard or staying pristine flares his **`Spotless`** grin, supercharging his next `Attack` with bonus damage and extra Overdrive.
+  * **Squeaky-Clean Scrub (Anti-Defense & Sweep):** `Attack` Turns scrub through Mutant defenses (bonus `Armor` shred + extra `Aegis Pip` crack), and defeating any Mutant triggers a **"Spotless Sweep!"** (`Shield` + `Overdrive` burst).
+  * **External Mascot-Superhero Gear & Infomercial Gags:** 100% external gear—a twin pressurized **Suds-Jet Jetpack** under his billowing **Microfiber Superhero Cape**, oversized Canary-Chrome rubber dish-gloves, **Pressurized Foam-Sprayer**, and **Telescopic Chrome Squeegee-Lance**—plus frantic mid-air chest-scrubbing on `Hit`, a pocket-mirror tooth-sparkle pitch in `TECH`, a cape-tangled bubble crash on `Defeat`, and a live *"ČISTKA ULTRA-SUDS™"* infomercial wiping Mutant slime off the deck on `Victory`.
+  * **Overdrive (`Commercial Break: Ultra-Suds Blast!`):** A heroic flying superman-dive trailing a colossal **Iridescent Soap-Suds Tidal Wave** across all Mutants—stripping `Armor`, cracking `Aegis Pips`, cleansing all `Corrode`, `Caustic Slag`, and `Jammed` Tiles, and hovering inside a gleaming **`Bubble-Shield`**.
