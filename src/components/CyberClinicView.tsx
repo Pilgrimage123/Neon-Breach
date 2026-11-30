@@ -437,7 +437,7 @@ export function CyberClinicView({
                           }}
                           className="chrome-pill rounded-lg border border-cyan-400/55 bg-cyan-950/40 px-2 py-0.5 font-mono-tabular text-[12px] font-bold text-cyan-200 hover:border-cyan-300 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                         >
-                          🌱 {isCs ? 'Inkubovat' : 'Incubate'}
+                          🌱 {isCs ? 'Cechovní učení' : 'Apprentice'}
                         </button>
                       </>
                     )}

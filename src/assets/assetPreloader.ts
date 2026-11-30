@@ -434,12 +434,8 @@ async function runBackgroundTask(taskId: string): Promise<void> {
       loadSheet(SHEET_SPECS.leopoldSheetC),
       loadSheet(SHEET_SPECS.leopoldSheetD),
     ]);
-  } else if (taskId === 'char:leopold_emote') {
-    await loadSheet(SHEET_SPECS.leopoldSheetD);
   } else if (taskId === 'char:bozena') {
     await Promise.all([loadSheet(SHEET_SPECS.bozenaSheetA), loadSheet(SHEET_SPECS.bozenaSheetB)]);
-  } else if (taskId === 'char:bozena_emote') {
-    await loadSheet(SHEET_SPECS.bozenaSheetB);
   } else if (taskId === 'char:baron') {
     await loadSheet(SHEET_SPECS.baronSheetA);
   } else if (taskId === 'char:auraline') {
@@ -560,7 +556,6 @@ export async function ensureCombatAssetsReady(
   if (epoch !== activeBgEpoch) return;
 
   const bgTasks: string[] = [];
-  if (charId === 'kira') bgTasks.push('char:kira_emote');
   if (charId === 'zuri') bgTasks.push('char:zuri_emote');
   for (let i = 0; i < deferred.length; i++) {
     bgTasks.push(`enemy:${deferred[i]}`);

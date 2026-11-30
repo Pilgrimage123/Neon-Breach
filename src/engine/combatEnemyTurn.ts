@@ -221,7 +221,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
 
     if (blocked > 0 && updatedEnemy.hp > 0 && hasImplant(implants, 'kinetic_reflector')) {
       const refRes = applyDamageToEnemy(updatedEnemy, 3, 0, false);
-      reflectedDamage = refRes.effectiveDamageDealt;
+      reflectedDamage += refRes.effectiveDamageDealt;
       updatedEnemy.hp = refRes.enemy.hp;
       updatedEnemy.armor = refRes.enemy.armor;
       updatedEnemy.shieldPips = refRes.enemy.shieldPips;

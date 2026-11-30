@@ -439,7 +439,7 @@ export function formatEnemyIntentSummary(
 ): string {
   const t = TRANSLATIONS[lang];
   if (options?.propKind === 'plasma_barrel') {
-    return lang === 'cs' ? '🛢 PLAZMOVÝ SUD · 10 PRŮRAZ AOE' : '🛢 PLASMA BARREL · 10 PIERCE AOE';
+    return lang === 'cs' ? '🛢 PLAZMOVÝ SUD · 10 AOE' : '🛢 PLASMA BARREL · 10 AOE';
   }
   if (options?.propKind === 'decoy_totem') {
     return lang === 'cs' ? '⛩ HOLO-TOTEM · KRYJE ZADNÍ LINII' : '⛩ DECOY TOTEM · INTERCEPTS FRONT';
@@ -460,7 +460,7 @@ export function formatEnemyIntentSummary(
       : `💤 DORMANT · 0 DMG (${options.sleepCounter} ATK TO WAKE)`;
   }
   if (intent.kind === 'pause') {
-    return lang === 'cs' ? '0 DMG · Pauza (připravuje další krok)' : '0 DMG · Pause (idle recovery turn)';
+    return lang === 'cs' ? '0 DMG · Pauza (připravuje další krok)' : '0 DMG · Pause (recovery turn)';
   }
   if (
     options?.staggered &&
@@ -514,8 +514,8 @@ export function formatEnemyIntentSummary(
     }
     case 'cloak':
       return lang === 'cs'
-        ? '0 DMG · Neviditelnost (1T: bere 10 % DMG, 90 % projde za ni)'
-        : '0 DMG · Invisibility (1T: takes 10% DMG, 90% passes behind)';
+        ? '0 DMG · Optický plášť (1T: bere 10 % DMG, 90 % projde za ni)'
+        : '0 DMG · Optical Cloak (1T: takes 10% DMG, 90% passes behind)';
     case 'leech':
       return `${val} DMG · +${intent.secondaryValue ?? 4} ${t.hpLabel}`;
     default:

@@ -14,5 +14,5 @@ status: accepted
 
 ## Consequences
 
-- Zero runtime BFS flood-fill or `getImageData` pixel readbacks remain in browser code; pixel extraction algorithms (`white`, `dark`, `#00D856` chroma-green, `excludeRects`, glow unmixing, color dampening) live in build-time `scripts/` + tests.
+- Zero runtime BFS flood-fill or `getImageData` pixel readbacks remain in browser code; offline pixel extraction helpers (`white`, `dark`, `#00D856` chroma-green, `excludeRects`, glow unmixing, color dampening) reside in `src/utils/spriteCutout*.ts` and are invoked strictly by build-time `scripts/bakeSprites.ts` + unit tests (never at runtime).
 - `vite build` stays fast and native-binary-free in Cloud Run / Google AI Studio, while `npm run bake:sprites` (with `npm run bake:title` preserved as an alias/subset) regenerates committed baked assets deterministically whenever `assets-src/` changes.

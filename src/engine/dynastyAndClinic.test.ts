@@ -45,6 +45,7 @@ import {
   scrapSkillChipInstance,
   skipChipDealer,
   skipCombatEncounter,
+  skipCyberClinic,
   startBetaTrialChip,
   startNodeEncounter,
   unequipSkillChipInstance,
@@ -550,5 +551,44 @@ test('Enemy-turn Kinetic Reflector kill awards Loot Runner bounty and Plasma Bar
   assert.equal(afterReflect.combat?.rewardCredits, 60, 'Loot Runner +25 CR bounty awarded');
   assert.equal(afterReflect.combat?.lootBountyAwarded, 25, 'Loot Runner bounty tracked');
   assert.equal(afterReflect.hero.overdrive, 20, 'Popped Plasma Barrel awards +20% Overdrive');
+});
+
+test('Elite victory + post-Elite clinic exit advances Guild Apprenticeship only once', () => {
+  const baseRun = createInitialRun(20263, 'kira', 3);
+  const eliteNode = baseRun.mapNodes.find((n) => n.type === 'ELITE');
+  assert.ok(eliteNode, 'Expected an ELITE node on the map');
+  const setup: RunState = {
+    ...baseRun,
+    currentNodeId: eliteNode.id,
+    hero: {
+      ...baseRun.hero,
+      incubatingTile: {
+        tile: {
+          id: 'apprentice_t1',
+          type: 'attack',
+          sourceId: 'innate',
+          value: 4,
+          isHeldFromPrevTurn: false,
+        },
+        nodesRemaining: 3,
+        inheritedTrait: 'upcharge',
+      },
+    },
+    combat: {
+      ...baseRun.combat!,
+      nodeId: eliteNode.id,
+      nodeType: 'ELITE',
+      phase: 'VICTORY',
+      rewardChipChoices: [],
+      enemies: baseRun.combat!.enemies.map((e) => ({ ...e, hp: 0 })),
+    },
+  };
+  const afterEliteVictory = claimCombatChipReward(setup, null);
+  assert.equal(afterEliteVictory.screen, 'clinic');
+  assert.equal(afterEliteVictory.hero.incubatingTile?.nodesRemaining, 2);
+
+  const afterSkipClinic = skipCyberClinic(afterEliteVictory);
+  assert.equal(afterSkipClinic.screen, 'map');
+  assert.equal(afterSkipClinic.hero.incubatingTile?.nodesRemaining, 2);
 });
 

@@ -7,7 +7,7 @@ A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pa
 ### Heroes & Loadout
 
 **Hero**:
-A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, Kuba, Captain CleanUp, or Vendula; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
+A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, Kuba, Captain CleanUp, Vendula, or Maxmilián; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
@@ -170,6 +170,22 @@ _Avoid_: Refund Counter, Bag Thorns
 Vendula's signature Overdrive swiping her Platinum VIP Card to unleash an avalanche of hard-light luxury gift boxes, flying chrome stilettos, and perfume bursts across all living Mutants while maxing out her `Luxury Bags` behind a fresh `Shield`.
 _Avoid_: Sale Ultimate, Fashion Storm
 
+**Maxmilián**:
+The booming Neo-Baroque Neo-Prague Sun-King Civic Patron Hero (`MAXMILIAN-10`; Czech: _Velkomecenáš Maxmilián_) clad in a sweeping Imperial Saffron-Gold kinetic-jacquard mantle, Vermilion-Scarlet doublet, towering Platinum-Chrome filigree pauldrons, **Sun-King Neo-Ruff**, **Chronometer-Astrolabe**, and **Orbital-Orrery Scepter**.
+_Avoid_: Millionaire, Sun-King, Maxmilian-10, Cyborg Patron
+
+**Sun-King Neo-Ruff**:
+Maxmilián's sculptural external collar pairing scalloped Venetian needle-lace with crisp geometric hard-light sun-rays that flare into a radiant halo around his shoulders.
+_Avoid_: Lace Collar, Light Halo, Neck Shield
+
+**Chronometer-Astrolabe**:
+Maxmilián's oversized external sapphire-and-meteorite-gold mechanical and quantum timepiece strapped over his articulated platinum-and-lapis clockwork gauntlet, projecting concentric hard-light orbital rings and civic blueprints.
+_Avoid_: Smart Watch, Wrist Implant, Cyber Arm
+
+**Orbital-Orrery Scepter**:
+Maxmilián's chunky Baroque patron's scepter-cane crowned with a spinning miniature glass-and-gold orbital habitat model, wielded like a grand theatrical conductor's baton.
+_Avoid_: Magic Staff, Laser Cane, Sun Wand
+
 **AI Skill Chip**:
 An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.
 _Avoid_: Equipment, Gear, Weapon, Item
@@ -179,7 +195,7 @@ The Hero's stash of owned but currently unequipped AI Skill Chips.
 _Avoid_: Cargo Stash, Inventory, Stash
 
 **Memory**:
-The total equip capacity budget (`RAM`) constraining which AI Skill Chips are active simultaneously (`12` Kira, `14` Auraline, `13` Zuri).
+The total equip capacity budget (`RAM`) constraining which AI Skill Chips are active simultaneously (`12` Kira, `14` Auraline, `13` Zuri, `13` Božena, `13` Leopold).
 _Avoid_: Carry Capacity, Weight, Load, Size
 
 **Chip Dealer**:
@@ -199,7 +215,7 @@ _Avoid_: Common, Rare
 ### Run & Map Progression
 
 **Run**:
-A single complete attempt from Stage 01 through the Xenomorph Matriarch Boss or Defeat.
+A single complete attempt from Stage 01 through the Xenomorph Matriarch Boss or Defeat (Czech: _Výprava_).
 _Avoid_: Expedition, Mission, Campaign
 
 **District**:
@@ -257,6 +273,14 @@ _Avoid_: Ultimate, Limit Break
 **Energy Dropkick**:
 Kira's signature Overdrive that slams the frontline Mutant, knocks a surviving target backward one slot, blasts all Mutants with an energy shockwave, and projects a reflex Shield.
 _Avoid_: Plasma Blitz
+
+**Sovereign Broadside**:
+Auraline's signature Overdrive firing a heavy AoE barrage across all living Mutants while fortifying persistent Armor and banking `+2` UpCharge.
+_Avoid_: Broadside Ultimate
+
+**Solar Swarm Protocol**:
+Zuri's signature Overdrive shredding Mutant Armor across the sky-bridge, blasting all living Mutants, projecting Shield, and cleansing Corrode.
+_Avoid_: Swarm Ultimate
 
 **UpCharge**:
 A Tile property (`⚡`) that banks `+1` extra Tile draw onto the next Turn's Board (capped at `9` total slots).
@@ -347,11 +371,11 @@ The `14 HP` armored support Mutant (`2` Armor, `1` Aegis Pip) cycling `Bolster +
 _Avoid_: Aegis Skitter, Acid Skitter
 
 **Pyre Stinger**:
-The fragile `16 HP` ranged time-bomb Mutant charging across 2 Turns before firing a staggerable `Heavy 12` sniper blast.
+The fragile `16 HP` ranged time-bomb Mutant charging across 2 Turns before firing a staggerable `Heavy 7 (Overwhelm ×2)` sniper blast.
 _Avoid_: Stinger
 
 **Chitin Stalker**:
-The `24 HP` crimson high-tempo striker Mutant cycling `Pause → Attack 6 → Attack 8`.
+The `24 HP` crimson high-tempo striker Mutant cycling `Pause → Attack 5 (Pierce) → Attack 7`.
 _Avoid_: Spine Stalker
 
 **Bile Spitter**:
@@ -359,7 +383,7 @@ The `22 HP` backline disrupter Mutant cycling `Pause → Acid 5 (+2 Corrode) →
 _Avoid_: Spitter
 
 **Rabid MutDog**:
-The `20 HP` feral rush Mutant cycling `Attack 5` → staggerable `Heavy 9` Maul → `Pause`.
+The `20 HP` feral rush Mutant cycling `Attack 5` → staggerable `Heavy 6 (Overwhelm ×2)` Maul → `Pause`.
 _Avoid_: MutDog, Mutant Hound, Bio-Hound
 
 **Feral Nurse**:
@@ -402,7 +426,7 @@ Spore Mite's death passive dealing `6` Armor-piercing damage to all other living
 _Avoid_: Bio-Burst, Volatile Burst
 
 **50% Phase Gate**:
-Xenomorph Matriarch's threshold passive locking her HP at `50%` on first crossing to deploy `+10` Armor and `+1 Aegis Pip`.
+Xenomorph Matriarch's threshold passive locking her HP at `50%` on first crossing to deploy `+8` Armor and `+1 Aegis Pip`.
 _Avoid_: Phase Lock, Phase Barrier Lock, Phase Carapace
 
 ---

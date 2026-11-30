@@ -32,6 +32,7 @@ export interface HeroOverdriveSpec {
   upcharge?: number;
   armorShred?: number;
   pierceArmor?: boolean;
+  extraStagger?: number;
   shield: number;
   damageBoostPct: number;
   cleanseCorrode: number;
@@ -199,6 +200,7 @@ export const HERO_SPECS: Record<CharacterId, HeroSpec> = {
       damage: 15,
       armorShred: 0,
       pierceArmor: true,
+      extraStagger: 4,
       shield: 12,
       damageBoostPct: 0,
       cleanseCorrode: 0,

@@ -24,7 +24,7 @@ export const EN_TRANSLATIONS: TranslationPack = {
     techDesc: 'Boosts Attack damage, heals HP, shreds Armor, cleanses Corrode, and charges Overdrive fast.',
     step3Title: '3. Stack Surge & Overdrive',
     step3Desc:
-      'Hold Tiles across Turns to trigger a 4+ Stack Surge (Attack breaks Armor + 50% Cleave; Defense deals 8 counter DMG; TECH adds +15% OD & +6 Shield). At 100% Overdrive, fire a free 0 AP ultimate!',
+      'Hold Tiles across Turns to trigger a 4+ Stack Surge (Attack breaks Armor + 50% Cleave; Defense deals 8 counter DMG; TECH adds +15% OD & +6 Shield). At 100% Overdrive, fire a free 0 AP Overdrive!',
     step4Title: '4. Push & Stage Route',
     step4Desc:
       'Use Push [R] once per Turn (0 AP) to swap the front two Mutants. Between fights, plan your route across Restorative Clinics, Chip Dealers, and Family Hearths.',
@@ -226,7 +226,7 @@ export const EN_TRANSLATIONS: TranslationPack = {
   bountyNaniteBadge: '◆ NANITES +2',
   bountyOverchargedBadge: '⚡ OVERCHARGED (+1 NC)',
   bountyFlashSaleBadge: '🏷 FLASH SALE (-35% CR)',
-  bountyFundedClinicBadge: '✦ FUNDED (+BONUS REPAIR)',
+  bountyFundedClinicBadge: '✦ FUNDED (+12 HP BONUS)',
   laneArchetypeGauntlet: 'THE GAUNTLET',
   laneArchetypeMercenary: 'MERCENARY PATH',
   laneArchetypeGambler: "GAMBLER'S CATWALK",
@@ -271,7 +271,7 @@ export const EN_TRANSLATIONS: TranslationPack = {
     kira: {
       code: 'KIRA-09',
       name: 'Kira',
-      title: 'Plasma Vanguard',
+      title: 'Plasma Striker',
       weapon: '62 HP · 45 CR · 12 MEM · Predictive Aim.AI + Auto-Suture.AI',
       passive: 'ATK Free Turn (3T) · Dodge -1CD · Held +1',
       overdriveName: 'Energy Dropkick',
@@ -403,7 +403,7 @@ export const EN_TRANSLATIONS: TranslationPack = {
     feral_nurse: {
       name: 'Feral Nurse',
       classification: 'Optical Stalker · Cloak & Pierce',
-      bioNote: '**Invisibility** (1T: takes **10% DMG**, 90% passes behind), **Prepare**, then **7 Pierce**.',
+      bioNote: '**Optical Cloak** (1T: takes **10% DMG**, 90% passes behind), **Prepare**, then **7 Pierce**.',
     },
     brute: {
       name: 'Carapace Brute',
@@ -551,7 +551,7 @@ export const EN_TRANSLATIONS: TranslationPack = {
   },
   nodeDescs: {
     COMBAT: 'Mutant patrol. Rewards **Credits** & **AI Chips**.',
-    ELITE: 'Lindqvist’s armored vanguard. Rewards **AI Chip** & **Clinic**.',
+    ELITE: 'Lindqvist’s armored vanguard. Rewards **AI Chip** & **Restorative Clinic**.',
     CYBER_CLINIC: 'Equip **1 Module**. Purge 1 tile.',
     CHIP_DEALER: 'Buy **AI Chips**. Manage memory.',
     MED_BAY: 'Hot meal (**HP**), **+10 Max**, workshop & family.',

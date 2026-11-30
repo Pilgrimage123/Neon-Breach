@@ -286,7 +286,9 @@ export function applyCombatCues(
             ? '#FFC700'
             : charId === 'leopold'
               ? '#FF7A00'
-              : '#00F0FF';
+              : charId === 'bozena'
+                ? '#D946EF'
+                : '#00F0FF';
       if (cue.targetId) ensureEnemyAnim(sim, cue.targetId);
 
       if (isDefPulse) {

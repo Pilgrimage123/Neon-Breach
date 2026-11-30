@@ -205,4 +205,33 @@ test('computeContextualMicroPrompt and applyFailForwardBuff support onboarding a
   });
   assert.equal(objT5.bonusCredits, 16);
   assert.ok(objT5.tiers[1].tierLabel.includes('MANDATORY'));
+
+  // Kira's Blitz Reflex freeTurnTriggered avoids false lethal-threat penalty in computeOptimalTurnHint
+  const kiraBase = createInitialRun(2027, 'kira', 3);
+  assert.ok(kiraBase.combat);
+  const blitzRun = {
+    ...kiraBase,
+    hero: { ...kiraBase.hero, hp: 5, shield: 0, blitzReflexCooldown: 0 },
+    combat: {
+      ...kiraBase.combat,
+      phase: 'PLAYER_IDLE' as const,
+      enemies: [
+        {
+          ...kiraBase.combat.enemies[0],
+          hp: 25,
+          maxHp: 25,
+          armor: 0,
+          shieldPips: 0,
+          intentCycle: [{ kind: 'attack' as const, value: 10 }],
+          currentIntentIndex: 0,
+        },
+      ],
+      board: [
+        { id: 'ka1', type: 'attack' as const, sourceId: 's', value: 4, isHeldFromPrevTurn: false },
+        { id: 'kt1', type: 'tech' as const, sourceId: 's', value: 0, isHeldFromPrevTurn: false },
+      ],
+    },
+  };
+  const hint = computeOptimalTurnHint(blitzRun, 'en', false);
+  assert.equal(hint?.targetColor, 'attack');
 });

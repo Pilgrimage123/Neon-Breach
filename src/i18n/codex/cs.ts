@@ -2,13 +2,13 @@ import type { CodexTranslationPack } from './types';
 
 export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
   codexButtonLabel: 'Kodex',
-  codexTitle: 'Taktický kodex a složka hrdinky',
+  codexTitle: 'Taktický kodex a složka hrdinů',
   codexSubtitle:
-    'Přehled pasivních schopností hrdinek Obnovené Nové Prahy, externí výstroje, bojových mechanik a mutantů Dr. Lindqvista.',
-  tabHeroes: 'Hrdinky a schopnosti',
+    'Přehled pasivních schopností hrdinů Obnovené Nové Prahy, externí výstroje, bojových mechanik a mutantů Dr. Lindqvista.',
+  tabHeroes: 'Hrdinové a schopnosti',
   tabGlossary: 'Herní slovník',
-  heroSelectorAria: 'Vyber složku hrdinky',
-  vitalsHeader: 'Profil hrdinky a paměť čipů',
+  heroSelectorAria: 'Vyber složku hrdiny',
+  vitalsHeader: 'Profil hrdiny a paměť čipů',
   baseStatsLabels: {
     hp: 'Max zdraví',
     credits: 'Startovní CR',
@@ -71,7 +71,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
         'Přidá +8 Štítu na vykrytí příchozích úderů.',
       ],
       synergies:
-        'Monovláknové ostří (+2 pro držené Útoky), Rezonátor přetížení (Přetížení už od 3 dílků), Kondenzátor Aegis (50 % přenos Štítu pro Úhybný skok) a Fázový emitor čepele (30 % průraz).',
+        'Monovláknové ostří (+2 pro držené Útoky), Rezonátor přetížení (Přetížení už od 3 dílků), Kondenzátor Aegis (50 % přenos Štítu pro Úhybný skok) a Fázový emitor čepele (40 % průraz).',
       tacticalLoop:
         '1. tah: Aktivuj Útok pro spuštění Bleskového reflexu (tah zdarma + okamžité doplnění desky), v tahu zdarma aktivuj Obranu (+1 za držení) pro plné krytí a Úhybným skokem zkrať přebíjení o -1 tah!',
     },
@@ -102,7 +102,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Dostupné při 100 % Overdrive [Mezerník]. Královská salva je volná akce, která doplní Brnění a nabije +2 Nabití pro další tah.',
       overdriveBreakdown: [
-        'Udělí 20 průrazného DMG VŠEM živým mutantům (ignoruje Brnění).',
+        'Udělí 20 DMG VŠEM živým mutantům.',
         'Přidá +4 stálého Brnění pro dlouhou výdrž v přední linii.',
         'Přidá +2 Nabití (+2 dílky na desku v příštím tahu).',
       ],
@@ -126,7 +126,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
           name: 'Solární uplink kondenzátoru',
           badge: '+20 % OD za TECH',
           description:
-            'Začíná se 4 TECH dílky v 9dílném zásobníku a získává +20 % Overdrive za každý aktivovaný TECH dílek — nejrychlejší nabíjení ze všech hrdinek.',
+            'Začíná se 4 TECH dílky v 9dílném zásobníku a získává +20 % Overdrive za každý aktivovaný TECH dílek — nejrychlejší nabíjení mezi hrdiny.',
         },
         {
           name: 'Vrozené drcení brnění a taktický štít',
@@ -138,14 +138,14 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Dostupné při 100 % Overdrive [Mezerník]. Protokol Solární roj se spouští jako volná akce bez ukončení tahu a rozdrtí mutantům Brnění před následným útokem.',
       overdriveBreakdown: [
-        'Strhne -12 Brnění a udělí 16 průrazného DMG VŠEM živým mutantům.',
+        'Strhne -12 Brnění a udělí 16 DMG VŠEM živým mutantům.',
         'Přidá +8 Štítu na vykrytí následného protiútoku.',
-        'Očistí -2 Koroze z tvé hrdinky.',
+        'Očistí -2 Koroze z tvého hrdiny.',
       ],
       synergies:
         'Rodový erb (spárování dvou barev zdvojnásobí odměnu za střídání barev s Tri-Dron Sync!), Synaptické přetaktování (+3 Štít za TECH), Fluxový injektor (+30 % OD za TECH!) a Lamač pancíře.AI.',
       tacticalLoop:
-        'Střídej barvy dílků v každém tahu (např. TECH → Útok → Obrana), aby tvůj nabitý dron pálil v každé akci (+4 HP, +4 Průraz DMG, +6 Štít) a rychle nabíjej Protokol Solární roj.',
+        'Střídej barvy dílků v každém tahu (např. TECH → Útok → Obrana), aby tvůj nabitý dron pálil v každé akci (+4 HP, +4 Průraz DMG, +7 Štít) a rychle nabíjej Protokol Solární roj.',
     },
     bozena: {
       roleTag: 'Kontrola → Trest · Dvojice na vodítku',
@@ -174,12 +174,12 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Dostupné při 100 % Overdrive [Mezerník]. Velký verdikt je volná akce (0 AP), při které Božena odepne Holo-vodítko a Baron vyšle kolosální projekci spektrálního lvího pudla přes všechny mutanty.',
       overdriveBreakdown: [
-        'Udělí 16 průrazného DMG a strhne -10 Brnění VŠEM živým mutantům.',
+        'Udělí 16 DMG a strhne -10 Brnění VŠEM živým mutantům.',
         'Přidá +10 Štítu na vykrytí následného protiútoku.',
         'Přidá +2 Napětí vodítka (max 3), takže okamžitý následný Útok spustí Vypuštěný výpad.',
       ],
       synergies:
-        'Kondenzátor Aegis (udrží 50 % Štítu pro další blokování a Napětí), Rezonátor přetížení (Přetížení od 3 dílků), Lamač pancíře.AI a Těžké plátování.',
+        'Kondenzátor Aegis (udrží 50 % Štítu pro další blokování a Napětí), Rezonátor přetížení (Přetížení od 3 dílků), Lamač pancíře.AI a Nanovláknová zbroj.',
       tacticalLoop:
         'Nasbírej 2–3 Napětí vodítka přes Obranu, Taktický štít TECH a krytí Štítem, při 100 % Overdrive odpal Velký verdikt pro stržení Brnění a doplnění Napětí, a pak udeř Útokem s Vypuštěným výpadem!',
     },
@@ -224,11 +224,11 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
     armor: {
       term: 'Brnění (BRN / ARM)',
       shortTag: 'Trvalá ochrana',
-      summary: 'Trvalá ochrana Auraline a obrněných mutantů pod Štítem, která pohlcuje běžné zásahy před ztrátou Zdraví.',
+      summary: 'Trvalá ochrana Auraline a obrněných mutantů pod Štítem, která pohltí 90 % běžných zásahů po Štítu.',
       mechanics:
-        'Běžný Útok a protiúder z Přetížení Obrany nejprve ubírají Brnění 1:1, dokud neklesne na 0; teprve zbytek zasáhne Zdraví. Brnění zůstává mezi tahy. Volitelné Kvantizované měřítko zobrazuje Zdraví a Brnění v přehledných krocích po 5 bodech.',
+        'Běžný Útok a protiúder z Přetížení Obrany nejprve ubírají Brnění — to pohltí 90 % poškození, dokud neklesne na 0 (10 % projde do Zdraví). Brnění zůstává mezi tahy. Volitelné Kvantizované měřítko zobrazuje Zdraví a Brnění v přehledných krocích po 5 bodech.',
       tacticalTip:
-        'Brnění mutantů prolomíš Přetížením Útoku (4+ dílky zničí celé přední Brnění), TECH Drcením (-8 nebo -10 BRN všem), Fázovým emitorem čepele (30 % průraz) nebo Overdrivem (100 % průraz).',
+        'Brnění mutantů prolomíš Přetížením Útoku (4+ dílky zničí celé přední Brnění), TECH Drcením (-8 nebo -10 BRN všem), Fázovým emitorem čepele (40 % průraz) nebo Leopoldovým Overdrivem Velká fleš (100 % průraz).',
       keywords: ['brnění', 'brn', 'armor', 'aegis', 'kvantizované měřítko'],
     },
     shield: {
@@ -236,9 +236,9 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Dočasná ochrana',
       summary: 'Dočasná jedno-tahová ochrana z dílků Obrany a TECH efektů, která pohlcuje poškození před Brněním a Zdravím.',
       mechanics:
-        'Pohlcuje příchozí poškození 1:1 před Brněním a Zdravím. Plné vykrytí kyselinového zásahu (0 ztráty Zdraví) zabrání zablokování dílku na desce. Na konci tahu zbylý Štít klesne na 0 (s Kondenzátorem Aegis se přenese 50 %).',
+        'Pohlcuje příchozí poškození 1:1 před Brněním a Zdravím. Plné vykrytí kyselinového zásahu (0 ztráty Zdraví) zabrání Xenomorfní Matriarše v zablokování dílku na desce a zastaví Žíravou strusku. Na konci tahu zbylý Štít klesne na 0 (s Kondenzátorem Aegis se přenese 50 %).',
       tacticalTip:
-        'Proti kyselině drž dostatečný Štít — i 1 bod poškození do Zdraví zablokuje dílek na desce.',
+        'Proti kyselině drž dostatečný Štít — i 1 bod poškození do Zdraví od Matriarchy zablokuje dílek na desce.',
       keywords: ['štít', 'obrana', 'shield', 'def', 'přenos'],
     },
     aegis_pip: {
@@ -276,7 +276,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Zásah přímo do HP',
       summary: 'Poškození, které obchází Brnění mutantů a míří přímo do Zdraví.',
       mechanics:
-        'Overdrive, Bio-exploze i průrazné TECH pulzy obcházejí Brnění ze 100 %. Fázový emitor čepele propustí skrz Brnění 30 % poškození každého Útoku. Aktivní Aegis Pip (◆) však stále pohltí celý zásah.',
+        'Leopoldův Overdrive Velká fleš, Odplata, Bio-exploze, Zuriin Solární jestřáb i průrazné TECH pulzy obcházejí Brnění ze 100 %. Fázový emitor čepele propustí skrz Brnění 40 % poškození každého Útoku. Aktivní Aegis Pip (◆) však stále pohltí celý zásah.',
       tacticalTip:
         'Skvělé proti Krunýřovým kolosům nebo skupinám posíleným Aegis projekcí (+4 Brnění všem).',
       keywords: ['průraz', 'pierce', 'brnění', 'čepel', 'emitor'],
@@ -296,20 +296,20 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Plošný přesah',
       summary: 'Sekundární poškození zadních mutantů při Přetížení Útoku.',
       mechanics:
-        'Aktivace Přetížení Útoku zasáhne všechny zbývající živé mutanty za předním cílem za 50 % celkového poškození. Využívá i 30 % průraz z Fázového emitoru čepele.',
+        'Aktivace Přetížení Útoku zasáhne všechny zbývající živé mutanty za předním cílem za 50 % celkového poškození. Využívá i 40 % průraz z Fázového emitoru čepele.',
       tacticalTip:
         'Rozmach umí zdarma prasknout Aegis Pipy mutantům stojícím v zadních řadách.',
       keywords: ['rozmach', 'cleave', 'plošné', 'přetížení'],
     },
     riposte: {
-      term: 'Obranný protiúder a Odraz',
+      term: 'Odplata, Protiúder a Odraz',
       shortTag: 'Obranný protiúder',
-      summary: 'Poškození vrácené mutantovi při Přetížení Obrany nebo vykrytí útoku Štítem.',
+      summary: 'Poškození vrácené mutantovi přes Leopoldovu Odplatu, Přetížení Obrany nebo Kinetický reflektor.',
       mechanics:
-        'Přetížení Obrany udělí 8 protiúderného DMG přímo přednímu mutantovi. Taktický modul Kinetický reflektor navíc vrátí 3 DMG útočníkovi pokaždé, když jeho ránu zachytíš Štítem či Brněním.',
+        'Leopoldova Odplata vyšle okamžitý průrazný výpad za 5 DMG pokaždé, když mutant zaútočí do jeho Štítu. Přetížení Obrany udělí 8 protiúderného DMG přednímu mutantovi a Kinetický reflektor vrátí 3 DMG útočníkovi zachycenému Štítem či Brněním.',
       tacticalTip:
-        'Protiúder bezpečně dorazí Chitinového slídiče bez spuštění jeho Trnové odplaty.',
-      keywords: ['odveta', 'odraz', 'riposte', 'obrana', 'reflektor'],
+        'Spoj Leopoldovu Odplatu se silnými tahy Obrany pro bezplatné praskání Aegis Pipů.',
+      keywords: ['odveta', 'odplata', 'odraz', 'riposte', 'obrana', 'reflektor', 'leopold'],
     },
     tile_pool: {
       term: 'Hlavní zásobník dílků a Paměť',
@@ -336,7 +336,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Bonus za 4+ dílky',
       summary: 'Bonusový efekt při aktivaci 4+ nezablokovaných dílků stejné barvy v jednom tahu (3+ s Rezonátorem přetížení).',
       mechanics:
-        'Přetížení Útoku: Zničí celé Brnění předního cíle + 50 % rozmach všem ostatním + nespustí Trnovou odplatu ani Prasknutí pustul. Přetížení Obrany: Udělí 8 DMG přednímu mutantovi. Přetížení TECH: Přidá +15 % Overdrive a +6 Štítu.',
+        'Přetížení Útoku: Zničí celé Brnění předního cíle + 50 % rozmach všem ostatním. Přetížení Obrany: Udělí 8 DMG přednímu mutantovi. Přetížení TECH: Přidá +15 % Overdrive a +6 Štítu.',
       tacticalTip:
         'Sleduj pruh Příští dílky, abys věděla, kdy ti další dobírání doplní 4 dílky stejné barvy.',
       keywords: ['přetížení', 'surge', 'rezonátor', 'rozmach', 'dílky', 'dlaždice'],
@@ -344,42 +344,42 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
     overdrive: {
       term: 'Overdrive (OD)',
       shortTag: '0 AP manévr',
-      summary: '100% nabitý speciální manévr hrdinky (0 AP, neukončí tah), který udělí plošné průrazné poškození a unikátní efekt.',
+      summary: '100% nabitý speciální manévr hrdiny (0 AP, neukončí tah), který udělí plošné poškození a unikátní efekt.',
       mechanics:
-        'Kira nabíjí +10 % OD za Útok (+4 % DEF / +12 % TECH). Auraline nabíjí +15 % OD za Jádro reaktoru či TECH (+5 % ATK/DEF). Zuri nabíjí +20 % OD za TECH (+4 % ATK/DEF). Spuštění Overdrive vynuluje OD, zasáhne VŠECHNY mutanty průrazně, očistí desku od Bloku/Kletby/Strusky a NEUKONČÍ tah.',
+        'Nabíjení za dílek: Kira +10 % ATK / +4 % DEF / +12 % TECH; Auraline +15 % Jádro reaktoru či TECH / +5 % ATK/DEF; Zuri +20 % TECH / +4 % ATK/DEF; Božena +6 % ATK / +10 % DEF / +10 % TECH; Leopold +8 % ATK / +10 % DEF / +8 % TECH. Spuštění Overdrive vynuluje OD, zasáhne VŠECHNY mutanty (Leopoldova Velká fleš má 100% průraz), očistí desku od Bloku/Kletby/Strusky a NEUKONČÍ tah.',
       tacticalTip:
-        'Spusť Energetický dropkick Kiry (+30 % DMG) nebo Protokol Solární roj Zuri (-12 BRN všem) PŘED aktivací Útoku ve stejném tahu!',
-      keywords: ['overdrive', 'od', 'mezerník', 'dropkick', 'salva', 'roj'],
+        'Spusť Energetický dropkick Kiry (12 vpřed + odkop + 10 plošně + 8 Štít) nebo Protokol Solární roj Zuri (-12 BRN všem) PŘED aktivací Útoku ve stejném tahu!',
+      keywords: ['overdrive', 'od', 'mezerník', 'dropkick', 'salva', 'roj', 'verdikt', 'fleš'],
     },
     corrode: {
       term: 'Koroze (KOR)',
       shortTag: 'Oslabený štít',
-      summary: 'Stav hrdinky, který přímo odečítá získaný Štít při aktivaci Obrany (-1 Štít za stupeň) až do očištění.',
+      summary: 'Stav hrdiny, který přímo odečítá získaný Štít při aktivaci Obrany (-1 Štít za stupeň) až do očištění.',
       mechanics:
-        'Každý stupeň Koroze odečte 1 Štít z celkového Štítu získaného při aktivaci sady Obrany (minimálně 0). Uděluje ji Prasknutí pustul Žlučového plivače (+2 KOR při přežití běžného Útoku bez Přetížení) i jeho žíravé drápy (+2 KOR). Na konci tahu klesne o 1 a neovlivňuje Štít z TECH ani Overdrive.',
+        'Každý stupeň Koroze odečte 1 Štít z celkového Štítu získaného při aktivaci sady Obrany (minimálně 0). Uděluje ji kyselinový útok Žlučového plivače a Xenomorfní Matriarchy (+2 KOR). Na konci tahu klesne o 1 a neovlivňuje Štít z TECH ani Overdrive.',
       tacticalTip:
-        'Korozi odstraň AI čipem Systémová očista.AI (-2 KOR) či Overdrivem Zuri (-2 KOR) a proti Žlučovému plivači spouštěj Přetížení Útoku.',
-      keywords: ['koroze', 'kor', 'kyselina', 'pustuly', 'štít', 'očista'],
+        'Korozi odstraň AI čipem Systémová očista.AI (-2 KOR) či Overdrivem Zuri (-2 KOR), nebo se spolehni na TECH Štíty.',
+      keywords: ['koroze', 'kor', 'kyselina', 'štít', 'očista'],
     },
     jammed_tile: {
       term: 'Blokovaný dílek (BLOK)',
       shortTag: 'Uzamčení dílku',
-      summary: 'Uzamčený stav jednoho dílku na desce po nekrytém kyselinovém zásahu nebo přehřátí v Přesčase, který brání aktivaci na 1 tah.',
+      summary: 'Uzamčený stav jednoho dílku na desce po nekrytém kyselinovém zásahu Matriarchy nebo přehřátí v Přesčase, který brání aktivaci na 1 tah.',
       mechanics:
-        'Pokud Žlučový plivač nebo Xenomorfní Matriarcha udělí kyselinovým útokem alespoň 1 poškození do Zdraví, 1 dílek na desce se zablokuje. Nelze jej aktivovat ani započítat do Přetížení; odblokuje se po tvé příští akci (nebo ihned při Overdrive).',
+        'Pokud Xenomorfní Matriarcha udělí kyselinovým útokem alespoň 1 poškození do Zdraví (nebo při přehřátí v Přesčase), 1 dílek na desce se zablokuje. Nelze jej aktivovat ani započítat do Přetížení; odblokuje se po tvé příští akci (nebo ihned při Overdrive).',
       tacticalTip:
-        'Vykryj útok Štítem na 100 % — při 0 ztráty Zdraví se žádný dílek nezablokuje a drápy nepřidají +3 Brnění.',
-      keywords: ['blokovaný', 'blok', 'jammed', 'plivač', 'kyselina', 'dlaždice', 'dílek'],
+        'Vykryj kyselinový útok Matriarchy Štítem na 100 % — při 0 ztráty Zdraví se žádný dílek nezablokuje a nezískáš Žíravou strusku.',
+      keywords: ['blokovaný', 'blok', 'jammed', 'matriarcha', 'kyselina', 'dlaždice', 'dílek'],
     },
     spike_retaliate: {
       term: 'Trnová odplata',
       shortTag: 'Protiúder mutanta',
-      summary: 'Pasivní schopnost Chitinového slídiče trestající přežitý běžný Útok bez Přetížení okamžitou odplatou za 3 DMG.',
+      summary: 'Volitelný modifikátor mutanta trestající přežitý běžný Útok bez Přetížení okamžitou odplatou za 3 DMG.',
       mechanics:
-        'Kdykoli zasáhneš předního Chitinového slídiče normálním Útokem (pod hranicí Přetížení) a on přežije, ihned ti udělí 3 DMG do Štítu/Brnění/Zdraví. Nespustí se při zabití, Přetížení Útoku, TECH, Přetížení Obrany ani Overdrive.',
+        'Je-li na mutantovi aktivní, zásah normálním Útokem (pod hranicí Přetížení) bez zabití okamžitě udělí 3 DMG do Štítu/Brnění/Zdraví. Nespustí se při zabití, Přetížení Útoku, TECH, Přetížení Obrany ani Overdrive.',
       tacticalTip:
-        'Sleduj varování ⚠ ODPLATA v náhledu tahu a doraž Chitinového slídiče jednou ranou nebo Přetížením.',
-      keywords: ['odplata', 'trnitý', 'slídič', 'krunýř', '3 dmg'],
+        'Sleduj varování ⚠ ODPLATA v náhledu tahu a doraž mutanta jednou ranou nebo Přetížením.',
+      keywords: ['odplata', 'trnitý', 'spike', '3 dmg'],
     },
     volatile_burst: {
       term: 'Bio-exploze',
@@ -414,7 +414,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
     tile_hex: {
       term: 'Kletba dílku (⬡)',
       shortTag: 'Cílená kletba',
-      summary: 'Cílená kletba umístěná na silný dílek Útoku či Obrany Žlučovým plivačem nebo Xenomorfní Matriarchou, která při aktivaci léčí a obrňuje sesilatele.',
+      summary: 'Cílená kletba umístěná na silný dílek Útoku či Obrany Xenomorfní Matriarchou, která při aktivaci léčí a obrňuje sesilatele.',
       mechanics:
         'V sudých tazích (2., 4., 6. tah...) Xenomorfní Matriarcha označí silný dílek Útoku či Obrany značkou ⬡ KLETBA. Pokud tuto barvu aktivuješ, zatímco žije, okamžitě se vyléčí +3 HP a získá +2 Brnění. Zabití sesilatele nebo Overdrive Kletbu zruší.',
       tacticalTip:
@@ -424,7 +424,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
     caustic_slag: {
       term: 'Žíravá struska (☣)',
       shortTag: 'Spalitelný odpad',
-      summary: 'Spalitelný nulový škodlivý dílek vstříknutý do odkládacího či dobíracího balíčku po nekrytém zásahu kyselinou; při držení na konci tahu pálí za 2 DMG.',
+      summary: 'Spalitelný nulový škodlivý dílek vstříknutý do odkládacího či dobíracího zásobníku po nekrytém zásahu kyselinou; při držení na konci tahu pálí za 2 DMG.',
       mechanics:
         'Až 2 kusy Žíravé strusky (barva TECH, hodnota 0) mohou vstoupit do cyklu po nezablokovaném zásahu kyselinou. Každá Struska držená na desce na konci tahu udělí 2 DMG. Aktivace TECH nebo spuštění Overdrive Strusku trvale spálí.',
       tacticalTip:
@@ -436,10 +436,50 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Trest bez Štítu',
       summary: 'Zdvojnásobí každou část nepřátelského úderu, která projde skrz Štít — tvrdě trestá nekryté tahy.',
       mechanics:
-        'Využívá jej Zuřivý zákus Vztekého MutPsa (6 ×2, až 12 DMG bez Štítu hned po úvodním Skoku za 5), Těžký úder Krunýřového kolose (6 ×2) a nabitý výboj Žárového žahavce (7 ×2). Každý bod přesahující Štít se před zásahem do Brnění či HP násobí 2×.',
+        'Využívá jej Zuřivý zákus Vzteklého MutPsa (6 ×2, až 12 DMG bez Štítu hned po úvodním Skoku za 5), Těžký úder Krunýřového kolose (6 ×2) a nabitý výboj Žárového žahavce (7 ×2). Každý bod přesahující Štít se před zásahem do Brnění či HP násobí 2×.',
       tacticalTip:
-        'Vzteký MutPes má 0 Brnění a 0 Aegis Pipů: buď mu rychle sraz 20 HP ještě před 2. tahem, nebo naber Štít alespoň 6 pro úplné vykrytí.',
-      keywords: ['přetlak', 'overwhelm', 'x2', 'mutpes', 'vzteký mutpes', 'mutdog', 'zákus', 'skok', 'kolos', 'žahavec'],
+        'Vzteklý MutPes má 0 Brnění a 0 Aegis Pipů: buď mu rychle sraz 20 HP ještě před 2. tahem, nebo naber Štít alespoň 6 pro úplné vykrytí.',
+      keywords: ['přetlak', 'overwhelm', 'x2', 'mutpes', 'vzteklý mutpes', 'mutdog', 'zákus', 'skok', 'kolos', 'žahavec'],
+    },
+    optical_cloak: {
+      term: 'Optický plášť',
+      shortTag: '90 % průchod',
+      summary: 'Maskovací manévr Zdivočelé sestry v 1. tahu: pohltí jen 10 % DMG a 90 % projde na mutanta za ní.',
+      mechanics:
+        'Dokud je Optický plášť aktivní, Zdivočelá sestra utrpí jen 10 % poškození z čelního útoku a 90 % přesměruje na mutanta za sebou (pokud tam stojí). Po 1 tahu zmizí a sestra připraví výpad za 7 Průraz.',
+      tacticalTip:
+        'Útoč do maskované sestry v čele pro odstřelení zadního mutanta, nebo ji prohoď klávesou [R] dřív, než zaútočí.',
+      keywords: ['optický plášť', 'maskování', 'zdivočelá sestra', '90%'],
+    },
+    blitz_reflex: {
+      term: 'Bleskový reflex',
+      shortTag: 'Tah zdarma Kiry',
+      summary: 'Charakteristická schopnost Kiry: po aktivaci Útoku okamžitě doplní desku a přidá tah zdarma.',
+      mechanics:
+        'Když je přebíjení Bleskového reflexu na 0, aktivace Útoku ihned doplní desku na 6 dílků a dá tah zdarma před akcí mutantů (přebíjení 3 tahy). Plné vykrytí zásahu Štítem spustí Úhybný skok (-1 tah přebíjení).',
+      tacticalTip:
+        'V 1. tahu zahraj Útok pro tah zdarma na Obranu a pak plným krytím zkrať přebíjení.',
+      keywords: ['bleskový reflex', 'kira', 'tah zdarma', 'úhybný skok'],
+    },
+    tight_leash: {
+      term: 'Napnuté vodítko a Napětí',
+      shortTag: 'Božena a Baron',
+      summary: 'Pasivní schopnost Boženy sbírající Napětí vodítka (0–3) při Obraně, TECH a krytí Štítem pro Baronův Vypuštěný výpad.',
+      mechanics:
+        'Každý tah Obrany či TECH — nebo vykrytí zásahu Štítem — přidá +1 Napětí vodítka (max 3). Aktivace Útoku spotřebuje veškeré Napětí a přidá +5 DMG, -4 Brnění a +4 Omráčení za každý stupeň.',
+      tacticalTip:
+        'Naber 2–3 Napětí za Štítem nebo přes Velký verdikt (+2 Napětí), než Barona vypustíš na obrněného či nabíjejícího mutanta.',
+      keywords: ['napnuté vodítko', 'napětí', 'vypuštěný výpad', 'božena', 'baron'],
+    },
+    touche: {
+      term: 'Touché',
+      shortTag: 'Leopoldova přesnost',
+      summary: 'Šermířská pasivní schopnost Leopolda přidávající +5 DMG a +4 Omráčení při útoku na předního mutanta chystajícího úder.',
+      mechanics:
+        'Spustí se automaticky při Útoku, pokud přední mutant signalizuje útočnou akci (Útok, Těžký úder, Nabíjení, Kyselinu či Sání), a přidá +5 poškození a +4 Omráčení k Prolomení postoje.',
+      tacticalTip:
+        'Pomocí Prohozu [R] přitáhni útočícího či nabíjejícího mutanta dopředu, aby každý Útok spustil Touché.',
+      keywords: ['touche', 'touché', 'leopold', 'omráčení', 'duelista'],
     },
   },
 };

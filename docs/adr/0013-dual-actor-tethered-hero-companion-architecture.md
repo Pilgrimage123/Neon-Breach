@@ -14,5 +14,5 @@ We split **Božena (`BOZENA-01`)** and her pedigree Standard Poodle companion **
 ## Consequences
 
 - `bozenaJuice*` (Hero) and `baronJuice*` (Companion) run as coordinated Tier A state machines inside `src/components/combat/combatHeroSpritePass.ts`, each enforcing `blendDuration = 0`, sole-locked `bottomY`, and pelvis/torso-centroid `anchorX`.
-- `leashHandRel` (Božena) and `collarRel` (Baron) are scanned deterministically during offline baking (`scripts/bakeSprites.ts`) and co-shifted with `anchorX` per `dos-and-donts.md`.
+- `leashHandRel` (Božena) and `collarRel` (Baron) are calibrated static constants in `src/utils/bozenaSpriteSheet.ts` and `src/utils/baronSpriteSheet.ts` and co-shifted with `anchorX` per `dos-and-donts.md`.
 - The runtime **Holo-Leash** renders via zero-GC pre-allocated Bezier control points in `combatForegroundFxRenderer.ts` (slack curve at `0` Tension, taut crackling line at high Tension, snapped/unclipped wisps during **Unleashed Maul** and **Grand Verdict**) and respects `prefers-reduced-motion: reduce`.

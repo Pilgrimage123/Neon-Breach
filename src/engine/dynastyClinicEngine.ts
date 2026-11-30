@@ -592,10 +592,14 @@ export function installCyberImplant(
   }
 
   const nextMapNodes = markNodeCleared(run.mapNodes, run.currentNodeId);
-  const progressedHero = advanceNodeDynastyProgress({
+  const isEliteRewardClinic = run.mapNodes.find((n) => n.id === run.currentNodeId)?.type === 'ELITE';
+  const heroWithImplant = {
     ...run.hero,
     implants: nextImplants,
-  });
+  };
+  const progressedHero = isEliteRewardClinic
+    ? heroWithImplant
+    : advanceNodeDynastyProgress(heroWithImplant);
 
   return {
     ...run,
@@ -609,7 +613,8 @@ export function installCyberImplant(
 }
 
 export function skipCyberClinic(run: RunState): RunState {
-  const progressedHero = advanceNodeDynastyProgress(run.hero);
+  const isEliteRewardClinic = run.mapNodes.find((n) => n.id === run.currentNodeId)?.type === 'ELITE';
+  const progressedHero = isEliteRewardClinic ? run.hero : advanceNodeDynastyProgress(run.hero);
   return {
     ...run,
     screen: 'map',

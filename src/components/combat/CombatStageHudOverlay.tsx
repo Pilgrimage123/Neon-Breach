@@ -97,6 +97,11 @@ export function CombatStageHudOverlay({
           heroThreat={heroThreat}
           blitzReflexCooldown={combat.blitzReflexCooldown ?? 0}
           primedDrone={combat.primedDrone ?? null}
+          leashTension={combat.leashTension ?? 0}
+          frontEnemyIntentKind={(() => {
+            const front = combat.enemies.find((e) => e.hp > 0 && !e.escaped);
+            return front ? (front.intentCycle[front.currentIntentIndex]?.kind ?? null) : null;
+          })()}
           isCompactLandscape={isCompactLandscape}
           hasUltraDenseEnemyRow={hasUltraDenseEnemyRow}
           hcBorderClass={hcBorderClass}

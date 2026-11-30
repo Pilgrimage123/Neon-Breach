@@ -32,7 +32,7 @@
 - **`reducedMotion === true`**: Preserves soft framing while zeroing Dutch tilt, trauma shake, invert flashes, and speed lines.
 
 ### 3.2 Staging Modes & Production Defaults (`DEFAULT_COMBAT_PRESENTATION_CONFIG`)
-- **Heroes (`classifyHeroAttackStaging`)**: `Auraline` (`100%` `scattergun` → `ranged_fast`/`ranged_aoe`), `Zuri` (`100%` `drone_plasma` → `ranged_fast`/`ranged_aoe`), `Kira` (hybrid `melee` Dash-Kick when `isSurge || damageValue >= 12 || attackToggle % 2 === 1`, otherwise `ranged_fast`/`ranged_aoe` `pistol_bolt`).
+- **Heroes (`classifyHeroAttackStaging`)**: `Auraline` (`100%` `scattergun` → `ranged_fast`/`ranged_aoe`), `Zuri` (`100%` `drone_plasma` → `ranged_fast`/`ranged_aoe`), `Kira` (hybrid `melee` Dash-Kick when `isSurge || damageValue >= 12 || attackToggle % 2 === 1`, otherwise `ranged_fast`/`ranged_aoe` `pistol_bolt`), `Božena` (`melee` tethered clash alongside Baron), `Leopold` (`100%` acrobatic `melee` clash).
 - **Mutants (`classifyEnemyAttackStaging`)**: `Bile Spitter` (`acid_bile` `ranged_fast`, `clawRend` `melee`), `Pyre Stinger` (`stinger_dart` `ranged_fast`), and `Spore Mite`, `Cobalt Skitter`, `Chitin Stalker`, `Rabid MutDog`, `Feral Nurse`, `Carapace Brute`, `Xenomorph Matriarch` (`melee` nose-to-nose clash).
 - **Defaults**: `windupSec = 0.15s`, `rangedBeat1Sec = 0.24s`, `rangedWhipPanSec = 0.13s`, `holdNormalSec = 0.60s`, `holdCritSec = 1.00s`, `resetSec = 0.25s`, `hitstopNormal/Aoe/Crit = 0.12s/0.16s/0.25s`, `zoomNormal = 1.52×`, `zoomCrit = 1.80×`, `zoomRangedShooter = 1.42×`, `zoomAoeMin/Max = 1.22×/1.30×`, `dutchDegNormal/Crit = 2.2°/3.5°`, `attackerScalePunch = 1.28×`, `meleeClashGapVw = 12.5%`, `meleeForegroundScale = 1.07×`, `dimmerAlpha = 0.75`.
 - **Adaptive Pack Tempo & Overscan Clamp**: `computePackTempoScale` (`1.0×` for `1–2` Mutants, `0.80×` for `3–4`, `0.64×` for `5+`); `computeMinZoomForRotation` and `clampPanForRotationBounds` keep rotated corners within `BACKDROP_BLEED_X = 32`, `BACKDROP_BLEED_Y = 16`.
@@ -42,6 +42,6 @@
 ## 4. Unified `DEV` Animation Lab (`?devLabs=1`)
 
 `CombatDevLabsPanel.tsx` (lazy-loaded strictly when `import.meta.env.DEV === true`) exposes a single compact `⚗ ANIM LAB` toggle and `<select>` tab switcher (`?devLabTab=hero|spitter|brute|mutdog|feral_nurse|camera`):
-- **`★ HERO` (`CombatHeroLabPanel.tsx`)**: Switch active Hero (`Kira`, `Auraline`, `Zuri`) and fire `HeroAnimMode` clips via `Keys 1–9, 0` (+ `Defeat`/`Victory`).
+- **`★ HERO` (`CombatHeroLabPanel.tsx`)**: Switch active Hero (`Kira`, `Auraline`, `Zuri`, `Božena`, `Leopold`) and fire `HeroAnimMode` clips via `Keys 1–9, 0` (+ `Defeat`/`Victory`).
 - **Registered Tier A Mutant Labs (`TIER_A_LAB_ARCHETYPES`)**: Live parameter tuning + `Keys 1–6` triggers for `Spitter`, `Brute`, `MutDog`, and `Feral Nurse` (and any future Mutant promoted to Tier A).
 - **`◎ CAMERA`**: Tune `DEFAULT_COMBAT_PRESENTATION_CONFIG` and fire `Keys 1–5` (`melee_normal`, `melee_crit`, `ranged_single`, `ranged_aoe`, `kira_dodge`).

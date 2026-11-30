@@ -4,6 +4,7 @@ import { CODEX_TRANSLATIONS, type GlossaryTermId } from '../../i18n/codexTransla
 import type { Language, TranslationPack } from '../../i18n/translations';
 import { enforceEightWordRule } from '../../utils/spatialMinimalistUi';
 import type { CodexTab } from '../CodexModal';
+import { FormattedText } from '../FormattedText';
 import { formatDropReasonLabel } from './combatHudState';
 
 export interface CombatUnitInspectDrawerProps {
@@ -160,7 +161,7 @@ export function CombatUnitInspectDrawer({
               </div>
               <p className="text-[13px] text-slate-200">
                 {revealDropArchetype
-                  ? t.enemies[inspectedDrop.archetype].bioNote
+                  ? <FormattedText text={t.enemies[inspectedDrop.archetype].bioNote} />
                   : lang === 'cs'
                     ? 'Archetyp výsadku je na této obtížnosti utajen do dopadu.'
                     : 'Drop archetype is encrypted on this difficulty tier until touchdown.'}

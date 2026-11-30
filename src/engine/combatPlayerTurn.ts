@@ -1,7 +1,6 @@
 import {
   BOARD_CAPACITY,
   MAX_OVERCLOCK_STACKS,
-  MAX_UPCHARGE_BOARD_CAPACITY,
   getHeroSpec,
 } from './data';
 import { drawToSix } from './combatBoardOps';
@@ -313,13 +312,6 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
     } else if (color === combat.bloodlineResonanceActive) {
       nextBloodlineResonance = null;
     }
-    if (nextBloodlineResonance && nextBloodlineResonance !== color) {
-      keptTiles = keptTiles.map((t) =>
-        t.type === nextBloodlineResonance && !t.isBlight
-          ? { ...t, upcharge: Math.min(MAX_UPCHARGE_BOARD_CAPACITY, (t.upcharge ?? 0) + 1) }
-          : t,
-      );
-    }
   }
 
   if (nextHero.betaTrialChip && !nextHero.betaTrialChip.upgraded) {
@@ -536,6 +528,7 @@ export function executeOverdrive(run: RunState): RunState {
   // Step 2: All-Enemy Shockwave / AoE Bombardment
   const armorShred = odSpec.armorShred ?? 0;
   const odPierceRatio = odSpec.pierceArmor ? 1.0 : 0;
+  const odExtraStagger = odSpec.extraStagger ?? 0;
   for (let i = 0; i < nextEnemies.length; i++) {
     const enemy = nextEnemies[i];
     if (enemy.hp <= 0 || enemy.escaped || enemy.isMercyTarget) continue;
@@ -543,6 +536,12 @@ export function executeOverdrive(run: RunState): RunState {
       nextEnemies[i] = { ...enemy, armor: Math.max(0, enemy.armor - armorShred) };
     }
     applyOverdriveHit(i, odSpec.damage, `cue_${combat.turn}_od_${i}`, odPierceRatio);
+    if (odExtraStagger > 0 && nextEnemies[i].hp > 0 && !nextEnemies[i].escaped) {
+      nextEnemies[i] = {
+        ...nextEnemies[i],
+        turnDamageTaken: (nextEnemies[i].turnDamageTaken ?? 0) + odExtraStagger,
+      };
+    }
   }
 
   if (newlyDefeatedIds.length > 0) {

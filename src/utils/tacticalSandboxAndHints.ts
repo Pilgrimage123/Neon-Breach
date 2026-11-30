@@ -149,18 +149,24 @@ export function computeOptimalTurnHint(
   const combat = run.combat;
   if (!combat || combat.phase !== 'PLAYER_IDLE') return null;
   const enemyNames = TRANSLATIONS[lang].enemies;
-  const heldBonus = getHeroSpec(run.hero.characterId).heldTileBonus;
+  const heroSpec = getHeroSpec(run.hero.characterId);
+  const heldBonus = heroSpec.heldTileBonus;
 
-  // 1. If Overdrive is at 100%, it is a free action that deals AoE pierce + shield + boost
+  // 1. If Overdrive is at 100%, it is a free action that does not end the turn
   if (run.hero.overdrive >= 100) {
+    const isPierceOd = Boolean(heroSpec.overdrive.pierceArmor);
     return {
       recommendedAction: 'overdrive',
       targetColor: null,
       headline: lang === 'cs' ? '★ NÁPOVĚDA: Spusť Overdrive [Mezerník]' : '★ HINT: Trigger Overdrive [Space]',
       rationale:
         lang === 'cs'
-          ? 'Overdrive je volná akce (neukončí tah) — okamžitě udělí plošné průrazné poškození a posílí obranu.'
-          : 'Overdrive is a FREE action (does not end your turn) — deals immediate AoE pierce damage and grants shield.',
+          ? isPierceOd
+            ? 'Overdrive je volná akce (neukončí tah) — okamžitě udělí plošné průrazné poškození a posílí obranu.'
+            : 'Overdrive je volná akce (neukončí tah) — okamžitě udělí plošné poškození a posílí obranu.'
+          : isPierceOd
+            ? 'Overdrive is a FREE action (does not end your turn) — deals immediate AoE pierce damage and grants shield.'
+            : 'Overdrive is a FREE action (does not end your turn) — deals immediate AoE damage and grants shield.',
       score: 999,
     };
   }
@@ -182,7 +188,7 @@ export function computeOptimalTurnHint(
       const reasonsEn: string[] = [];
       const reasonsCs: string[] = [];
 
-      if (!threat.willDie) {
+      if (!threat.willDie || preview.freeTurnTriggered) {
         score += 200;
       } else {
         score -= 500;
@@ -193,7 +199,7 @@ export function computeOptimalTurnHint(
           ? applyDamageToEnemy(
               frontEnemy,
               preview.totalDamage,
-              preview.armorPiercing ? 0.3 : 0,
+              preview.armorPiercing ? 0.4 : 0,
               preview.surgeTriggered,
             )
           : null;
@@ -256,7 +262,16 @@ export function computeOptimalTurnHint(
         preview.techPierceDamage * 2.5 +
         (preview.armorGained ?? 0) * 2.8 +
         (preview.upchargeGained ?? 0) * 9 +
-        (preview.blightPurgeCount ?? 0) * 14;
+        (preview.blightPurgeCount ?? 0) * 14 +
+        (preview.droneSyncTriggered ? 18 : 0) +
+        (preview.leashTensionGained ?? 0) * 14 +
+        ((preview.unleashedMaulHits ?? 0) * (preview.unleashedMaulDamage ?? 0)) * 2.4 +
+        (preview.unleashedMaulShred ?? 0) * 3.0 +
+        (preview.toucheTriggered ? 22 : 0);
+
+      if (color === 'defense' && heroSpec.duelist && preview.shieldGained > 0 && threat.hpDamageTaken === 0) {
+        score += heroSpec.duelist.riposteDamage * 2.5;
+      }
 
       if (preview.retaliateDamage > 0) {
         score -= preview.retaliateDamage * 6;

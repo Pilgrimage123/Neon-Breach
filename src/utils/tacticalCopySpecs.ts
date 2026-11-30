@@ -187,10 +187,10 @@ export const KEYWORD_NESTED_TOOLTIPS: Record<CoreMechanicKeywordId, NestedKeywor
   hex: {
     id: 'hex',
     icon: '⬡',
-    labelEn: 'Hex',
-    labelCs: 'Kletba',
-    ruleEn: 'Hexed color heals living caster +4 HP.',
-    ruleCs: 'Prokletá barva léčí sesilatele +4 HP.',
+    labelEn: 'Tile Hex',
+    labelCs: 'Kletba dílku',
+    ruleEn: 'Hexed color grants caster +3 HP, +2 Armor.',
+    ruleCs: 'Prokletá barva dá sesilateli +3 HP, +2 Brnění.',
     accentHex: '#C084FC',
   },
   blight: {
@@ -216,8 +216,8 @@ export const KEYWORD_NESTED_TOOLTIPS: Record<CoreMechanicKeywordId, NestedKeywor
     icon: '⚡',
     labelEn: 'Overdrive',
     labelCs: 'Overdrive',
-    ruleEn: '100% unleashes 0 AP ultimate attack.',
-    ruleCs: 'Při 100% spustí útok za 0 AP.',
+    ruleEn: '100% unleashes 0 AP Overdrive.',
+    ruleCs: 'Při 100% spustí Overdrive za 0 AP.',
     accentHex: '#00F0FF',
   },
   dud: {
@@ -225,15 +225,15 @@ export const KEYWORD_NESTED_TOOLTIPS: Record<CoreMechanicKeywordId, NestedKeywor
     icon: '⬡',
     labelEn: 'Dud Tile',
     labelCs: 'Slepý dílek',
-    ruleEn: '0 base stats. Feeds UpCharge and Surges.',
-    ruleCs: 'Základ 0. Dává Nabití a Přetížení.',
+    ruleEn: 'Low-output tile. Feeds UpCharge and Surges.',
+    ruleCs: 'Slabší dílek. Dává Nabití a Přetížení.',
     accentHex: '#94A3B8',
   },
   bloodline: {
     id: 'bloodline',
     icon: '♥',
-    labelEn: 'Bloodline',
-    labelCs: 'Rodokmen',
+    labelEn: 'Family Crest',
+    labelCs: 'Rodový erb',
     ruleEn: '+2 Value and +1 UpCharge to partner.',
     ruleCs: '+2 k síle a +1⚡ partnerovi.',
     accentHex: '#F43F5E',
@@ -408,8 +408,8 @@ export function formatEnemyStreamlinedRule(
         return {
           shortRule:
             lang === 'cs'
-              ? `**5 Skok → 7 ×2 Přetlak Zákus → Pauza.**`
-              : `**5 Pounce → 7 ×2 Overwhelm Maul → Pause.**`,
+              ? `**5 Skok → 6 ×2 Přetlak Zákus → Pauza.**`
+              : `**5 Pounce → 6 ×2 Overwhelm Maul → Pause.**`,
           counterMath:
             lang === 'cs'
               ? `🛡 Kryj **Štítem** nebo znič **20 HP**.`
@@ -421,8 +421,8 @@ export function formatEnemyStreamlinedRule(
         return {
           shortRule:
             lang === 'cs'
-              ? `**Neviditelnost (10 % DMG)** → **Příprava** → **7 Průraz**.`
-              : `**Invisibility (10% DMG)** → **Prepare** → **7 Pierce**.`,
+              ? `**Optický plášť (10 % DMG)** → **Příprava** → **7 Průraz**.`
+              : `**Optical Cloak (10% DMG)** → **Prepare** → **7 Pierce**.`,
           counterMath:
             lang === 'cs'
               ? `⚡ 90 % projde za ni; **16+ Omráčí** při Přípravě.`
@@ -560,8 +560,8 @@ export function formatEnemyStreamlinedRule(
       return {
         shortRule:
           lang === 'cs'
-            ? `**50% Fázová brána:** +10 **Brnění**, +1 **Pip**, **Kletba**.`
-            : `**50% Phase Gate:** +10 **Armor**, +1 **Pip**, **Hex**.`,
+            ? `**50% Fázová brána:** +8 **Brnění**, +1 **Pip**, **Kletba**.`
+            : `**50% Phase Gate:** +8 **Armor**, +1 **Pip**, **Hex**.`,
         counterMath: lang === 'cs' ? `⚡ **Drcení** Brnění a 16+ **Omráčení**.` : `⚡ **Shred** **Armor** and 16+ **Stagger**.`,
         keywords: withUnique(['armor', 'pip', 'hex']),
       };
@@ -588,6 +588,6 @@ export function formatStreamlinedOnboardingPrompt(
       : `▲ **Held tiles** gain **+1 power** this turn.`;
   }
   return lang === 'cs'
-    ? `⇄ **Prohoď 2 cíle.** Zdarma (0 AP).`
-    : `⇄ **Swap 2 targets.** Free (0 AP).`;
+    ? `⇄ **Prohoz** (prohoď přední 2 cíle). Zdarma (0 AP).`
+    : `⇄ **Push** (reposition front 2 targets). Free (0 AP).`;
 }

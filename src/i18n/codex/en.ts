@@ -72,7 +72,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
         'Grants +8 Shield to absorb upcoming counter-attacks.',
       ],
       synergies:
-        'Mono-Wire Edge (+2 on Held Attack Tiles), Surge Resonator (3-Tile Stack Surges), Aegis Capacitor (50% Shield retain for Evasive Dodge setups), and Phase-Blade Emitter (30% Armor Pierce).',
+        'Mono-Wire Edge (+2 on Held Attack Tiles), Surge Resonator (3-Tile Stack Surges), Aegis Capacitor (50% Shield retain for Evasive Dodge setups), and Phase-Blade Emitter (40% Armor Pierce).',
       tacticalLoop:
         'Turn 1: Resolve Attack to trigger Blitz Reflex (free bonus turn + instant Board refill), then use your free turn on Defense (+1 Held Momentum) to full-block the enemy strike and trigger Evasive Dodge (-1 Blitz CD)!',
     },
@@ -103,7 +103,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Available at 100% Overdrive [Space]. Sovereign Broadside is a Free Action that reinforces Armor and floods the next draw with +2 UpCharge.',
       overdriveBreakdown: [
-        'Deals 20 Pierce DMG to ALL living Mutants (ignores Armor).',
+        'Deals 20 DMG to ALL living Mutants.',
         'Grants +4 persistent Armor to sustain deep frontline trades.',
         'Grants +2 UpCharge so your next Turn draws +2 extra Tiles onto the Board.',
       ],
@@ -139,14 +139,14 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Available at 100% Overdrive [Space]. Solar Swarm Protocol fires as a Free Action without ending your Turn, shattering Mutant Armor before your follow-up Attack stack.',
       overdriveBreakdown: [
-        'Strips -12 Armor and deals 16 Pierce DMG to ALL living Mutants.',
+        'Strips -12 Armor and deals 16 DMG to ALL living Mutants.',
         'Grants +8 Shield to brace against incoming counter-fire.',
         'Cleanses -2 Corrode stacks from your Hero.',
       ],
       synergies:
         'Family Crest (pairs two colors to double-dip with Tri-Drone Sync color alternation!), Synapse Overclock (+3 Shield per TECH Tile), Flux Injector (+30% OD per TECH Tile!), and Armor Crack.AI.',
       tacticalLoop:
-        'Alternate Tile colors each Turn (e.g. TECH → Attack → Defense) so your primed Tri-Drone fires on every single action (+4 HP, +4 Pierce DMG, +6 Shield) while cycling +20% OD TECH Tiles into Solar Swarm Protocol.',
+        'Alternate Tile colors each Turn (e.g. TECH → Attack → Defense) so your primed Tri-Drone fires on every single action (+4 HP, +4 Pierce DMG, +7 Shield) while cycling +20% OD TECH Tiles into Solar Swarm Protocol.',
     },
     bozena: {
       roleTag: 'Control → Punish · Dual-Actor Tether',
@@ -175,12 +175,12 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Available at 100% Overdrive [Space]. Firing Grand Verdict is a Free Action (0 AP) where Božena unclips the Holo-Leash and Baron projects a colossal hard-light Spectral Lion-Poodle Avatar across all Mutants.',
       overdriveBreakdown: [
-        'Deals 16 Pierce DMG and shreds -10 Armor across ALL living Mutants.',
+        'Deals 16 DMG and shreds -10 Armor across ALL living Mutants.',
         'Grants +10 Shield to brace against retaliation.',
         'Grants +2 Leash Tension (up to 3) so your immediate follow-up Attack triggers Unleashed Maul.',
       ],
       synergies:
-        'Aegis Capacitor (retains 50% Shield to keep blocking for Tension), Surge Resonator (3-Tile Defense/TECH Surges), Armor Crack.AI, and Heavy-Duty Plating.',
+        'Aegis Capacitor (retains 50% Shield to keep blocking for Tension), Surge Resonator (3-Tile Defense/TECH Surges), Armor Crack.AI, and Nano-Weave Plating.',
       tacticalLoop:
         'Build 2–3 Leash Tension with Defense, Tactical Shield TECH, and Shield blocks, drop Grand Verdict at 100% Overdrive to shred Armor and top off Tension, then commit Attack for a massive Unleashed Maul!',
     },
@@ -225,21 +225,21 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
     armor: {
       term: 'Armor (ARM)',
       shortTag: 'Persistent Defense',
-      summary: 'Persistent damage mitigation on Auraline and armored Mutants that absorbs regular hits before HP drops.',
+      summary: 'Persistent damage mitigation on Auraline and armored Mutants that absorbs 90% of regular post-Shield hits.',
       mechanics:
-        'Regular Attack damage and Defense Surge counter damage hit Armor first, reducing Armor 1-for-1 until it reaches 0; any leftover damage hits HP. Armor persists across Turns until shredded or broken. Optional Quantized Scale displays HP and Armor in compact 5-unit increments.',
+        'Regular Attack damage and Defense Surge counter damage hit Armor first, absorbing 90% of incoming damage until Armor reaches 0 (10% bleeds through to HP). Armor persists across Turns until shredded or broken. Optional Quantized Scale displays HP and Armor in compact 5-unit increments.',
       tacticalTip:
-        'Bypass or break Mutant Armor using Attack Stack Surge (4+ Tiles shatters all front Armor), TECH Armor Shred (-8 or -10 Armor to ALL Mutants), Phase-Blade Emitter (30% Pierce), or Overdrive (100% Pierce).',
+        'Bypass or break Mutant Armor using Attack Stack Surge (4+ Tiles shatters all front Armor), TECH Armor Shred (-8 or -10 Armor to ALL Mutants), Phase-Blade Emitter (40% Pierce), or Leopold’s Grand Fleche Overdrive (100% Pierce).',
       keywords: ['armor', 'arm', 'bolster', 'auraline', 'quantized scale'],
     },
     shield: {
       term: 'Shield (SHD)',
       shortTag: 'Hero Mitigation',
-      summary: 'Temporary single-Turn energy mitigation protecting your Hero from Mutant strikes, Acid Spit, and Spike Retaliation.',
+      summary: 'Temporary single-Turn energy mitigation protecting your Hero from Mutant strikes and Acid Spit.',
       mechanics:
-        'Absorbs incoming damage 1-for-1 before Armor and HP are reduced. Blocking an Acid Spit completely (0 HP lost) prevents Bile Spitter or Xenomorph Matriarch from jamming a Board Tile. At Turn end, unused Shield clears down to your retention cap (0 by default; 50% with Aegis Capacitor).',
+        'Absorbs incoming damage 1-for-1 before Armor and HP are reduced. Blocking an Acid Spit completely (0 HP lost) prevents Xenomorph Matriarch from jamming a Board Tile and blocks Caustic Slag injection. At Turn end, unused Shield clears down to your retention cap (0 by default; 50% with Aegis Capacitor).',
       tacticalTip:
-        'Keep enough Shield to absorb incoming damage completely—if Acid Spit deals even 1 HP damage, it jams a Tile!',
+        'Keep enough Shield to absorb incoming Acid Spit completely—if Xenomorph Matriarch deals even 1 HP damage, she jams a Tile!',
       keywords: ['shield', 'shd', 'def', 'defense', 'retain'],
     },
     aegis_pip: {
@@ -277,7 +277,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Bypass Armor',
       summary: 'Damage that ignores Mutant Armor and strikes HP directly.',
       mechanics:
-        'Overdrive, Bio-Rupture explosions, and Armor-Shred TECH pulses deal 100% Pierce damage. Phase-Blade Emitter makes 30% of every Attack stack bypass Armor. Note: Pierce still cracks Aegis Pips (◆) instead of bypassing them.',
+        'Leopold’s Grand Fleche Overdrive, Riposte, Bio-Rupture explosions, Zuri’s Solar Hawk, and Armor-Shred TECH pulses deal 100% Pierce damage. Phase-Blade Emitter makes 40% of every Attack stack bypass Armor. Note: Pierce still cracks Aegis Pips (◆) instead of bypassing them.',
       tacticalTip:
         'Ideal against high-Armor Carapace Brutes or after Cobalt Skitter uses Aegis Projection (+4 Armor All).',
       keywords: ['pierce', 'penetration', 'ignore', 'armor', 'katana', 'phase-blade'],
@@ -297,20 +297,20 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Splash Damage',
       summary: 'Secondary AoE damage dealt to all Mutants behind the frontline target on Attack Stack Surge.',
       mechanics:
-        'Triggering an Attack Stack Surge deals 50% of the frontline Attack’s total damage to every other living Mutant. Benefits from 30% Armor Pierce if Phase-Blade Emitter is installed, though it does not shatter backline Armor.',
+        'Triggering an Attack Stack Surge deals 50% of the frontline Attack’s total damage to every other living Mutant. Benefits from 40% Armor Pierce if Phase-Blade Emitter is installed, though it does not shatter backline Armor.',
       tacticalTip:
         'Attack Surge Cleave also cracks Aegis Pips on backline Mutants for free!',
       keywords: ['cleave', 'aoe', 'splash', 'surge', 'backline'],
     },
     riposte: {
-      term: 'Defense Counter & Reflect',
+      term: 'Riposte, Counter & Reflect',
       shortTag: 'Defensive Counter',
-      summary: 'Damage dealt back to Mutants when triggering Defense Stack Surge or absorbing hits with Shield.',
+      summary: 'Damage dealt back to Mutants via Leopold’s Riposte, Defense Stack Surge, or Kinetic Reflector.',
       mechanics:
-        'A Defense Stack Surge deals 8 counter DMG directly to the frontline Mutant. Separately, the Kinetic Reflector Tactical Module deals 3 DMG back to any attacker whose hit is absorbed by your Shield or Armor.',
+        'Leopold’s Riposte fires an immediate 5 Pierce counter-thrust whenever a Mutant attacks into his Shield. Separately, a Defense Stack Surge deals 8 counter DMG to the frontline Mutant, and Kinetic Reflector returns 3 DMG to any attacker absorbed by Shield or Armor.',
       tacticalTip:
-        'Counter damage safely finishes low-HP Chitin Stalkers without triggering their Spike Retaliation.',
-      keywords: ['riposte', 'reflect', 'counter', 'defense', 'auraline', 'zuri', 'kinetic'],
+        'Pair Leopold’s Riposte with high Shield turns to crack Aegis Pips and chip armored Mutants for free.',
+      keywords: ['riposte', 'reflect', 'counter', 'defense', 'leopold', 'kinetic'],
     },
     tile_pool: {
       term: 'Master Tile Pool & Memory',
@@ -337,50 +337,50 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: '4+ Tile Payoff',
       summary: 'Bonus payoff triggered when resolving 4+ matching-color unjammed Tiles in one Turn (3+ with Surge Resonator).',
       mechanics:
-        'Attack Surge: Shatters ALL Armor on the front Mutant + deals 50% Cleave DMG to all other Mutants + bypasses Spike Retaliation and Pustule Rupture. Defense Surge: Deals 8 counter DMG to the front Mutant. TECH Surge: Grants +15% extra Overdrive and +6 Shield.',
+        'Attack Surge: Shatters ALL Armor on the front Mutant + deals 50% Cleave DMG to all other Mutants. Defense Surge: Deals 8 counter DMG to the front Mutant. TECH Surge: Grants +15% extra Overdrive and +6 Shield.',
       tacticalTip:
         'Watch the Upcoming Draws strip to plan when your next draw will complete a 4-Tile Stack Surge!',
       keywords: ['surge', 'stack', '4+', '3+', 'resonator', 'armor break'],
     },
     overdrive: {
       term: 'Overdrive (OD)',
-      shortTag: '0 AP Ultimate',
-      summary: '100%-charged Hero ultimate maneuver (0 AP, does not end Turn) dealing Armor-piercing AoE damage plus signature utility.',
+      shortTag: '0 AP Overdrive',
+      summary: '100%-charged Hero ultimate maneuver (0 AP, does not end Turn) unleashing signature AoE damage and utility.',
       mechanics:
-        'Kira charges +10% OD per Attack Tile (+4% DEF / +12% TECH). Auraline charges +15% OD per Reactor Core or TECH Tile (+5% ATK/DEF). Zuri charges +20% OD per TECH Tile (+4% ATK/DEF). Firing Overdrive resets OD to 0%, hits ALL Mutants with 100% Pierce damage, cleanses Jammed/Hex/Slag on Board, and does NOT end your Turn.',
+        'Charge per Tile: Kira +10% ATK / +4% DEF / +12% TECH; Auraline +15% Reactor Core or TECH / +5% ATK/DEF; Zuri +20% TECH / +4% ATK/DEF; Božena +6% ATK / +10% DEF / +10% TECH; Leopold +8% ATK / +10% DEF / +8% TECH. Firing Overdrive resets OD to 0%, strikes ALL Mutants (with 100% Pierce on Leopold’s Grand Fleche), cleanses Jammed/Hex/Slag on Board, and does NOT end your Turn.',
       tacticalTip:
-        'Fire Kira’s Energy Dropkick (+30% DMG Boost) or Zuri’s Solar Swarm Protocol (-12 Armor All) BEFORE resolving your Attack stack on the same Turn!',
-      keywords: ['overdrive', 'od', 'space', 'energy dropkick', 'broadside', 'swarm'],
+        'Fire Kira’s Energy Dropkick (12 Front + knockback + 10 AoE + 8 Shield) or Zuri’s Solar Swarm Protocol (-12 Armor All) BEFORE resolving your Attack stack on the same Turn!',
+      keywords: ['overdrive', 'od', 'space', 'energy dropkick', 'broadside', 'swarm', 'verdict', 'fleche'],
     },
     corrode: {
       term: 'Corrode (COR)',
       shortTag: 'Shield Debuff',
       summary: 'Hero status stack that flatly subtracts from Shield gained on Defense plays (-1 Shield per stack) until cleansed.',
       mechanics:
-        'Every stack of Corrode subtracts 1 Shield from the total Shield generated when you resolve a Defense stack (minimum 0 Shield). Inflicted by Bile Spitter’s Pustule Rupture (+2 COR when surviving non-Surge Attacks) and Caustic Claw Rend (+2 COR). Decays by -1 at Turn end and does not reduce TECH or Overdrive Shield.',
+        'Every stack of Corrode subtracts 1 Shield from the total Shield generated when you resolve a Defense stack (minimum 0 Shield). Inflicted by Bile Spitter’s and Xenomorph Matriarch’s Acid Spit (+2 COR). Decays by -1 at Turn end and does not reduce TECH or Overdrive Shield.',
       tacticalTip:
-        'Cleanse Corrode quickly using System Scrub.AI (-2 COR) or Zuri’s Overdrive (-2 COR), trigger Attack Surge to avoid Pustule Rupture, or rely on TECH Shield Tiles.',
-      keywords: ['corrode', 'cor', 'acid', 'pustule', 'debuff', 'shield', 'cleanse'],
+        'Cleanse Corrode quickly using System Scrub.AI (-2 COR) or Zuri’s Overdrive (-2 COR), or rely on TECH Shield Tiles.',
+      keywords: ['corrode', 'cor', 'acid', 'debuff', 'shield', 'cleanse'],
     },
     jammed_tile: {
       term: 'Jammed',
       shortTag: 'Board Lockout',
-      summary: 'Locked status on a single Board Tile caused by unblocked Mutant acid hits or Overtime heat, preventing resolution for 1 Turn.',
+      summary: 'Locked status on a single Board Tile caused by Xenomorph Matriarch’s unblocked acid hits or Overtime heat, preventing resolution for 1 Turn.',
       mechanics:
-        'If Bile Spitter or Xenomorph Matriarch deals at least 1 unblocked HP damage with Acid Spit, 1 unjammed Tile on your Board becomes JAMMED. It cannot be resolved, does not count toward Stack Surge, and unjams automatically after your next color resolution (or immediately on Overdrive).',
+        'If Xenomorph Matriarch deals at least 1 unblocked HP damage with Acid Spit (or during Overtime heat), 1 unjammed Tile on your Board becomes JAMMED. It cannot be resolved, does not count toward Stack Surge, and unjams automatically after your next color resolution (or immediately on Overdrive).',
       tacticalTip:
-        'Raise enough Shield to absorb Acid Spit completely—preventing HP damage stops Jammed Tiles, Caustic Slag, and claw Armor gains.',
-      keywords: ['jammed', 'jam', 'spitter', 'acid'],
+        'Raise enough Shield to absorb Xenomorph Matriarch’s Acid Spit completely—preventing HP damage stops Jammed Tiles and Caustic Slag.',
+      keywords: ['jammed', 'jam', 'matriarch', 'acid'],
     },
     spike_retaliate: {
       term: 'Spike Retaliation',
       shortTag: 'Mutant Counter',
-      summary: 'Chitin Stalker’s passive punishing surviving non-Surge Attack hits with 3 immediate counter-damage.',
+      summary: 'Optional Mutant counter-modifier punishing surviving non-Surge Attack hits with 3 immediate counter-damage.',
       mechanics:
-        'Whenever you hit a Chitin Stalker in the front slot with a normal Attack (< Surge threshold) and it survives, it immediately deals 3 DMG to your Shield/Armor/HP. Bypassed if the hit kills it, if you trigger an Attack Stack Surge, or if you damage it via TECH, Defense Surge, or Overdrive.',
+        'When active on a Mutant, hitting it in the front slot with a normal Attack (< Surge threshold) without killing it triggers 3 immediate counter-damage to your Shield/Armor/HP. Bypassed by lethal hits, Attack Stack Surges, TECH, Defense Surge, or Overdrive.',
       tacticalTip:
-        'Preview the red ⚠ RETALIATE badge on the tactical strip before committing—finish Chitin Stalker in one hit or surge through it.',
-      keywords: ['retaliate', 'retaliation', 'thorny', 'stalker', 'spike', '3 dmg'],
+        'Preview the red ⚠ RETALIATE badge on the tactical strip before committing—finish the Mutant in one hit or surge through it.',
+      keywords: ['retaliate', 'retaliation', 'thorny', 'spike', '3 dmg'],
     },
     volatile_burst: {
       term: 'Bio-Rupture',
@@ -414,8 +414,8 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
     },
     tile_hex: {
       term: 'Tile Hex (⬡)',
-      shortTag: 'Targeted Tile Curse',
-      summary: 'Targeted curse placed on a high-value Attack or Defense Tile by Bile Spitter or Xenomorph Matriarch that heals and armors the caster.',
+      shortTag: 'Targeted Tile Hex',
+      summary: 'Targeted hex placed on a high-value Attack or Defense Tile by Xenomorph Matriarch that heals and armors the caster.',
       mechanics:
         'On even Turns (Turn 2, 4, 6...), Xenomorph Matriarch marks 1 high-value Attack or Defense Tile with ⬡ HEX. If you resolve that Tile color while she still lives, she immediately heals +3 HP and gains +2 Armor. Killing the caster or triggering Overdrive shatters all Tile Hexes.',
       tacticalTip:
@@ -441,6 +441,46 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       tacticalTip:
         'Rabid MutDog has 0 Armor and 0 Aegis Pips: either burst its 20 HP down before Turn 2 Savage Maul, or hold enough Shield to absorb the full 6 DMG cleanly.',
       keywords: ['overwhelm', 'x2', 'mutdog', 'rabid mutdog', 'maul', 'pounce', 'brute', 'stinger', 'shield'],
+    },
+    optical_cloak: {
+      term: 'Optical Cloak',
+      shortTag: '90% Pass-Through',
+      summary: 'Feral Nurse’s Turn-1 stealth maneuver phasing her for 1 Turn so she takes 10% DMG while 90% passes behind her.',
+      mechanics:
+        'While Optical Cloak is active, Feral Nurse absorbs only 10% of incoming frontline damage and redirects 90% to the Mutant standing directly behind her (if any). Clears automatically after 1 Turn as she prepares her 7 Pierce ambush.',
+      tacticalTip:
+        'Attack into a cloaked frontline Feral Nurse to snipe backline threats, or Push [R] to reposition before she fires 7 Pierce.',
+      keywords: ['optical cloak', 'cloak', 'feral nurse', 'stealth', '90%'],
+    },
+    blitz_reflex: {
+      term: 'Blitz Reflex',
+      shortTag: 'Kira Bonus Turn',
+      summary: 'Kira’s signature passive granting an immediate free bonus turn and instant Board refill after resolving Attack Tiles.',
+      mechanics:
+        'When Blitz Reflex cooldown is 0, resolving Attack Tiles immediately refills the Board to 6 and grants a free bonus turn before Mutants act (3-Turn cooldown). Full-blocking a Mutant hit with Shield triggers Evasive Dodge (-1 cooldown).',
+      tacticalTip:
+        'Resolve Attack on Turn 1 for a free Defense turn, then full-block to bring Blitz Reflex back online faster.',
+      keywords: ['blitz reflex', 'kira', 'free turn', 'evasive dodge', 'cooldown'],
+    },
+    tight_leash: {
+      term: 'Tight Leash & Leash Tension',
+      shortTag: 'Božena Tether Payoff',
+      summary: 'Božena’s passive building Leash Tension (0–3) on Defense, TECH, and Shield blocks to empower Baron’s Unleashed Maul.',
+      mechanics:
+        'Each Defense or TECH Turn—or Shield block absorbing Mutant damage—adds +1 Leash Tension (max 3). Committing Attack consumes all Tension so Baron adds +5 DMG, -4 Armor shred, and +4 Stagger per stack.',
+      tacticalTip:
+        'Stack 2–3 Tension behind Shield or use Grand Verdict (+2 Tension) before unleashing Baron on armored or charging Mutants.',
+      keywords: ['tight leash', 'leash tension', 'unleashed maul', 'bozena', 'baron'],
+    },
+    touche: {
+      term: 'Touché',
+      shortTag: 'Leopold Precision',
+      summary: 'Leopold’s fencing passive dealing +5 bonus damage and +4 Stagger when attacking a frontline Mutant telegraphing an attack.',
+      mechanics:
+        'Triggers automatically on Attack Turns whenever the frontline Mutant intends an offensive action (Attack, Heavy, Charge, Acid, or Leech), adding +5 damage and +4 Stagger pressure toward Broken Stance.',
+      tacticalTip:
+        'Use Push [R] to bring a charging or attacking Mutant into the front slot so every Attack stack triggers Touché.',
+      keywords: ['touche', 'touché', 'leopold', 'stagger', 'duelist'],
     },
   },
 };

@@ -159,6 +159,30 @@ export const GLOSSARY_TERMS: readonly GlossaryTermMeta[] = [
     accent: 'rose',
     relatedTerms: ['shield', 'stagger', 'thermal_charge'],
   },
+  {
+    id: 'optical_cloak',
+    category: 'status',
+    accent: 'rose',
+    relatedTerms: ['armor_pierce', 'cleave'],
+  },
+  {
+    id: 'blitz_reflex',
+    category: 'board',
+    accent: 'cyan',
+    relatedTerms: ['held_tiles', 'overdrive'],
+  },
+  {
+    id: 'tight_leash',
+    category: 'offense',
+    accent: 'gold',
+    relatedTerms: ['armor_shred', 'stagger', 'shield'],
+  },
+  {
+    id: 'touche',
+    category: 'offense',
+    accent: 'cyan',
+    relatedTerms: ['stagger', 'riposte', 'armor_pierce'],
+  },
 ];
 
 export const PASSIVE_TO_GLOSSARY_TERM: Record<EnemyPassiveKind, GlossaryTermId> = {

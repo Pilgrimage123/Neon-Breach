@@ -180,8 +180,8 @@ export function getEncounterBudgetForNode(
   isBreather = false,
 ): EncounterBudgetSpec {
   if (nodeType === 'ELITE') {
-    const tierDelta = difficultyTier === 1 ? -4 : difficultyTier === 2 ? -2 : difficultyTier >= 4 ? 3 : 0;
-    const baseMax = layer >= 6 ? 44 : 36;
+    const tierDelta = difficultyTier === 1 ? -4 : difficultyTier === 2 ? -2 : difficultyTier === 4 ? 3 : difficultyTier === 5 ? 5 : 0;
+    const baseMax = layer >= 6 ? 48 : 38;
     const budgetFloorGap = layer >= 6 ? 7 : 12;
     const minBudget = Math.max(22, baseMax - budgetFloorGap + tierDelta);
     const maxBudget = Math.max(minBudget + 4, baseMax + tierDelta);
@@ -227,8 +227,8 @@ export function getEncounterBudgetForNode(
   }
 
   const tierBonus =
-    difficultyTier === 1 ? -4 : difficultyTier === 2 ? -2 : difficultyTier === 4 ? 2 : difficultyTier === 5 ? 3 : 0;
-  const layerGrowth = Math.min(12, Math.round((layer - 1) * 1.5));
+    difficultyTier === 1 ? -4 : difficultyTier === 2 ? -2 : difficultyTier === 4 ? 2 : difficultyTier === 5 ? 5 : 0;
+  const layerGrowth = Math.min(16, Math.round((layer - 1) * 2));
   const maxBudget = Math.max(20, 25 + layerGrowth + tierBonus);
   const minBudget = Math.max(14, maxBudget - 8);
   return {

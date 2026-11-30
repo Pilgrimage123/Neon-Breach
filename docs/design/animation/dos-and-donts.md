@@ -11,7 +11,7 @@ Read this checklist before authoring, baking, or coding any new animation in Neo
 
 Use these real project outcomes as your compass before choosing an approach:
 
-- **✅ Gold Standard — Tier A Mutants & Heroes (`Rabid MutDog`, `Bile Spitter`, `Carapace Brute`, `Feral Nurse`, `Kira`, `Auraline`)**: Crisp `4×4` multi-frame sheets (`blendDuration = 0`) paired with the 4-Layer `proceduralJuiceCore` (symplectic springs, `FourKnotSpine`, and algorithmically scanned VFX landmarks). Delivers the highest visual clarity, weight, and maintainability.
+- **✅ Gold Standard — Tier A Mutants & Heroes (`Rabid MutDog`, `Bile Spitter`, `Carapace Brute`, `Feral Nurse`, `Kira`, `Auraline`, `Božena`+`Baron`, `Leopold`)**: Crisp `4×4` / `4×2` multi-frame sheets (`blendDuration = 0`) paired with the 4-Layer `proceduralJuiceCore` (symplectic springs, `FourKnotSpine`, and algorithmically scanned VFX landmarks). Delivers the highest visual clarity, weight, and maintainability.
 - **⚠️ Early-Phase Legacy — Hero (`Zuri`)**: Functional, but rooted in an early-phase multi-sheet architecture (`HeroAnimator` + per-row `rowScale` stitching). Do not copy these workarounds for new characters; converge new work on the Tier A `proceduralJuiceCore` standard.
 - **❌ Cautionary / Unsuccessful — Restorative Clinic Nurse (`NurseStageCanvas`)**: Unwarped `4.2 fps` cross-dissolve + `trajectoryWarp` ping-pong caused persistent double-exposure ghosting. Formally banned.
 - **❌ Cautionary / Low-ROI — Title Emblem (`TitleEmblemStage`)**: Even with `9` keyframes and a `42`-triangle `Anatomical Warp Lattice`, warping disparate illustrated key-art poses in Canvas2D carries heavy calibration cost and still feels less cohesive than crisp Tier A sprite-sheet + rig-physics animation. Avoid Paradigm 1 key-art morphing for future characters or showcases unless strictly justified.
@@ -80,7 +80,7 @@ Use these real project outcomes as your compass before choosing an approach:
 - **✅ Do** follow the **Tier A Modular Recipe**: split each new controller into `*JuiceState` + `*JuiceBranches` + `*JuiceStepper` + a thin `*JuiceController` barrel, register it in `MUTANT_ANIMATION_REGISTRY` and `TIER_A_LAB_ARCHETYPES` (`DEV` Animation Lab), and use `stepHorizontalFlip` from `proceduralJuiceCore.ts` for 2.5D turns.
   - **❌ Don't** cram state, branch selection, and physics stepping into a single monolithic controller or reimplement spring/flip math ad-hoc.
   - **Why**: This exact 4-file structure + `proceduralJuiceCore.ts` powers `Rabid MutDog`, `Carapace Brute`, and `Feral Nurse`, keeping each file small, testable, and immediately tunable in `?devLabs=1`.
-- **✅ Do** keep a single state authority per actor (`*JuiceController` for Mutants, `HeroAnimator` for Heroes), advance `blendTimer` *after* branch frame selection, and guard `blendDuration <= 0` before division.
+- **✅ Do** keep a single state authority per actor (`*JuiceController` for Mutants and Tier A Heroes, `HeroAnimator` for legacy `Zuri`), advance `blendTimer` *after* branch frame selection, and guard `blendDuration <= 0` before division.
   - **❌ Don't** double-sample legacy `sample*Frame` alongside a `*JuiceController`, or divide `blendTimer / blendDuration` without guarding `<= 0`.
   - **Why**: Duplicate sampling causes conflicting pose state, and `0 / 0 = NaN` breaks rendering on `dt = 0` hitstop ticks.
 - **✅ Do** phase-lock procedural hop arcs (`hopYPx = 0` on grounded contact/landing frames) and keep `u_uvDistort` strictly `[0, 0]` during idle and locomotion.

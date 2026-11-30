@@ -264,7 +264,8 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
         (frontIntent.kind === 'attack' ||
           frontIntent.kind === 'heavy' ||
           frontIntent.kind === 'charge' ||
-          frontIntent.kind === 'acid'),
+          frontIntent.kind === 'acid' ||
+          frontIntent.kind === 'leech'),
     );
     const toucheBonusDamage = toucheTriggered ? (heroSpec.duelist?.toucheBonusDamage ?? 0) : 0;
     const totalDamage = baseTotal + toucheBonusDamage;

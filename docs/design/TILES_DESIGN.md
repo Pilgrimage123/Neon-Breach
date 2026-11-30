@@ -7,7 +7,7 @@
 
 ## 1. Fundamental Tile Paradigm
 
-1. **Master Tile Pool (`masterPool`):** Each Hero maintains a persistent Master Tile Pool built from her **Innate Core Tiles** (`5` for Kira and Zuri, `6` for Auraline including 3 Duds) plus Tiles injected by equipped **AI Skill Chips** up to her **Memory** budget (`12` / `14` / `13`).
+1. **Master Tile Pool (`masterPool`):** Each Hero maintains a persistent Master Tile Pool built from her **Innate Core Tiles** (`5` for Kira, Zuri, Božena, and Leopold; `6` for Auraline including 3 Duds) plus Tiles injected by equipped **AI Skill Chips** up to her **Memory** budget (`12` Kira / `14` Auraline / `13` Zuri / `13` Božena / `13` Leopold).
 2. **Board (`combat.board`):** Draws `6` Tiles per Turn by default (`BOARD_CAPACITY = 6`), expandable up to `9` via **UpCharge** (`MAX_UPCHARGE_BOARD_CAPACITY = 9`). Committing one color (`Attack`, `Defense`, `TECH`) resolves all unjammed Tiles of that color together; `4+` matching Tiles (`3+` with *Surge Resonator*) trigger a **Stack Surge**.
 3. **Tile Modifiers & Traits:**
    - **Base Value (`value`):** Primary damage or Shield output.

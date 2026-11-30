@@ -132,7 +132,7 @@ export function SectorNodeBriefingBar({
           <span
             title={
               lang === 'cs'
-                ? 'Série bojů bez ošetřovny (+10 % kreditů za boj, max +25 CR)'
+                ? 'Série bojů bez návštěvy Rodinného krbu (+10 % kreditů za boj, max +25 CR)'
                 : 'Combat streak bonus (+10% credits per consecutive fight, max +25 CR)'
             }
             className="rounded bg-amber-500/20 border border-amber-400/45 px-1.5 py-0.5 font-mono-tabular text-[11px] font-bold text-amber-200 shrink-0"

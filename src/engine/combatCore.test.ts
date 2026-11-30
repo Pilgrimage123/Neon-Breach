@@ -1810,4 +1810,89 @@ test('Leopold Overdrive (Grand Fleche) deals 15 Armor-piercing damage across all
   }
 });
 
+test('Leopold Riposte + kinetic_reflector accumulates reflectedDamage, Touché triggers on leech, and Grand Fleche staggers Heavy/Charge', () => {
+  const base = createInitialRun(113, 'leopold');
+  const enemyTurnRun: RunState = {
+    ...base,
+    hero: { ...base.hero, shield: 10, implants: ['kinetic_reflector'] },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_RESOLVED',
+      totalDamageDealt: 0,
+      enemies: [
+        {
+          ...base.combat!.enemies[0],
+          id: 'e_leech',
+          hp: 30,
+          maxHp: 30,
+          armor: 0,
+          shieldPips: 0,
+          intentCycle: [{ kind: 'leech', value: 4, secondaryValue: 3 }],
+          currentIntentIndex: 0,
+        },
+      ],
+    },
+  };
+
+  // Touché triggers on leech intent
+  const atkPreview = previewColorResolution(
+    { ...enemyTurnRun, combat: { ...enemyTurnRun.combat!, phase: 'PLAYER_IDLE' } },
+    'attack',
+  );
+  if (atkPreview.tileCount > 0) {
+    assert.equal(atkPreview.toucheTriggered, true);
+  }
+
+  // Riposte (5 dmg) + Kinetic Reflector (3 dmg) = 8 reflectedDamage
+  const afterEnemy = executeSingleEnemyAction(enemyTurnRun, 0);
+  assert.equal(afterEnemy.combat?.enemies[0].hp, 22);
+  assert.equal(afterEnemy.combat?.totalDamageDealt, 8);
+
+  // Grand Fleche (15 Pierce + 4 extraStagger = 19 >= 16) staggers Heavy/Charge enemy
+  const odRun: RunState = {
+    ...base,
+    hero: { ...base.hero, overdrive: 100 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_IDLE',
+      enemies: [
+        {
+          ...base.combat!.enemies[0],
+          id: 'e_heavy',
+          hp: 30,
+          maxHp: 30,
+          armor: 10,
+          shieldPips: 0,
+          intentCycle: [{ kind: 'heavy', value: 8 }],
+          currentIntentIndex: 0,
+        },
+      ],
+    },
+  };
+  const afterOd = executeOverdrive(odRun);
+  assert.equal(afterOd.combat?.enemies[0].staggered, true);
+});
+
+test('Family Crest resonance does not permanently mutate keptTiles upcharge', () => {
+  const base = createInitialRun(114, 'kira');
+  const crestRun: RunState = {
+    ...base,
+    hero: {
+      ...base.hero,
+      bloodlineCrest: { primary: 'attack', secondary: 'defense', bonusValue: 2 },
+    },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_IDLE',
+      board: [
+        { id: 'a1', type: 'attack', sourceId: 's', value: 4, isHeldFromPrevTurn: false },
+        { id: 'd1', type: 'defense', sourceId: 's', value: 4, isHeldFromPrevTurn: false },
+      ],
+    },
+  };
+  const afterAtk = resolvePlayerColor(crestRun, 'attack');
+  const keptDef = afterAtk.combat?.board.find((t) => t.id === 'd1');
+  assert.equal(keptDef?.upcharge ?? 0, 0);
+});
+
 

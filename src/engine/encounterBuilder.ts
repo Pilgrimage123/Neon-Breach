@@ -224,7 +224,7 @@ export function buildEncounterSpec(
   if (layer === 0) {
     return [
       { archetype: 'larva', idSuffix: 'l0_1', hpBonus: 0, initialIntentIndex: 0 },
-      { archetype: 'stalker', idSuffix: 'l0_2', hpBonus: -4, initialIntentIndex: 0 },
+      { archetype: 'stalker', idSuffix: 'l0_2', hpBonus: 0, initialIntentIndex: 0 },
     ];
   }
 
@@ -270,25 +270,10 @@ export function buildEncounterSpec(
     selected.push('larva', 'stinger');
   }
 
-  const lateBonus =
-    nodeType === 'ELITE'
-      ? Math.min(10, Math.floor(layer * 1.1))
-      : Math.min(8, Math.floor(layer * 0.9));
   return selected.map((archetype, idx) => ({
     archetype,
     idSuffix: `${nodeType === 'ELITE' ? 'elite' : isBreather ? `l${layer}_${lane}_b` : `l${layer}_${lane}`}_${idx + 1}`,
-    hpBonus:
-      archetype === 'larva'
-        ? nodeType === 'ELITE'
-          ? 0
-          : Math.min(2, Math.floor(lateBonus * 0.4))
-        : isBreather
-          ? 0
-          : archetype === 'brute'
-            ? lateBonus
-            : nodeType === 'ELITE'
-              ? Math.min(6, Math.floor(layer * 0.7))
-              : lateBonus,
+    hpBonus: 0,
     initialIntentIndex: 0,
   }));
 }

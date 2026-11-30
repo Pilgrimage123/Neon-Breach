@@ -1,6 +1,8 @@
 import type { Dispatch, SetStateAction } from 'react';
+import { HERO_SPECS } from '../../engine/data';
 import type {
   CombatDirectorState,
+  EnemyIntent,
   HeroState,
   HeroThreatPreview,
   TileType,
@@ -18,6 +20,8 @@ export interface CombatHeroHeaderPodProps {
   heroThreat: HeroThreatPreview;
   blitzReflexCooldown?: number;
   primedDrone?: TileType | null;
+  leashTension?: number;
+  frontEnemyIntentKind?: EnemyIntent['kind'] | null;
   isCompactLandscape: boolean;
   hasUltraDenseEnemyRow: boolean;
   hcBorderClass: string;
@@ -40,6 +44,8 @@ export function CombatHeroHeaderPod({
   heroThreat,
   blitzReflexCooldown = 0,
   primedDrone = null,
+  leashTension = 0,
+  frontEnemyIntentKind = null,
   isCompactLandscape,
   hasUltraDenseEnemyRow,
   hcBorderClass,
@@ -249,10 +255,48 @@ export function CombatHeroHeaderPod({
                 className="font-bold text-[#FFC700] whitespace-nowrap"
               >
                 {primedDrone === 'attack'
-                  ? '🛸 HAWK +4⚔'
+                  ? `🛸 HAWK +${HERO_SPECS.zuri.triDroneSync?.attackPierceDamage ?? 4}⚔`
                   : primedDrone === 'defense'
-                    ? '🛸 AEGIS +4🛡'
-                    : '🛸 MED +3💚'}
+                    ? `🛸 AEGIS +${HERO_SPECS.zuri.triDroneSync?.defenseShield ?? 7}🛡`
+                    : `🛸 MED +${HERO_SPECS.zuri.triDroneSync?.techHeal ?? 4}💚`}
+              </span>
+            )}
+            {hero.characterId === 'bozena' && (
+              <span
+                data-testid="hero-leash-tension-badge"
+                className={`font-bold whitespace-nowrap ${
+                  leashTension > 0 ? 'text-[#F472B6]' : 'text-slate-400'
+                }`}
+              >
+                {`🐕 LEASH ${leashTension}/${HERO_SPECS.bozena.tightLeash?.maxTension ?? 3}`}
+              </span>
+            )}
+            {hero.characterId === 'leopold' && (hero.shield > 0 || (
+              frontEnemyIntentKind === 'attack' ||
+              frontEnemyIntentKind === 'heavy' ||
+              frontEnemyIntentKind === 'charge' ||
+              frontEnemyIntentKind === 'acid' ||
+              frontEnemyIntentKind === 'leech'
+            )) && (
+              <span
+                data-testid="hero-duelist-badge"
+                className="font-bold text-[#FFC700] whitespace-nowrap"
+              >
+                {hero.shield > 0 ? `⚔ RIPOSTE ${HERO_SPECS.leopold.duelist?.riposteDamage ?? 5}` : ''}
+                {hero.shield > 0 && (
+                  frontEnemyIntentKind === 'attack' ||
+                  frontEnemyIntentKind === 'heavy' ||
+                  frontEnemyIntentKind === 'charge' ||
+                  frontEnemyIntentKind === 'acid' ||
+                  frontEnemyIntentKind === 'leech'
+                ) ? ' · ' : ''}
+                {(
+                  frontEnemyIntentKind === 'attack' ||
+                  frontEnemyIntentKind === 'heavy' ||
+                  frontEnemyIntentKind === 'charge' ||
+                  frontEnemyIntentKind === 'acid' ||
+                  frontEnemyIntentKind === 'leech'
+                ) ? '⚡ TOUCHÉ' : ''}
               </span>
             )}
           </div>

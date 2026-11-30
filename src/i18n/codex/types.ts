@@ -24,7 +24,11 @@ export type GlossaryTermId =
   | 'stagger'
   | 'tile_hex'
   | 'caustic_slag'
-  | 'overwhelm';
+  | 'overwhelm'
+  | 'optical_cloak'
+  | 'blitz_reflex'
+  | 'tight_leash'
+  | 'touche';
 
 export interface GlossaryEntryText {
   term: string;

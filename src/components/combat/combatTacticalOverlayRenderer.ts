@@ -626,9 +626,13 @@ export function renderTacticalViewPlaquesPass(params: {
               ? '◆'
               : enemy.archetype === 'spitter'
                 ? '⬡'
-                : enemy.archetype === 'brute'
-                  ? '■'
-                  : '◉';
+                : enemy.archetype === 'mutdog'
+                  ? '✦'
+                  : enemy.archetype === 'feral_nurse'
+                    ? '✚'
+                    : enemy.archetype === 'brute'
+                      ? '■'
+                      : '◉';
 
     ctx.fillStyle = '#020617';
     ctx.fillRect(epx - 2, epy - 2, ePlaqueW + 4, ePlaqueH + 4);

@@ -24,11 +24,13 @@ export interface EnemyAttackClassification {
 }
 
 /**
- * Pure archetype-aware classifier for all 3 heroes:
+ * Pure archetype-aware classifier for all 5 heroes:
  * - Zuri: 100% ranged aerial drone commander (Strike Drone plasma volleys; never melee clash).
  * - Auraline: 100% ranged twin-barrel plasma scattergun (spread pellets; never melee clash).
  * - Kira: Hybrid melee/pistol (high-plasma dash-kick melee clashes on Surges/heavy/odd turns;
  *   cyber-pistol ranged cuts on standard/multi-target volleys).
+ * - Božena: Tethered dual-actor melee/crozier clash alongside Baron.
+ * - Leopold: 100% acrobatic plasma-rapier melee clash.
  */
 export function classifyHeroAttackStaging(params: {
   charId: CharacterId;
@@ -127,10 +129,10 @@ export function classifyHeroAttackStaging(params: {
 }
 
 /**
- * Pure archetype-aware classifier for all 7 enemy archetypes:
+ * Pure archetype-aware classifier for all 9 enemy archetypes:
  * - Bile Spitter (`enemy_acid` without `clawRend`): Two-Beat ranged acid bile cut-in.
  * - Stinger (attack / heavy dart barrage): Two-Beat ranged bio-venom dart cut-in.
- * - Larva, Skitter, Stalker, Brute, Boss, and Spitter `clawRend`: In-your-face melee clash.
+ * - Larva, Skitter, Stalker, MutDog, Feral Nurse, Brute, Boss, and Spitter `clawRend`: In-your-face melee clash.
  */
 export function classifyEnemyAttackStaging(params: {
   archetype: EnemyArchetype;

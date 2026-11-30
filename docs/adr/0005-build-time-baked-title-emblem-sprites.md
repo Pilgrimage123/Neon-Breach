@@ -4,7 +4,7 @@ status: superseded by ADR-0011
 
 # 0005. Build-Time Baked Title Emblem Sprites and Offline Static Masks
 
-The Title Emblem displays five `960 × 541` keyframe illustrations (`K0–K4`) immediately on the Title Screen, where runtime multi-pass BFS alpha extraction previously cost ~180 ms of main-thread work and forced mutable `HTMLCanvasElement` pixel buffers. We decided to bake all five Emblem Keyframes and the Static Lockup Plane (`lockup_plane0.png`) offline via `scripts/bakeTitleSprites.ts` using `sharp` (invoked explicitly via `npm run bake:title`), commit the baked PNGs to `src/assets/sprites/baked/` alongside a hash manifest, move the unbaked checkerboard originals to `assets-src/title/`, and decode baked PNGs at runtime via off-main-thread `createImageBitmap()`, while leaving combat hero and enemy sprite sheets on runtime `src/utils/spriteCutout.ts`.
+The Title Emblem displays five `960 × 541` keyframe illustrations (`K0–K4`) immediately on the Title Screen, where runtime multi-pass BFS alpha extraction previously cost ~180 ms of main-thread work and forced mutable `HTMLCanvasElement` pixel buffers. We decided to bake all five Emblem Keyframes and the Static Lockup Plane (`lockup_plane0.png`) offline via `scripts/bakeSprites.ts --only=title` (originally `scripts/bakeTitleSprites.ts`, superseded by `ADR-0011`) using `sharp` (invoked explicitly via `npm run bake:title`), commit the baked PNGs to `src/assets/sprites/baked/` alongside a hash manifest, move the unbaked checkerboard originals to `assets-src/title/`, and decode baked PNGs at runtime via off-main-thread `createImageBitmap()`, while leaving combat hero and enemy sprite sheets on runtime `src/utils/spriteCutout.ts`.
 
 ## Considered Options
 
