@@ -1,5 +1,5 @@
 import { getEffectiveEnemyIntentValue } from '../../engine/reinforcementDirector';
-import type { EnemyIntent } from '../../engine/types';
+import type { CharacterId, EnemyIntent } from '../../engine/types';
 import { TRANSLATIONS, type Language } from '../../i18n/translations';
 import { createInitialHeroAnimState } from '../../utils/heroAnimator';
 import {

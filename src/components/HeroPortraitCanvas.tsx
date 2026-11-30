@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { getPreloadedPortraitFrame, loadPortraitFrame } from '../assets/assetPreloader';
 import type { CharacterId } from '../engine/types';
-import { AURALINE_SHEET_FRAMES } from '../utils/auralineSpriteSheet';
+import {
+  AURALINE_PORTRAIT_BUST_CROP,
+  AURALINE_SHEET_FRAMES,
+} from '../utils/auralineSpriteSheet';
 import { KIRA_SHEET_A_FRAMES } from '../utils/kiraSpriteSheet';
 import { ZURI_SHEET_FRAMES } from '../utils/zuriSpriteSheet';
 
 export interface HeroPortraitCanvasProps {
   characterId: CharacterId;
   active: boolean;
-  variant?: 'codex' | 'title';
+  variant?: 'codex' | 'title' | 'dossier';
   compact?: boolean;
 }
 
@@ -18,21 +21,36 @@ function drawPortraitToCanvas(
   rectW: number,
   rectH: number,
   pad: number,
+  crop?: { x: number; y: number; w: number; h: number },
 ): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
+  const srcX = crop ? crop.x : 0;
+  const srcY = crop ? crop.y : 0;
+  const srcW = crop ? crop.w : rectW;
+  const srcH = crop ? crop.h : rectH;
+  if (crop) {
+    // Fill bust portrait cleanly edge-to-edge so face, monocle, and chest reactor dominate the frame
+    const scale = Math.max(canvas.width / srcW, canvas.height / srcH);
+    const dw = srcW * scale;
+    const dh = srcH * scale;
+    const dx = (canvas.width - dw) * 0.5;
+    const dy = canvas.height - dh;
+    ctx.drawImage(frame, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+    return;
+  }
   const scale = Math.min(
-    (canvas.width - pad * 2) / rectW,
-    (canvas.height - pad * 2) / rectH,
+    (canvas.width - pad * 2) / srcW,
+    (canvas.height - pad * 2) / srcH,
   );
-  const dw = rectW * scale;
-  const dh = rectH * scale;
+  const dw = srcW * scale;
+  const dh = srcH * scale;
   const dx = (canvas.width - dw) * 0.5;
-  const dy = canvas.height - dh - 2;
-  ctx.drawImage(frame, dx, dy, dw, dh);
+  const dy = canvas.height - dh - 4;
+  ctx.drawImage(frame, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
 }
 
 export function HeroPortraitCanvas({
@@ -54,12 +72,13 @@ export function HeroPortraitCanvas({
         : characterId === 'zuri'
           ? ZURI_SHEET_FRAMES[8]
           : KIRA_SHEET_A_FRAMES[0];
-    const pad = variant === 'codex' ? 3 : 4;
+    const crop = characterId === 'auraline' ? AURALINE_PORTRAIT_BUST_CROP : undefined;
+    const pad = variant === 'codex' ? 4 : 6;
 
     const paint = (frame: HTMLCanvasElement) => {
       const canvas = canvasRef.current;
       if (!canvas || cancelled) return;
-      drawPortraitToCanvas(canvas, frame, rect.w, rect.h, pad);
+      drawPortraitToCanvas(canvas, frame, rect.w, rect.h, pad, crop);
       setReady(true);
     };
 
@@ -81,6 +100,27 @@ export function HeroPortraitCanvas({
   const isAuraline = characterId === 'auraline';
   const isZuri = characterId === 'zuri';
 
+  if (variant === 'dossier') {
+    const borderTone = isAuraline
+      ? 'border-[#FFC700]/75 bg-gradient-to-b from-amber-950/45 via-slate-950/75 to-cyan-950/40'
+      : isZuri
+        ? 'border-[#10B981]/75 bg-gradient-to-b from-emerald-950/45 via-slate-950/75 to-slate-950/90'
+        : 'border-[#00F0FF]/75 bg-gradient-to-b from-cyan-950/45 via-slate-950/75 to-slate-950/90';
+
+    return (
+      <canvas
+        ref={canvasRef}
+        width={176}
+        height={216}
+        data-testid={`codex-dossier-portrait-${characterId}`}
+        aria-hidden="true"
+        className={`h-[84px] w-[68px] sm:h-[96px] sm:w-[78px] shrink-0 rounded-xl border transition-opacity duration-150 ${borderTone} ${
+          ready ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    );
+  }
+
   if (variant === 'codex') {
     const borderTone = isAuraline
       ? active
@@ -97,8 +137,8 @@ export function HeroPortraitCanvas({
     return (
       <canvas
         ref={canvasRef}
-        width={52}
-        height={64}
+        width={104}
+        height={128}
         aria-hidden="true"
         className={`h-11 w-9 shrink-0 rounded-lg border transition-opacity duration-150 ${borderTone} ${
           ready ? 'opacity-100' : 'opacity-0'
@@ -110,8 +150,8 @@ export function HeroPortraitCanvas({
   return (
     <canvas
       ref={canvasRef}
-      width={68}
-      height={84}
+      width={136}
+      height={168}
       className={`${
         compact ? 'h-[48px] w-[38px]' : 'h-[60px] w-[48px] sm:h-[64px] sm:w-[52px]'
       } shrink-0 rounded-lg border transition-all duration-200 ${

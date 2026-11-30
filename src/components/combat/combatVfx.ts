@@ -547,23 +547,30 @@ export function spawnStyledProjectileVolley(
   } = params;
 
   if (profile === 'scattergun') {
-    const pellets = isOverdrive || isCrit ? [-16, -6, 4, 14, 22] : [-13, -4, 5, 14];
+    const pellets = isOverdrive || isCrit ? [-20, -10, 0, 10, 20, 28] : [-17, -7, 2, 11, 20];
     for (let i = 0; i < pellets.length; i++) {
       const spreadY = pellets[i];
-      const color = i === 0 ? '#FFE066' : i % 2 === 1 ? '#FFC700' : '#FF6B35';
+      const color =
+        i === 2
+          ? '#FFFFFF'
+          : i % 2 === 1
+            ? '#FFC700'
+            : '#00F0FF';
       spawnBolt(
         sim,
         sx + (i % 2 === 0 ? 0 : -4),
-        sy + spreadY * 0.28,
-        tx + (i - 1.5) * 4,
+        sy + spreadY * 0.26,
+        tx + (i - 2) * 5,
         ty + spreadY,
         color,
         i === 0 ? onPrimaryImpact : undefined,
         'scattergun',
-        flightSec !== undefined ? flightSec * (0.94 + i * 0.03) : undefined,
+        flightSec !== undefined ? flightSec * (0.92 + i * 0.03) : undefined,
       );
     }
-    spawnBurst(sim, sx, sy, isCrit ? 16 : 11, '#FFC700', 0, isCrit ? 1.15 : 0.95);
+    spawnBurst(sim, sx, sy, isCrit ? 16 : 11, '#00F0FF', 1, isCrit ? 1.22 : 1.05);
+    spawnBurst(sim, sx, sy, isCrit ? 10 : 7, '#FFC700', 1, isCrit ? 1.15 : 0.96);
+    spawnBurst(sim, sx, sy, 4, '#E0F7FF', 0, 1.12);
     return;
   }
 

@@ -4,7 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import {
-  AURALINE_CANONICAL_HEIGHT,
+  AURALINE_CELL_HEIGHT,
+  AURALINE_CELL_WIDTH,
+  AURALINE_PORTRAIT_BUST_CROP,
   AURALINE_SHEET_A_FRAMES,
   AURALINE_SHEET_B_FRAMES,
   AURALINE_SHEET_FRAMES,
@@ -25,10 +27,10 @@ function readPngDimensions(relPath: string): { width: number; height: number } {
   };
 }
 
-test('all 32 Auraline dual 4x4 sprite sheet frames lie cleanly inside 1024x1024 sheet bounds and normalize to 230.2px height', () => {
-  assert.equal(AURALINE_SHEET_A_FRAMES.length, 16);
-  assert.equal(AURALINE_SHEET_B_FRAMES.length, 16);
-  assert.equal(AURALINE_SHEET_FRAMES.length, 32);
+test('all 16 Auraline dual 4x2 portrait sprite sheet frames lie cleanly inside 1200x896 sheet bounds and normalize sole-to-crown body height to ~146.4px', () => {
+  assert.equal(AURALINE_SHEET_A_FRAMES.length, 8);
+  assert.equal(AURALINE_SHEET_B_FRAMES.length, 8);
+  assert.equal(AURALINE_SHEET_FRAMES.length, 16);
 
   const dimsA = readPngDimensions('src/assets/sprites/baked/auraline_sheet_a.png');
   const dimsB = readPngDimensions('src/assets/sprites/baked/auraline_sheet_b.png');
@@ -36,34 +38,45 @@ test('all 32 Auraline dual 4x4 sprite sheet frames lie cleanly inside 1024x1024 
   assert.equal(dimsA.height, AURALINE_SHEET_HEIGHT);
   assert.equal(dimsB.width, AURALINE_SHEET_WIDTH);
   assert.equal(dimsB.height, AURALINE_SHEET_HEIGHT);
-  assert.equal(dimsA.width, 1024);
-  assert.equal(dimsA.height, 1024);
+  assert.equal(dimsA.width, 1200);
+  assert.equal(dimsA.height, 896);
 
   const vfxDims = readPngDimensions('src/assets/images/auraline_surge_blast_vfx.png');
   assert.equal(vfxDims.width, 1086);
   assert.equal(vfxDims.height, 362);
 
   for (const frame of AURALINE_SHEET_FRAMES) {
-    assert.equal(frame.w, 256, `${frame.id} must be 256px wide`);
-    assert.equal(frame.h, 256, `${frame.id} must be 256px tall`);
+    assert.equal(frame.w, AURALINE_CELL_WIDTH, `${frame.id} must be 300px wide`);
+    assert.equal(frame.h, AURALINE_CELL_HEIGHT, `${frame.id} must be 448px tall`);
     assert.ok(frame.x >= 0 && frame.y >= 0, `${frame.id} has negative origin`);
     assert.ok(frame.x + frame.w <= AURALINE_SHEET_WIDTH, `${frame.id} overflows sheet width`);
     assert.ok(frame.y + frame.h <= AURALINE_SHEET_HEIGHT, `${frame.id} overflows sheet height`);
-    assert.ok(frame.anchorX >= 100 && frame.anchorX <= 150, `${frame.id} invalid anchorX ${frame.anchorX}`);
-    assert.equal(frame.bottomY, 249, `${frame.id} must be sole-locked at bottomY = 249`);
+    assert.ok(frame.anchorX >= 120 && frame.anchorX <= 160, `${frame.id} invalid anchorX ${frame.anchorX}`);
+    assert.equal(frame.bottomY, 440, `${frame.id} must be sole-locked at bottomY = 440`);
     assert.ok(
-      Math.abs(238 * frame.rowScale - 173) <= 1,
-      `${frame.id} effective standing height deviates from 173px`,
+      Math.abs(238 * frame.rowScale - 146.4) <= 1.2,
+      `${frame.id} effective sole-to-crown standing body height deviates from ~146.4px`,
     );
   }
 
-  // F11 (Artillery Surge Blast peak recoil roar pose) carries the scanned muzzle landmark
-  const f11 = AURALINE_SHEET_FRAMES[11];
-  assert.equal(f11.id, 'auraline_f11');
-  assert.deepEqual(f11.muzzleRel, { dx: 112, dy: -131.3 });
+  // Tight bust-focused portrait crop fits cleanly inside F0 (300x448) and frames face, monocle, and chest reactor
+  assert.ok(
+    AURALINE_PORTRAIT_BUST_CROP.x >= 60 &&
+      AURALINE_PORTRAIT_BUST_CROP.y >= 150 &&
+      AURALINE_PORTRAIT_BUST_CROP.w <= 136 &&
+      AURALINE_PORTRAIT_BUST_CROP.h <= 156 &&
+      AURALINE_PORTRAIT_BUST_CROP.x + AURALINE_PORTRAIT_BUST_CROP.w <= AURALINE_CELL_WIDTH &&
+      AURALINE_PORTRAIT_BUST_CROP.y + AURALINE_PORTRAIT_BUST_CROP.h <= AURALINE_CELL_HEIGHT,
+    'AURALINE_PORTRAIT_BUST_CROP must tightly frame face, monocle, and bust within F0 bounds',
+  );
+
+  // F7 (Artillery Surge Blast peak recoil roar pose) carries the scanned muzzle landmark
+  const f7 = AURALINE_SHEET_FRAMES[7];
+  assert.equal(f7.id, 'auraline_f7');
+  assert.deepEqual(f7.muzzleRel, { dx: 131, dy: -144.6 });
 });
 
-test('Auraline idle state cycles calm/curtsy/gun-inspect windows and snaps to tactical hover poses (attack->6, defense->13, tech->27)', () => {
+test('Auraline idle state cycles calm/curtsy/gun-inspect windows and snaps to tactical hover poses (attack->4, defense->9, tech->11)', () => {
   const idle = createInitialHeroAnimState();
   const baseCtx = { isDead: false, isVictory: false, hoveredColor: null, totalTime: 0.1 };
 
@@ -75,23 +88,22 @@ test('Auraline idle state cycles calm/curtsy/gun-inspect windows and snaps to ta
     const s = stepAuralineAnimState(idle, 0.016, { ...baseCtx, totalTime: t });
     curtsyFrames.add(s.frameIndex);
   }
-  assert.ok(curtsyFrames.has(23), 'curtsy loop should include frame 23');
-  assert.ok(curtsyFrames.has(24), 'curtsy loop should include frame 24');
+  assert.ok(curtsyFrames.has(14), 'curtsy window should include frame 14');
 
   const inspectSample = stepAuralineAnimState(idle, 0.016, { ...baseCtx, totalTime: 7.3 });
   assert.ok(
-    inspectSample.frameIndex === 25 || inspectSample.frameIndex === 26,
-    `expected idle2 gun-inspect frame 25..26, got ${inspectSample.frameIndex}`,
+    inspectSample.frameIndex === 8 || inspectSample.frameIndex === 4,
+    `expected idle2 gun-inspect frame 8 or 4, got ${inspectSample.frameIndex}`,
   );
 
   const atkHover = stepAuralineAnimState(idle, 0.016, { ...baseCtx, totalTime: 2.8, hoveredColor: 'attack' });
-  assert.equal(atkHover.frameIndex, 6);
+  assert.equal(atkHover.frameIndex, 4);
 
   const defHover = stepAuralineAnimState(idle, 0.016, { ...baseCtx, totalTime: 7.4, hoveredColor: 'defense' });
-  assert.equal(defHover.frameIndex, 13);
+  assert.equal(defHover.frameIndex, 9);
 
   const techHover = stepAuralineAnimState(idle, 0.016, { ...baseCtx, totalTime: 2.8, hoveredColor: 'tech' });
-  assert.equal(techHover.frameIndex, 27);
+  assert.equal(techHover.frameIndex, 11);
 });
 
 test('Auraline shoot, dash_kick (Artillery Surge Blast), and overdrive (Sovereign Broadside) stay 100% planted (xProgress = 0) and emit muzzle shots', () => {
@@ -107,7 +119,7 @@ test('Auraline shoot, dash_kick (Artillery Surge Blast), and overdrive (Sovereig
       shootFrames.push(sample.frameIndex);
     }
   }
-  assert.deepEqual(shootFrames, [7]);
+  assert.deepEqual(shootFrames, [5]);
   assert.equal(shootState.mode, 'idle');
 
   let surgeState = triggerAuralineAnimation(createInitialHeroAnimState(), 'dash_kick');
@@ -121,7 +133,7 @@ test('Auraline shoot, dash_kick (Artillery Surge Blast), and overdrive (Sovereig
       surgeFrames.push(sample.frameIndex);
     }
   }
-  assert.deepEqual(surgeFrames, [11]);
+  assert.deepEqual(surgeFrames, [7]);
   assert.equal(surgeState.mode, 'idle');
 
   let odState = triggerAuralineAnimation(createInitialHeroAnimState(), 'overdrive');
@@ -134,7 +146,7 @@ test('Auraline shoot, dash_kick (Artillery Surge Blast), and overdrive (Sovereig
       odShotFrames.push(sample.frameIndex);
     }
   }
-  assert.deepEqual(odShotFrames, [21]);
+  assert.deepEqual(odShotFrames, [7]);
   assert.equal(odState.mode, 'idle');
 });
 
@@ -152,9 +164,10 @@ test('Auraline hit, defeat, victory, and shouldAuralineAegisCounter work cleanly
   for (let i = 0; i < 30; i++) {
     const sample = stepCharacterAnimState(hitState, 0.02, 'auraline', ctx);
     hitState = sample.state;
+    assert.equal(sample.xProgress, 0, 'hit mode must keep Auraline boots planted at xProgress = 0');
     hitFrames.add(sample.frameIndex);
   }
-  assert.ok(hitFrames.has(14));
+  assert.ok(hitFrames.has(12));
   assert.equal(hitState.mode, 'idle');
 
   let deadState = createInitialHeroAnimState();
@@ -168,7 +181,7 @@ test('Auraline hit, defeat, victory, and shouldAuralineAegisCounter work cleanly
     lastDeadFrame = sample.frameIndex;
   }
   assert.equal(deadState.mode, 'defeat');
-  assert.equal(lastDeadFrame, 15);
+  assert.equal(lastDeadFrame, 13);
 
   let vicState = createInitialHeroAnimState();
   let finalVicFrame = -1;
@@ -182,12 +195,12 @@ test('Auraline hit, defeat, victory, and shouldAuralineAegisCounter work cleanly
     finalVicFrame = sample.frameIndex;
   }
   assert.equal(vicState.mode, 'victory');
-  assert.equal(finalVicFrame, 31);
+  assert.equal(finalVicFrame, 15);
 });
 
-test('Auraline frame F11 (Artillery Surge Blast strong-shot pose in auraline_sheet_a.png) has dense watertight opaque pixels and sole-locked boots', () => {
-  const f11 = AURALINE_SHEET_FRAMES[11];
-  assert.equal(f11.id, 'auraline_f11');
+test('Auraline frame F7 (Artillery Surge Blast strong-shot pose in auraline_sheet_a.png) has dense watertight opaque pixels, uncropped pouf, and sole-locked boots at bottomY = 440', () => {
+  const f7 = AURALINE_SHEET_FRAMES[7];
+  assert.equal(f7.id, 'auraline_f7');
 
   const buf = fs.readFileSync(path.resolve(process.cwd(), 'src/assets/sprites/baked/auraline_sheet_a.png'));
   let pos = 8, width = 0, height = 0, colorType = 0;
@@ -226,8 +239,8 @@ test('Auraline frame F11 (Artillery Surge Blast strong-shot pose in auraline_she
       }
       currRow[i] = val;
     }
-    if (y >= f11.y && y < f11.y + f11.h) {
-      for (let x = f11.x; x < f11.x + f11.w; x++) {
+    if (y >= f7.y && y < f7.y + f7.h) {
+      for (let x = f7.x; x < f7.x + f7.w; x++) {
         const alpha = bpp === 4 ? currRow[x * bpp + 3] : 255;
         if (alpha > 30) {
           opaqueCount++;
@@ -239,9 +252,9 @@ test('Auraline frame F11 (Artillery Surge Blast strong-shot pose in auraline_she
     const temp = prevRow; prevRow = currRow; currRow = temp;
   }
 
-  assert.ok(opaqueCount > 24000, `Expected >24000 opaque pixels in F11 cell, got ${opaqueCount}`);
-  assert.ok(minCharY <= f11.y + 30, `F11 head starts too low: ${minCharY - f11.y}`);
-  assert.equal(maxCharY - f11.y, 249, `F11 boot sole must sit at y=249, got ${maxCharY - f11.y}`);
+  assert.ok(opaqueCount > 36000, `Expected >36000 opaque pixels in F7 300x448 cell, got ${opaqueCount}`);
+  assert.ok(minCharY <= f7.y + 30 && minCharY >= f7.y + 3, `F7 pouf top out of expected headroom range: ${minCharY - f7.y}`);
+  assert.equal(maxCharY - f7.y, 440, `F7 boot sole must sit at y=440, got ${maxCharY - f7.y}`);
 });
 
 test('auraline_surge_blast_vfx.png has feathered zero-alpha right tail and top/bottom edges to prevent box cutoffs', () => {

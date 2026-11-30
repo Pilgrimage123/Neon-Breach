@@ -245,13 +245,14 @@ export function renderCombatStage(
     heroSample.state.mode,
   );
   const resolvedHeroFrame = sheetFrames[resolvedHeroFrameIndex] ?? heroFrame;
-  const effectiveHeroXProgress = isKiraDodging
-    ? heroSample.xProgress
-    : heroCutIn.isMeleeClash || (heroCutIn.active && heroCutIn.role === 'target')
+  const effectiveHeroXProgress =
+    charId === 'auraline'
       ? 0
-      : heroCutIn.active && charId === 'auraline'
-        ? Math.max(-0.06, Math.min(0.06, heroSample.xProgress))
-        : heroSample.xProgress;
+      : isKiraDodging
+        ? heroSample.xProgress
+        : heroCutIn.isMeleeClash || (heroCutIn.active && heroCutIn.role === 'target')
+          ? 0
+          : heroSample.xProgress;
 
   const {
     groundY,
@@ -273,9 +274,12 @@ export function renderCombatStage(
     resolvedHeroFrame.rowScale,
     canonicalHeight,
   );
-  const heroCutInDrawX = isKiraDodging
-    ? Math.max(w * 0.08, heroX + (heroCutIn.active ? heroCutIn.clashSlideX : 0))
-    : heroX + (heroCutIn.active ? heroCutIn.clashSlideX + heroCutIn.knockbackX : 0);
+  const heroCutInDrawX =
+    charId === 'auraline'
+      ? heroX
+      : isKiraDodging
+        ? Math.max(w * 0.08, heroX + (heroCutIn.active ? heroCutIn.clashSlideX : 0))
+        : heroX + (heroCutIn.active ? heroCutIn.clashSlideX + heroCutIn.knockbackX : 0);
 
   // Lazily sample enemy poses with dt=0 on frame 0 or paused redraws without advancing simulation timers
   const projectedShield = precomputedThreat?.shieldAfterPlayer ?? hero.shield;

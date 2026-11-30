@@ -159,19 +159,19 @@
       "id": "auralineSheetA",
       "source": "assets-src/heroes/auraline_sheet_a.png",
       "output": "src/assets/sprites/baked/auraline_sheet_a.png",
-      "width": 1024,
-      "height": 1024,
-      "sourceSha256": "57c07c3a7ac09feeaaeb48c5b37b7a99b315469076d0cdfb548bdfa53c18a5b8",
-      "outputSha256": "a13e2546d0e46e8ebd74f7c4969dab65f7577c1b15bb3d08ba2317ed916c2afe"
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "23a4ef58c3ee413f32d9d9f68f22f385d70bba515d07616c4c8a268a5ac6156b",
+      "outputSha256": "ed758f5f3c0cb85ca9affe8f6ebbcd1c4104b0e1177aef7e3c720ef5cd2af5cd"
     },
     {
       "id": "auralineSheetB",
       "source": "assets-src/heroes/auraline_sheet_b.png",
       "output": "src/assets/sprites/baked/auraline_sheet_b.png",
-      "width": 1024,
-      "height": 1024,
-      "sourceSha256": "b567ba887cedcdf2ee2171e17c8737abea69fdd200ae2878a8ff6a93d32898ea",
-      "outputSha256": "da5287e0398aea16107f0f6fb2e13a673b9fa09b70146949ca78e829f5eec822"
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "a91ea9a2b84db739f53a6882220f8530c63ac842aaf515c8e7ffbf84604b044d",
+      "outputSha256": "0ac2bdfc735f85ba9e24f10ce6339ddb7c5ce9556f3110def92cb0829e44e87b"
     },
     {
       "id": "kiraSheetA",

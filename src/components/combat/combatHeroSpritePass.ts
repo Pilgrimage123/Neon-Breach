@@ -62,10 +62,21 @@ export function resolveHeroCutInFrameIndex(
   if (charId === 'auraline') {
     return resolveAuralineCutInFrameIndex(cutIn, seqPhase, heroMode, fallbackIndex);
   }
+  if (heroMode === 'dodge' || heroMode === 'victory' || heroMode === 'defeat') {
+    return fallbackIndex;
+  }
   if (!cutIn.active || cutIn.poseOverride === 'none') return fallbackIndex;
-  const isWindup = seqPhase === 'windup' || seqPhase === 'travel';
+  const isWindup = seqPhase === 'windup';
   if (charId === 'zuri') {
-    if (cutIn.poseOverride === 'attack_pose') return isWindup ? 19 : 20;
+    if (cutIn.poseOverride === 'attack_pose') {
+      if (
+        fallbackIndex !== 8 &&
+        (heroMode === 'shoot' || heroMode === 'dash_kick' || heroMode === 'overdrive')
+      ) {
+        return fallbackIndex;
+      }
+      return isWindup ? 19 : 20;
+    }
     if (cutIn.poseOverride === 'brace_pose') return 46;
     if (cutIn.poseOverride === 'recoil_pose') return 2;
     return fallbackIndex;
@@ -122,15 +133,16 @@ export function renderHeroReflection(params: {
       : 1;
   if (!frameCanvas) return;
 
+  const reflScaleX = charId === 'auraline' ? 1 : heroCutIn.scaleX;
   if (webglRenderer) {
     webglRenderer.drawSprite({
       id: 'refl:hero',
       primarySource: frameCanvas,
       worldX: heroCutInDrawX,
       worldY: groundY + 1,
-      widthPx: refFrame.w * refScale * heroCutIn.scaleX,
+      widthPx: refFrame.w * refScale * reflScaleX,
       heightPx: refFrame.h * refScale,
-      anchorOffsetXPx: refFrame.anchorX * refScale * heroCutIn.scaleX,
+      anchorOffsetXPx: refFrame.anchorX * refScale * reflScaleX,
       anchorOffsetYPx: refFrame.bottomY * refScale,
       facingSign: 1,
       verticalScaleSign: -0.32 * heroSample.breathScaleY * heroCutIn.scaleY,
@@ -144,7 +156,7 @@ export function renderHeroReflection(params: {
     ctx.save();
     ctx.globalAlpha = 0.13 * heroReflDim;
     ctx.translate(heroCutInDrawX, groundY + 1);
-    ctx.scale(heroCutIn.scaleX, -0.32 * heroSample.breathScaleY * heroCutIn.scaleY);
+    ctx.scale(reflScaleX, -0.32 * heroSample.breathScaleY * heroCutIn.scaleY);
     ctx.drawImage(
       frameCanvas,
       -refFrame.anchorX * refScale,
@@ -418,9 +430,12 @@ export function renderHeroSpritePass(params: {
         blendA < 0.99 &&
         heroSample.prevFrameIndex !== resolvedHeroFrameIndex;
       const prevCanvas = canCrossBlend ? activeFrames[heroSample.prevFrameIndex] : null;
-      const heroTotalTiltRad = isKiraDodging
-        ? heroSample.tiltRad
-        : heroSample.tiltRad + heroCutIn.leanRad;
+      const heroTotalTiltRad =
+        charId === 'auraline'
+          ? 0
+          : isKiraDodging
+            ? heroSample.tiltRad
+            : heroSample.tiltRad + heroCutIn.leanRad;
 
       const tierAJuice =
         charId === 'kira'

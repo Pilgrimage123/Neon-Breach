@@ -207,10 +207,19 @@ export function useRunController({
       run.screen === 'victory' ||
       run.screen === 'gameover',
   );
+  const isVictoryOutcome = Boolean(
+    (run.screen === 'combat' && combat?.phase === 'VICTORY') || run.screen === 'victory',
+  );
   const outcomeKey = isPostCombatOutcome
     ? `${run.runId}_${combat?.nodeId ?? 'end'}_${run.screen}_${combat?.phase ?? ''}`
     : null;
   const postCombatOverlayReady = Boolean(outcomeKey && readyOutcomeKey === outcomeKey);
+
+  const handleSkipPostCombatAnimation = useCallback(() => {
+    if (outcomeKey && readyOutcomeKey !== outcomeKey) {
+      setReadyOutcomeKey(outcomeKey);
+    }
+  }, [outcomeKey, readyOutcomeKey]);
 
   // Immediately begin combat asset warmup on direct ?autostart=1 boot
   useEffect(() => {
@@ -224,7 +233,7 @@ export function useRunController({
     }
   }, [showTitle]);
 
-  // Wait for hit, Hit-Stop, enemy stagger, KO animation, and camera reset before showing reward/end UI
+  // Wait for hit, Hit-Stop, enemy stagger, KO animation, camera reset, and full hero victory animation before showing reward/end UI
   useEffect(() => {
     if (showTitle || paused || !outcomeKey) {
       return;
@@ -236,14 +245,20 @@ export function useRunController({
     const cues = combat?.lastCues ?? [];
     const seqCompleted =
       currentCueBatchKey !== '' && completedCueBatchKey === currentCueBatchKey;
+    const charId: CharacterId = run.hero.characterId ?? 'kira';
+    // Kira & Auraline victory sequences are 850ms (+350ms salute hold = 1200ms);
+    // Zuri 10-frame backflip victory sequence is 1260ms (+300ms hover hold = 1560ms).
+    const victoryHoldMs = isVictoryOutcome ? (charId === 'zuri' ? 1560 : 1200) : 40;
     const delayMs =
       cues.length === 0
-        ? 180
+        ? isVictoryOutcome
+          ? victoryHoldMs
+          : 180
         : seqCompleted
-          ? 40
+          ? victoryHoldMs
           : effectiveTacticalViewRef.current
-            ? 880
-            : 2200;
+            ? 880 + (isVictoryOutcome ? victoryHoldMs : 0)
+            : 2200 + (isVictoryOutcome ? victoryHoldMs : 0);
 
     const tid = window.setTimeout(() => {
       setReadyOutcomeKey(outcomeKey);
@@ -256,9 +271,11 @@ export function useRunController({
     combat?.lastCues,
     completedCueBatchKey,
     currentCueBatchKey,
+    isVictoryOutcome,
     outcomeKey,
     paused,
     readyOutcomeKey,
+    run.hero.characterId,
     showTitle,
   ]);
 
@@ -569,6 +586,7 @@ export function useRunController({
     setSelectedDifficultyTier,
     diffProfile,
     postCombatOverlayReady,
+    handleSkipPostCombatAnimation,
     handleCueSequenceComplete,
     handleStartDevLab,
     handleStartNewRun,

@@ -587,23 +587,24 @@ export function renderForegroundWorldFxPass(params: {
       continue;
     }
 
-    const tailSpan = style === 'scattergun' ? 0.30 : style === 'drone_plasma' ? 0.48 : 0.42;
-    const outerWidth = style === 'scattergun' ? 10 : style === 'drone_plasma' ? 11 : 13;
-    const midWidth = style === 'scattergun' ? 4.8 : style === 'drone_plasma' ? 5.2 : 6.2;
-    const coreWidth = style === 'scattergun' ? 2.0 : 2.4;
+    const tailSpan = style === 'scattergun' ? 0.34 : style === 'drone_plasma' ? 0.48 : 0.42;
+    const outerWidth = style === 'scattergun' ? 12 : style === 'drone_plasma' ? 11 : 13;
+    const midWidth = style === 'scattergun' ? 5.4 : style === 'drone_plasma' ? 5.2 : 6.2;
+    const coreWidth = style === 'scattergun' ? 2.4 : 2.4;
     const tailP = Math.max(0, p - tailSpan);
     const tx = b.startX + (b.targetX - b.startX) * tailP;
     const ty = b.startY + (b.targetY - b.startY) * tailP;
 
-    ctx.globalAlpha = 0.28;
-    ctx.strokeStyle = b.color;
+    ctx.globalAlpha = style === 'scattergun' ? 0.34 : 0.28;
+    ctx.strokeStyle = style === 'scattergun' && b.color === '#FFFFFF' ? '#00F0FF' : b.color;
     ctx.lineWidth = outerWidth;
     ctx.beginPath();
     ctx.moveTo(tx, ty);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
 
-    ctx.globalAlpha = 0.92;
+    ctx.globalAlpha = 0.94;
+    ctx.strokeStyle = b.color;
     ctx.lineWidth = midWidth;
     ctx.beginPath();
     ctx.moveTo(tx, ty);
@@ -617,6 +618,34 @@ export function renderForegroundWorldFxPass(params: {
     ctx.moveTo(tx, ty);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
+
+    if (style === 'scattergun') {
+      // High-voltage crackling cyan & liquid gold plasma filament around each scattergun bolt
+      const dx = b.x - tx;
+      const dy = b.y - ty;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const nx = -dy / len;
+      const ny = dx / len;
+      const arcColor = b.color === '#FFC700' ? '#00F0FF' : '#FFC700';
+      ctx.globalAlpha = 0.92;
+      ctx.strokeStyle = arcColor;
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      for (let seg = 1; seg <= 3; seg++) {
+        const u = seg / 4;
+        const jitter = Math.sin(p * 42 + i * 2.7 + seg * 4.3) * 6.5;
+        ctx.lineTo(tx + dx * u + nx * jitter, ty + dy * u + ny * jitter);
+      }
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+
+      // Ionized plasma spark head
+      ctx.fillStyle = b.color === '#FFC700' ? '#FEF08A' : '#E0F7FF';
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   ctx.restore();
 
@@ -860,14 +889,14 @@ export function renderForegroundWorldFxPass(params: {
       }
       ctx.restore();
     } else {
-      // Procedural fallback if image is still decoding
+      // Procedural fallback if image is still decoding (pure high-voltage Electric Cyan & Liquid Gold)
       const beamGrad = ctx.createLinearGradient(mx, my, tx + 60 * vfxScale, ty);
-      beamGrad.addColorStop(0, `rgba(255, 255, 255, ${0.96 * alpha})`);
-      beamGrad.addColorStop(0.28, `rgba(0, 229, 255, ${0.92 * alpha})`);
-      beamGrad.addColorStop(0.65, `rgba(217, 70, 239, ${0.78 * alpha})`);
-      beamGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      beamGrad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * alpha})`);
+      beamGrad.addColorStop(0.26, `rgba(0, 240, 255, ${0.94 * alpha})`);
+      beamGrad.addColorStop(0.64, `rgba(255, 199, 0, ${0.84 * alpha})`);
+      beamGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
       ctx.strokeStyle = beamGrad;
-      ctx.lineWidth = 24 * vfxScale * scaleY;
+      ctx.lineWidth = 26 * vfxScale * scaleY;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(mx, my);
@@ -875,29 +904,95 @@ export function renderForegroundWorldFxPass(params: {
       ctx.stroke();
     }
 
-    // Target impact plasma crown at (tx, ty)
+    // High-voltage Electric Cyan & Liquid Gold muzzle overcharge corona + dual ionized rings
+    const muzzleStarR = (28 + Math.sin(p * 18) * 5) * vfxScale * scaleY;
+    const muzzleGrad = ctx.createRadialGradient(mx, my, 2 * vfxScale, mx, my, muzzleStarR);
+    muzzleGrad.addColorStop(0, `rgba(255, 255, 255, ${0.96 * alpha})`);
+    muzzleGrad.addColorStop(0.38, `rgba(0, 240, 255, ${0.86 * alpha})`);
+    muzzleGrad.addColorStop(0.74, `rgba(255, 199, 0, ${0.52 * alpha})`);
+    muzzleGrad.addColorStop(1, 'rgba(255, 199, 0, 0)');
+    ctx.fillStyle = muzzleGrad;
+    ctx.beginPath();
+    ctx.arc(mx, my, muzzleStarR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(beamAng);
+    const goldRingX = (22 + p * 36) * vfxScale;
+    ctx.strokeStyle = `rgba(255, 199, 0, ${0.90 * alpha})`;
+    ctx.lineWidth = 3.2 * vfxScale * (1 - p * 0.45);
+    ctx.beginPath();
+    ctx.ellipse(
+      goldRingX,
+      0,
+      (9 + p * 16) * vfxScale,
+      (28 + p * 44) * vfxScale,
+      0,
+      0,
+      Math.PI * 2,
+    );
+    ctx.stroke();
+
+    // 5 High-voltage Electric Cyan & Liquid Gold crackling plasma lightning forks along the beam shaft
+    const shaftLen = Math.max(120 * vfxScale, dist + 36 * vfxScale);
+    for (let f = 0; f < 5; f++) {
+      const isGold = f % 2 === 1;
+      ctx.strokeStyle = isGold
+        ? `rgba(255, 199, 0, ${(0.88 - f * 0.05) * alpha})`
+        : `rgba(0, 240, 255, ${(0.92 - f * 0.04) * alpha})`;
+      ctx.lineWidth = (isGold ? 2.1 : 2.5) * vfxScale * (1 - p * 0.35);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const segs = 7;
+      for (let s = 1; s <= segs; s++) {
+        const u = s / segs;
+        const envelope = Math.sin(u * Math.PI) * (1.0 - p * 0.25);
+        const amp = (14 + (f % 3) * 9) * vfxScale * envelope;
+        const jitterY = Math.sin(p * 38 + f * 2.4 + s * 3.9) * amp;
+        ctx.lineTo(shaftLen * u, jitterY);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Target impact plasma crown at (tx, ty) — pure Electric Cyan & Liquid Gold high-voltage detonation
     if (p >= 0.05) {
       const impP = (p - 0.05) / 0.95;
       const impAlpha = alpha * Math.sin((1 - impP * 0.65) * Math.PI * 0.5);
-      const impR = (26 + impP * 44) * vfxScale * scaleY;
+      const impR = (30 + impP * 48) * vfxScale * scaleY;
       const impGrad = ctx.createRadialGradient(tx, ty, 2 * vfxScale, tx, ty, impR);
-      impGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * impAlpha})`);
-      impGrad.addColorStop(0.35, `rgba(0, 240, 255, ${0.84 * impAlpha})`);
-      impGrad.addColorStop(0.7, `rgba(217, 70, 239, ${0.52 * impAlpha})`);
-      impGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      impGrad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * impAlpha})`);
+      impGrad.addColorStop(0.35, `rgba(0, 240, 255, ${0.88 * impAlpha})`);
+      impGrad.addColorStop(0.7, `rgba(255, 199, 0, ${0.62 * impAlpha})`);
+      impGrad.addColorStop(1, 'rgba(255, 199, 0, 0)');
       ctx.fillStyle = impGrad;
       ctx.beginPath();
       ctx.arc(tx, ty, impR, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = `rgba(0, 240, 255, ${0.88 * impAlpha})`;
-      ctx.lineWidth = 3.0 * vfxScale * (1 - impP * 0.5);
+      ctx.strokeStyle = `rgba(0, 240, 255, ${0.92 * impAlpha})`;
+      ctx.lineWidth = 3.2 * vfxScale * (1 - impP * 0.45);
       ctx.beginPath();
       ctx.ellipse(
         tx,
         ty,
-        (14 + impP * 28) * vfxScale,
-        (30 + impP * 50) * vfxScale,
+        (14 + impP * 30) * vfxScale,
+        (32 + impP * 54) * vfxScale,
+        0,
+        0,
+        Math.PI * 2,
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = `rgba(255, 199, 0, ${0.88 * impAlpha})`;
+      ctx.lineWidth = 2.4 * vfxScale * (1 - impP * 0.5);
+      ctx.beginPath();
+      ctx.ellipse(
+        tx,
+        ty,
+        (9 + impP * 22) * vfxScale,
+        (22 + impP * 40) * vfxScale,
         0,
         0,
         Math.PI * 2,
@@ -907,28 +1002,42 @@ export function renderForegroundWorldFxPass(params: {
     ctx.restore();
   }
 
-  // Auraline Signature Pass 2: Twin-Barrel Scattergun Blast Cone & Recoil Halo (normal shoot)
+  // Auraline Signature Pass 2: High-Voltage Electric Cyan & Liquid Gold Plasma Scattergun Blast (normal shoot)
   if (sim.auralineScatterConeTimer > 0) {
-    const p = Math.max(0, Math.min(1, 1 - sim.auralineScatterConeTimer / 0.28));
+    const p = Math.max(0, Math.min(1, 1 - sim.auralineScatterConeTimer / 0.32));
     const alpha = Math.max(0, 1 - p);
     const mx = sim.auralineScatterMuzzleX || heroBaseX + 122 * vfxScale;
-    const my = sim.auralineScatterMuzzleY || groundY - 156 * vfxScale;
+    const my = sim.auralineScatterMuzzleY || groundY - 167 * vfxScale;
     const tx = Math.max(mx + 60 * vfxScale, sim.pendingShotTargetX || w * 0.66);
     const ty = sim.pendingShotTargetY || my;
     const aimAng = Math.max(-0.22, Math.min(0.28, Math.atan2(ty - my, tx - mx)));
-    const coneLen = (128 + p * 145) * vfxScale;
-    const halfSpread = 0.34;
+    const coneLen = (146 + p * 162) * vfxScale;
+    const halfSpread = 0.36;
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.translate(mx, my);
     ctx.rotate(aimAng);
 
+    // Ionized white-cyan & liquid gold muzzle starflash corona
+    const starR = (26 + (1 - p) * 14) * vfxScale;
+    const starGrad = ctx.createRadialGradient(0, 0, 2 * vfxScale, 0, 0, starR);
+    starGrad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * alpha})`);
+    starGrad.addColorStop(0.42, `rgba(0, 240, 255, ${0.90 * alpha})`);
+    starGrad.addColorStop(0.78, `rgba(255, 199, 0, ${0.55 * alpha})`);
+    starGrad.addColorStop(1, 'rgba(255, 199, 0, 0)');
+    ctx.fillStyle = starGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, starR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // High-voltage plasma scatter cone
     const coneGrad = ctx.createRadialGradient(0, 0, 3 * vfxScale, 0, 0, coneLen);
-    coneGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * alpha})`);
-    coneGrad.addColorStop(0.28, `rgba(255, 199, 0, ${0.84 * alpha})`);
-    coneGrad.addColorStop(0.68, `rgba(0, 229, 255, ${0.46 * alpha})`);
-    coneGrad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+    coneGrad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * alpha})`);
+    coneGrad.addColorStop(0.24, `rgba(0, 240, 255, ${0.92 * alpha})`);
+    coneGrad.addColorStop(0.58, `rgba(255, 199, 0, ${0.54 * alpha})`);
+    coneGrad.addColorStop(0.84, `rgba(0, 240, 255, ${0.26 * alpha})`);
+    coneGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
     ctx.fillStyle = coneGrad;
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -936,20 +1045,20 @@ export function renderForegroundWorldFxPass(params: {
     ctx.closePath();
     ctx.fill();
 
-    // Twin-barrel concentric pressure rings at muzzle
+    // Twin concentric Electric Cyan & Liquid Gold pressure rings at rotary muzzle
     for (let ring = 0; ring < 2; ring++) {
-      const rx = (12 + ring * 14 + p * 24) * vfxScale;
+      const rx = (12 + ring * 15 + p * 28) * vfxScale;
       ctx.strokeStyle =
         ring === 0
-          ? `rgba(255, 199, 0, ${0.9 * alpha})`
-          : `rgba(0, 240, 255, ${0.82 * alpha})`;
-      ctx.lineWidth = (3.8 - ring * 1.1) * vfxScale * (1 - p * 0.45);
+          ? `rgba(0, 240, 255, ${0.95 * alpha})`
+          : `rgba(255, 199, 0, ${0.92 * alpha})`;
+      ctx.lineWidth = (4.2 - ring * 1.0) * vfxScale * (1 - p * 0.42);
       ctx.beginPath();
       ctx.ellipse(
         rx,
         0,
-        (8 + p * 12) * vfxScale,
-        (22 + ring * 7 + p * 32) * vfxScale,
+        (8 + p * 14) * vfxScale,
+        (24 + ring * 8 + p * 36) * vfxScale,
         0,
         0,
         Math.PI * 2,
@@ -957,19 +1066,43 @@ export function renderForegroundWorldFxPass(params: {
       ctx.stroke();
     }
 
-    // 7 golden-cyan buckshot pellet streaks
+    // 7 Electric Cyan & Liquid Gold plasma scatter pellet streaks
     for (let s = 0; s < 7; s++) {
-      const ang = -halfSpread * 0.85 + (s / 6) * (halfSpread * 1.7);
-      const r0 = (10 + p * 34) * vfxScale;
-      const r1 = r0 + (48 + (s % 2) * 24) * vfxScale;
+      const ang = -halfSpread * 0.88 + (s / 6) * (halfSpread * 1.76);
+      const r0 = (10 + p * 36) * vfxScale;
+      const r1 = r0 + (56 + (s % 2) * 28) * vfxScale;
       ctx.strokeStyle =
-        s % 2 === 0
-          ? `rgba(255, 234, 138, ${0.92 * alpha})`
-          : `rgba(103, 232, 249, ${0.88 * alpha})`;
-      ctx.lineWidth = 2.2 * vfxScale;
+        s === 3
+          ? `rgba(255, 255, 255, ${0.98 * alpha})`
+          : s % 2 === 1
+            ? `rgba(255, 199, 0, ${0.94 * alpha})`
+            : `rgba(0, 240, 255, ${0.95 * alpha})`;
+      ctx.lineWidth = (s === 3 ? 2.8 : 2.3) * vfxScale;
       ctx.beginPath();
       ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
       ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+
+    // 5 Crackling high-voltage jagged cyan & liquid gold plasma lightning arcs across the cone
+    for (let a = 0; a < 5; a++) {
+      const baseAng = -halfSpread * 0.72 + (a / 4) * (halfSpread * 1.44);
+      const arcLen = (88 + (a % 2) * 32 + p * 74) * vfxScale;
+      const isGoldArc = a % 2 === 1;
+      ctx.strokeStyle = isGoldArc
+        ? `rgba(255, 199, 0, ${0.92 * alpha})`
+        : `rgba(0, 240, 255, ${0.94 * alpha})`;
+      ctx.lineWidth = (isGoldArc ? 1.9 : 2.2) * vfxScale;
+      ctx.beginPath();
+      ctx.moveTo(4 * vfxScale, 0);
+      for (let seg = 1; seg <= 4; seg++) {
+        const u = seg / 4;
+        const r = arcLen * u;
+        const perp = Math.sin(p * 44 + a * 3.1 + seg * 4.7) * (10 + u * 12) * vfxScale;
+        const px = Math.cos(baseAng) * r - Math.sin(baseAng) * perp;
+        const py = Math.sin(baseAng) * r + Math.cos(baseAng) * perp;
+        ctx.lineTo(px, py);
+      }
       ctx.stroke();
     }
     ctx.restore();

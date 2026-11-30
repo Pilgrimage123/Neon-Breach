@@ -342,6 +342,73 @@ export class ActionCameraController {
     return { zoom: Math.max(zoom, clamped.minZoom), panX: clamped.panX, panY: clamped.panY };
   }
 
+  /**
+   * Beat 2 (Hero Ranged Gunfire — Single Target or AoE Volley):
+   * Frames the full firing line from the hero on the left to the impacted target(s) on the right
+   * so the camera pans toward the action without pushing the firing hero off-screen.
+   */
+  public computeHeroFiringLineFrame(
+    shooter: CameraActorBounds,
+    targets: readonly CameraActorBounds[],
+    viewportW: number,
+    viewportH: number,
+    desiredZoom: number,
+    maxZoom = 1.65,
+    expectedTiltRad = 0,
+  ): CameraFocusFrame {
+    if (viewportW <= 0 || viewportH <= 0) {
+      return { zoom: 1, panX: 0, panY: 0 };
+    }
+    if (targets.length === 0) {
+      return this.computeShooterLeadFrame(shooter, 1, viewportW, viewportH, desiredZoom, 0.05, expectedTiltRad);
+    }
+
+    const shooterHalfW = Math.max(28, shooter.widthPx * 0.55);
+    const shooterHeight = Math.max(48, shooter.heightPx);
+    let minX = shooter.x - shooterHalfW;
+    let maxX = shooter.x + shooterHalfW;
+    let minY = shooter.groundY - shooterHeight;
+    let maxY = shooter.groundY + 14;
+
+    for (let i = 0; i < targets.length; i++) {
+      const t = targets[i];
+      const halfW = Math.max(24, t.widthPx * 0.5);
+      const height = Math.max(48, t.heightPx);
+      minX = Math.min(minX, t.x - halfW);
+      maxX = Math.max(maxX, t.x + halfW);
+      minY = Math.min(minY, t.groundY - height);
+      maxY = Math.max(maxY, t.groundY + 14);
+    }
+
+    const boxW = Math.max(80, maxX - minX);
+    const boxH = Math.max(90, maxY - minY);
+    // Keep 85% horizontal safe envelope so even after +8% follow-through zoom creep the hero stays cleanly in frame
+    const safeW = viewportW * 0.85;
+    const safeH = viewportH * 0.78;
+    const fitZoom = Math.min(safeW / boxW, safeH / boxH);
+    const tiltFloor = computeMinZoomForRotation(viewportW, viewportH, expectedTiltRad);
+    const zoom = Math.max(
+      Math.max(1.0, tiltFloor),
+      Math.min(desiredZoom, fitZoom, maxZoom),
+    );
+
+    const focusCenterX = (minX + maxX) * 0.5;
+    const focusCenterY = (minY + maxY) * 0.5;
+    const rawPanX = (viewportW * 0.5 - focusCenterX) * zoom;
+    const rawPanY = (viewportH * 0.5 - focusCenterY) * zoom;
+
+    const clamped = clampPanForRotationBounds(
+      rawPanX,
+      rawPanY,
+      zoom,
+      expectedTiltRad,
+      viewportW,
+      viewportH,
+    );
+
+    return { zoom: Math.max(zoom, clamped.minZoom), panX: clamped.panX, panY: clamped.panY };
+  }
+
   public step(rawDt: number, input: ActionCameraStepInput): ActionCameraStateSnapshot {
     const dt = Math.max(0, Math.min(0.1, rawDt));
 

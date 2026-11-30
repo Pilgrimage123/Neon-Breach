@@ -289,6 +289,16 @@ export class CombatActionSequencer {
     this.enterImpactFreeze();
   }
 
+  public notifyProjectileSpawned(): void {
+    if (!this.activeRequest || (this.phase !== 'windup' && this.phase !== 'travel')) {
+      return;
+    }
+    if (!this.projectileSpawnFired) {
+      this.projectileSpawnFired = true;
+      this.invokeSafely(this.activeRequest.onProjectileSpawn);
+    }
+  }
+
   private beginRangedTravel(): void {
     if (!this.activeRequest || this.phase !== 'windup') return;
     if (!this.projectileSpawnFired) {
@@ -373,6 +383,14 @@ export class CombatActionSequencer {
         ? Math.max(beat1Dur + 0.30, 0.45)
         : beat1Dur;
       if (this.phaseElapsed >= maxWait) this.enterImpactFreeze();
+    } else if (this.activeRequest?.waitForExternalImpact) {
+      const maxRangedWindupWait = Math.max(beat1Dur + 0.14, 0.34);
+      if (
+        (this.phaseElapsed >= beat1Dur && this.projectileSpawnFired) ||
+        this.phaseElapsed >= maxRangedWindupWait
+      ) {
+        this.beginRangedTravel();
+      }
     } else if (this.phaseElapsed >= beat1Dur) {
       this.beginRangedTravel();
     }

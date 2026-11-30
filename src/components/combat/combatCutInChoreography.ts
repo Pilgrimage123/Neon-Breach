@@ -216,8 +216,32 @@ export function resolveCutInStagingPlan(params: {
       0,
     );
 
-    // Precompute Beat 2 destination frame (Target close-up or AoE Centroid)
-    if (stagingMode === 'ranged_aoe' || sortedTargets.length > 1) {
+    // Precompute Beat 2 destination frame:
+    // When the hero fires a gun (single-target or AoE volley), frame the full firing line
+    // from the hero to the target(s) so the camera never pans away and cuts off the shooter.
+    const isHeroShooter = request.attackerId === 'hero';
+    const shiftedShooter: CameraActorBounds = {
+      ...request.attackerBounds,
+      x: request.attackerBounds.x + strikeDirX * rangedLungePx,
+    };
+    if (isHeroShooter) {
+      const isAoeShot = stagingMode === 'ranged_aoe' || sortedTargets.length > 1;
+      const desiredFiringLineZoom = isAoeShot
+        ? config.zoomAoeMax
+        : isCrit
+          ? config.zoomCrit
+          : config.zoomNormal;
+      const maxFiringLineZoom = isAoeShot ? config.zoomAoeMax : 1.65;
+      beat2TargetFrame = camera.computeHeroFiringLineFrame(
+        shiftedShooter,
+        sortedTargets.length > 0 ? sortedTargets : [primaryTarget],
+        viewportW,
+        viewportH,
+        desiredFiringLineZoom,
+        maxFiringLineZoom,
+        impactRotRad,
+      );
+    } else if (stagingMode === 'ranged_aoe' || sortedTargets.length > 1) {
       beat2TargetFrame = camera.computeAoeCentroidFrame(
         sortedTargets,
         viewportW,

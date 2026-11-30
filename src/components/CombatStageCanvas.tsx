@@ -61,6 +61,7 @@ interface CombatStageCanvasProps {
   onUndoTurn?: () => void;
   onOpenCodex?: (tab: CodexTab, hero?: CharacterId, termId?: GlossaryTermId | null) => void;
   onCueSequenceComplete?: (batchKey: string) => void;
+  onSkipPostCombat?: () => void;
 }
 
 function clientToWorldCoords(
@@ -105,6 +106,7 @@ export function CombatStageCanvas({
   onUndoTurn,
   onOpenCodex,
   onCueSequenceComplete,
+  onSkipPostCombat,
 }: CombatStageCanvasProps) {
   const diff = getDifficultyProfile(difficultyTier);
   const t = TRANSLATIONS[lang];
@@ -262,10 +264,37 @@ export function CombatStageCanvas({
     ],
   );
 
+  const canManualSkipOutcome =
+    !paused &&
+    Boolean(onSkipPostCombat) &&
+    (combat.phase === 'VICTORY' || combat.phase === 'DEFEAT');
+
+  const triggerManualSkip = () => {
+    if (!canManualSkipOutcome || !onSkipPostCombat) return;
+    const sim = simRef.current;
+    if (sim) {
+      while (sim.pendingImpacts.length > 0) {
+        const imp = sim.pendingImpacts.shift();
+        try {
+          imp?.execute();
+        } catch {
+          // isolate impact callback
+        }
+      }
+      if (sim.actionSequencer.isActive()) {
+        sim.actionSequencer.reset();
+      }
+      requestDraw();
+    }
+    onSkipPostCombat();
+  };
+
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 min-h-[120px] overflow-hidden bg-[#091126]"
+      className={`relative flex-1 min-h-[120px] overflow-hidden bg-[#091126] ${
+        canManualSkipOutcome ? 'cursor-pointer' : ''
+      }`}
     >
       <canvas
         ref={canvasRef}
@@ -290,6 +319,11 @@ export function CombatStageCanvas({
           if (targetEl?.closest('button, a, input, select, textarea, [role="button"]')) {
             return;
           }
+          if (canManualSkipOutcome) {
+            e.preventDefault();
+            triggerManualSkip();
+            return;
+          }
           const rect = e.currentTarget.getBoundingClientRect();
           const { worldX, worldY } = clientToWorldCoords(
             e.clientX,
@@ -307,6 +341,10 @@ export function CombatStageCanvas({
           }
         }}
         onClick={(e) => {
+          if (canManualSkipOutcome) {
+            triggerManualSkip();
+            return;
+          }
           const rect = e.currentTarget.getBoundingClientRect();
           const { worldX, worldY } = clientToWorldCoords(
             e.clientX,

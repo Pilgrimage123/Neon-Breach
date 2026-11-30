@@ -1179,5 +1179,102 @@ test('CombatActionSequencer runs Two-Beat ranged shooter zoom -> whip-pan to Kir
   assert.ok(holdSec >= 0.96, `ranged evade holds zoom across full dodge (${holdSec.toFixed(2)}s)`);
 });
 
+test('Hero remains visible inside viewport across Beat 1 and Beat 2 when firing single-target and AoE guns', async () => {
+  const viewportW = 960;
+  const viewportH = 380;
+  const cx = viewportW * 0.5;
+
+  // 1. Single-target hero gunfire against back-row enemy with waitForExternalImpact (e.g. Kira Surge Blast at 0.30s)
+  const seqSingle = new CombatActionSequencer();
+  const heroBounds = { id: 'hero', x: 205, groundY: 300, widthPx: 112, heightPx: 182 };
+  const backEnemyBounds = { id: 'e_back', x: 780, groundY: 300, widthPx: 100, heightPx: 164 };
+
+  const doneSingle = seqSingle.playCutIn(
+    {
+      id: 'hero_gun_single',
+      actionKind: 'crit',
+      stagingMode: 'ranged_fast',
+      attackerId: 'hero',
+      targetIds: ['e_back'],
+      allActorIds: ['hero', 'e_back'],
+      attackerBounds: heroBounds,
+      targetBounds: [backEnemyBounds],
+      waitForExternalImpact: true,
+    },
+    DEFAULT_COMBAT_PRESENTATION_CONFIG,
+    viewportW,
+    viewportH,
+  );
+
+  let elapsed = 0;
+  let shotNotified = false;
+  let impactTriggered = false;
+  for (let i = 0; i < 160 && seqSingle.isActive(); i++) {
+    const dt = 0.02;
+    elapsed += dt;
+    if (!shotNotified && elapsed >= 0.28) {
+      // Before 0.30s shot emission, sequencer must still be holding Beat 1 windup on the hero
+      assert.equal(seqSingle.getPhase(), 'windup', 'Beat 1 holds on hero until gun shot actually fires');
+      shotNotified = true;
+      seqSingle.notifyProjectileSpawned();
+    }
+    if (shotNotified && !impactTriggered && elapsed >= 0.38) {
+      impactTriggered = true;
+      seqSingle.triggerImpactNow();
+    }
+    const f = seqSingle.step(dt, viewportW, viewportH, {
+      tacticalViewActive: false,
+      reducedMotion: false,
+    });
+    const liveHeroX = seqSingle.getLiveActorX('hero', heroBounds.x);
+    const heroLeftWorldX = liveHeroX - heroBounds.widthPx * 0.45;
+    const heroLeftScreenX = cx + f.cameraPanX + f.cameraZoom * (heroLeftWorldX - cx);
+    const heroCenterScreenX = cx + f.cameraPanX + f.cameraZoom * (liveHeroX - cx);
+    assert.ok(
+      heroLeftScreenX >= 0 && heroCenterScreenX <= viewportW,
+      `hero must stay visible on screen during ${f.phase} (heroLeftScreenX=${heroLeftScreenX.toFixed(1)})`,
+    );
+  }
+  await doneSingle;
+
+  // 2. Multi-target AoE hero gunfire (e.g. Auraline Sovereign Broadside / Zuri Overdrive)
+  const seqAoe = new CombatActionSequencer();
+  const doneAoe = seqAoe.playCutIn(
+    {
+      id: 'hero_gun_aoe',
+      actionKind: 'overdrive',
+      stagingMode: 'ranged_aoe',
+      attackerId: 'hero',
+      targetIds: ['e1', 'e2', 'e3'],
+      allActorIds: ['hero', 'e1', 'e2', 'e3'],
+      attackerBounds: heroBounds,
+      targetBounds: [
+        { id: 'e1', x: 540, groundY: 300, widthPx: 96, heightPx: 155 },
+        { id: 'e2', x: 685, groundY: 296, widthPx: 96, heightPx: 155 },
+        { id: 'e3', x: 825, groundY: 300, widthPx: 96, heightPx: 155 },
+      ],
+    },
+    DEFAULT_COMBAT_PRESENTATION_CONFIG,
+    viewportW,
+    viewportH,
+  );
+
+  for (let i = 0; i < 160 && seqAoe.isActive(); i++) {
+    const f = seqAoe.step(0.02, viewportW, viewportH, {
+      tacticalViewActive: false,
+      reducedMotion: false,
+    });
+    const liveHeroX = seqAoe.getLiveActorX('hero', heroBounds.x);
+    const heroLeftWorldX = liveHeroX - heroBounds.widthPx * 0.45;
+    const heroLeftScreenX = cx + f.cameraPanX + f.cameraZoom * (heroLeftWorldX - cx);
+    assert.ok(
+      heroLeftScreenX >= 0,
+      `hero remains visible on screen during AoE ${f.phase} (heroLeftScreenX=${heroLeftScreenX.toFixed(1)})`,
+    );
+  }
+  await doneAoe;
+});
+
+
 
 

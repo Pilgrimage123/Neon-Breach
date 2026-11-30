@@ -1174,14 +1174,17 @@ export function stepEnemyAnimationSamples(
           drawScale,
           facingSign: juiceFacing,
           rotationRad: stagger.rot * 0.28 + juiceSample.rotationRad + feralNurseCutIn.leanRad,
-          deform: juiceSample.deform,
+          deform: {
+            feet: juiceSample.deform.feet,
+            pelvis: juiceSample.deform.hips,
+            waist: juiceSample.deform.chest,
+            head: juiceSample.deform.head,
+          },
           squashStretch: [
             stagger.scaleXMul * juiceSample.springScaleX * feralNurseCutIn.scaleX,
             stagger.scaleYMul * juiceSample.springScaleY * feralNurseCutIn.scaleY,
           ],
           shearPx: [juiceSample.shearXPx + stagger.shearPx * 0.45, 0],
-          swayAmpPx: juiceSample.swayAmpPx,
-          swayPhase: juiceSample.swayPhase,
         });
         const clawX = clawPos.x;
         const clawY = clawPos.y;
@@ -1241,11 +1244,14 @@ export function stepEnemyAnimationSamples(
           drawScale,
           facingSign: labJuice.facingScale,
           rotationRad: labJuice.rotationRad,
-          deform: labJuice.deform,
+          deform: {
+            feet: labJuice.deform.feet,
+            pelvis: labJuice.deform.hips,
+            waist: labJuice.deform.chest,
+            head: labJuice.deform.head,
+          },
           squashStretch: [labJuice.springScaleX, labJuice.springScaleY],
           shearPx: [labJuice.shearXPx, 0],
-          swayAmpPx: labJuice.swayAmpPx,
-          swayPhase: labJuice.swayPhase,
         });
         const clawX = clawPos.x;
         const clawY = clawPos.y;

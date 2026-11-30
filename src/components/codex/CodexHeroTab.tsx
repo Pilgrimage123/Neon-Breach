@@ -5,6 +5,7 @@ import { CODEX_TRANSLATIONS } from '../../i18n/codexTranslations';
 import { TRANSLATIONS, type Language } from '../../i18n/translations';
 import { formatTileDetailText, formatTileShortLabel } from '../../utils/tileDisplay';
 import { FormattedText } from '../FormattedText';
+import { HeroPortraitCanvas } from '../HeroPortraitCanvas';
 import { TileGlyph } from '../TileGlyph';
 
 function TileSpecRow({
@@ -73,17 +74,26 @@ export function CodexHeroTab({ selectedHero, lang }: CodexHeroTabProps) {
     >
       <div className="space-y-3">
         <section className={`chrome-pill rounded-xl p-3.5 ${heroAccentBorder}`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className={`font-display text-base sm:text-lg font-bold ${heroAccentText}`}>
-              {heroMeta.code} · {heroMeta.name}
-            </h3>
-            <span className="text-[13px] font-semibold text-slate-200">
-              {heroMeta.title} · {heroCodex.roleTag}
-            </span>
+          <div className="flex items-start gap-3.5">
+            <HeroPortraitCanvas
+              characterId={selectedHero}
+              active
+              variant="dossier"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className={`font-display text-base sm:text-lg font-bold ${heroAccentText}`}>
+                  {heroMeta.code} · {heroMeta.name}
+                </h3>
+                <span className="text-[13px] font-semibold text-slate-200">
+                  {heroMeta.title} · {heroCodex.roleTag}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-slate-100">
+                {heroCodex.playstyleLead}
+              </p>
+            </div>
           </div>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-100">
-            {heroCodex.playstyleLead}
-          </p>
 
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div className="rounded-lg border border-white/12 bg-slate-950/65 px-2.5 py-1.5">

@@ -5,6 +5,7 @@ export {
   type AuralineJuiceState,
   type AuralineJuiceStepContext,
   DEFAULT_AURALINE_JUICE_CONFIG,
+  applyAuralinePoufImpulse,
   applyAuralineSquash,
   createAuralineJuiceState,
   createNeutralMeshDeform,

@@ -180,6 +180,8 @@ export function CombatHeroLabPanel({
             [
               { key: 'springStiffness', label: 'Spring Stiffness', min: 140, max: 520, step: 10 },
               { key: 'springDamping', label: 'Spring Damping', min: 8, max: 36, step: 1 },
+              { key: 'poufSpringStiffness', label: 'Pouf Stiffness', min: 80, max: 320, step: 5 },
+              { key: 'poufSpringDamping', label: 'Pouf Damping', min: 4, max: 22, step: 0.5 },
               { key: 'deformIntensity', label: 'Spine Deform', min: 0, max: 2, step: 0.1 },
               { key: 'maxVelocityShearPx', label: 'Recoil Shear (px)', min: 0, max: 14, step: 0.5 },
             ] as const

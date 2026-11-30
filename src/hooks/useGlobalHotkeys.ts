@@ -32,6 +32,7 @@ export interface UseGlobalHotkeysOptions {
   onContinueRun: () => void;
   onStartNewRun: (charOverride?: CharacterId) => void;
   onClaimCombatReward: (defId: string | null) => void;
+  onSkipPostCombat?: () => void;
   onCommitColor: (color: TileType) => void;
   onSwapEnemies: () => void;
   onUndoTurn: () => void;
@@ -79,6 +80,7 @@ export function useGlobalHotkeys({
   onContinueRun,
   onStartNewRun,
   onClaimCombatReward,
+  onSkipPostCombat,
   onCommitColor,
   onSwapEnemies,
   onUndoTurn,
@@ -156,6 +158,31 @@ export function useGlobalHotkeys({
           onToggleLang();
           return;
         }
+        return;
+      }
+
+      const isAwaitingPostCombatOverlay =
+        !paused &&
+        !poolModalOpen &&
+        !codexTarget &&
+        !postCombatOverlayReady &&
+        ((run.screen === 'combat' && run.combat?.phase === 'VICTORY') ||
+          run.screen === 'victory' ||
+          run.screen === 'gameover');
+
+      if (
+        isAwaitingPostCombatOverlay &&
+        onSkipPostCombat &&
+        !isEditable &&
+        (e.key === ' ' ||
+          e.key === 'Enter' ||
+          e.key === 'Escape' ||
+          e.key === '1' ||
+          e.key === '2' ||
+          e.key === '0')
+      ) {
+        e.preventDefault();
+        onSkipPostCombat();
         return;
       }
 
@@ -281,6 +308,7 @@ export function useGlobalHotkeys({
     onOpenCodex,
     onOverdrive,
     onSetAltHeldTactical,
+    onSkipPostCombat,
     onStartNewRun,
     onSwapEnemies,
     onToggleAutoFocusCamera,

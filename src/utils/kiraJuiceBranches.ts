@@ -66,9 +66,18 @@ export function resolveKiraCutInFrameIndex(
   heroMode: HeroAnimMode | string | undefined,
   fallbackIndex: number,
 ): number {
-  if (heroMode === 'dodge') return fallbackIndex;
+  if (heroMode === 'dodge' || heroMode === 'victory' || heroMode === 'defeat') {
+    return fallbackIndex;
+  }
   if (!cutIn.active || cutIn.poseOverride === 'none') return fallbackIndex;
-  const isWindup = seqPhase === 'windup' || seqPhase === 'travel';
+  if (
+    cutIn.poseOverride === 'attack_pose' &&
+    fallbackIndex > 0 &&
+    (heroMode === 'shoot' || heroMode === 'dash_kick' || heroMode === 'overdrive')
+  ) {
+    return fallbackIndex;
+  }
+  const isWindup = seqPhase === 'windup';
   if (cutIn.poseOverride === 'attack_pose') {
     if (heroMode === 'overdrive') return isWindup ? 20 : 21;
     if (heroMode === 'dash_kick') return isWindup ? 10 : 11;

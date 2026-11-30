@@ -584,7 +584,7 @@ export function renderTacticalViewPlaquesPass(params: {
     const hPlaqueW = 122;
     const hPlaqueH = 30;
     const hpx = Math.max(8, Math.round(heroX - hPlaqueW * 0.5));
-    const visualHeroH = heroTargetHeight * getHeroVisualHeightRatio(hero.characterId);
+    const visualHeroH = heroTargetHeight * getHeroVisualHeightRatio(hero.characterId ?? 'kira');
     const hpy = Math.max(38, Math.round(groundY - visualHeroH - 18));
     ctx.fillStyle = '#020617';
     ctx.fillRect(hpx - 2, hpy - 2, hPlaqueW + 4, hPlaqueH + 4);

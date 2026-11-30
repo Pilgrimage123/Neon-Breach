@@ -341,9 +341,16 @@ export function applyCombatCues(
                 plasmaColor,
               );
             }
-            spawnBurst(sim, livePos.x, livePos.y, cue.surge ? 26 : 16, '#FF3B7F', 1, cue.surge ? 1.25 : 1);
+            if (charId === 'auraline') {
+              spawnBurst(sim, livePos.x, livePos.y, cue.surge ? 20 : 13, '#00F0FF', 1, cue.surge ? 1.32 : 1.08);
+              spawnBurst(sim, livePos.x, livePos.y, cue.surge ? 14 : 9, '#FFC700', 1, cue.surge ? 1.22 : 1.0);
+            } else {
+              spawnBurst(sim, livePos.x, livePos.y, cue.surge ? 26 : 16, '#FF3B7F', 1, cue.surge ? 1.25 : 1);
+            }
             if (cue.value) {
-              spawnFloatingText(sim, livePos.x, livePos.y - 40, `-${cue.value}`, '#FF6B9E', cue.surge ? 1.3 : 1.05);
+              const dmgColor =
+                charId === 'auraline' ? (cue.surge ? '#FDE047' : '#67E8F9') : '#FF6B9E';
+              spawnFloatingText(sim, livePos.x, livePos.y - 40, `-${cue.value}`, dmgColor, cue.surge ? 1.3 : 1.05);
             }
             if (cue.targetId && koIds.has(cue.targetId)) {
               triggerEnemyKo(cue.targetId, weaponKind, plasmaColor);
@@ -374,9 +381,16 @@ export function applyCombatCues(
                 plasmaColor,
               );
             }
-            spawnBurst(sim, pos.x, pos.y, cue.surge ? 22 : 14, '#FF3B7F', 1, cue.surge ? 1.2 : 1);
+            if (charId === 'auraline') {
+              spawnBurst(sim, pos.x, pos.y, cue.surge ? 16 : 11, '#00F0FF', 1, cue.surge ? 1.24 : 1.06);
+              spawnBurst(sim, pos.x, pos.y, cue.surge ? 10 : 7, '#FFC700', 1, cue.surge ? 1.14 : 0.98);
+            } else {
+              spawnBurst(sim, pos.x, pos.y, cue.surge ? 22 : 14, '#FF3B7F', 1, cue.surge ? 1.2 : 1);
+            }
             if (cue.value) {
-              spawnFloatingText(sim, pos.x, pos.y - 40, `-${cue.value}`, '#FF6B9E', cue.surge ? 1.3 : 1.05);
+              const dmgColor =
+                charId === 'auraline' ? (cue.surge ? '#FDE047' : '#67E8F9') : '#FF6B9E';
+              spawnFloatingText(sim, pos.x, pos.y - 40, `-${cue.value}`, dmgColor, cue.surge ? 1.3 : 1.05);
             }
           },
         });
@@ -397,7 +411,12 @@ export function applyCombatCues(
                 plasmaColor,
               );
             }
-            spawnBurst(sim, pos.x, pos.y, 12, '#00E5FF', 1, 0.95);
+            if (charId === 'auraline') {
+              spawnBurst(sim, pos.x, pos.y, 10, '#00F0FF', 1, 1.02);
+              spawnBurst(sim, pos.x, pos.y, 6, '#FFC700', 1, 0.96);
+            } else {
+              spawnBurst(sim, pos.x, pos.y, 12, '#00E5FF', 1, 0.95);
+            }
             if (cue.targetId && koIds.has(cue.targetId)) {
               triggerEnemyKo(cue.targetId, weaponKind, plasmaColor);
             }

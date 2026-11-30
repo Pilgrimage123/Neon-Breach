@@ -55,6 +55,19 @@ export function stepAndDispatchHeroFrame(params: {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const isAttackAnimPlaying =
+    (sim.heroState.mode === 'shoot' ||
+      sim.heroState.mode === 'dash_kick' ||
+      sim.heroState.mode === 'overdrive') &&
+    sim.heroState.elapsed < sim.heroState.duration;
+  const isCutInHoldingAttackPose =
+    sim.actionSequencer.isActive() && sim.actionSequencer.getPhase() !== 'reset';
+  const canStartVictoryAnim =
+    combat.phase === 'VICTORY' &&
+    sim.pendingImpacts.length === 0 &&
+    !isAttackAnimPlaying &&
+    !isCutInHoldingAttackPose;
+
   let heroSample: HeroFrameSample;
   if (activeCharId === 'kira') {
     sim.auralineJuiceSample = null;
@@ -73,7 +86,7 @@ export function stepAndDispatchHeroFrame(params: {
       simDt,
       {
         isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
-        isVictory: combat.phase === 'VICTORY' && sim.pendingImpacts.length === 0,
+        isVictory: canStartVictoryAnim,
         hoveredColor,
         totalTime: elapsed,
         reducedMotion,
@@ -117,7 +130,7 @@ export function stepAndDispatchHeroFrame(params: {
       simDt,
       {
         isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
-        isVictory: combat.phase === 'VICTORY' && sim.pendingImpacts.length === 0,
+        isVictory: canStartVictoryAnim,
         hoveredColor,
         totalTime: elapsed,
         reducedMotion,
@@ -155,7 +168,7 @@ export function stepAndDispatchHeroFrame(params: {
     sim.auralineJuiceSample = null;
     heroSample = stepCharacterAnimState(sim.heroState, simDt, activeCharId, {
       isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
-      isVictory: combat.phase === 'VICTORY' && sim.pendingImpacts.length === 0,
+      isVictory: canStartVictoryAnim,
       hoveredColor,
       totalTime: elapsed,
     });
@@ -202,13 +215,14 @@ export function stepAndDispatchHeroFrame(params: {
     );
     const heroCutIn = sim.actionSequencer.getActorJuice('hero');
     const isKiraDodging = activeCharId === 'kira' && heroSample.state.mode === 'dodge';
-    const effectiveHeroXProgress = isKiraDodging
-      ? heroSample.xProgress
-      : heroCutIn.isMeleeClash || (heroCutIn.active && heroCutIn.role === 'target')
+    const effectiveHeroXProgress =
+      activeCharId === 'auraline'
         ? 0
-        : heroCutIn.active && activeCharId === 'auraline'
-          ? Math.max(-0.06, Math.min(0.06, heroSample.xProgress))
-          : heroSample.xProgress;
+        : isKiraDodging
+          ? heroSample.xProgress
+          : heroCutIn.isMeleeClash || (heroCutIn.active && heroCutIn.role === 'target')
+            ? 0
+            : heroSample.xProgress;
     const { groundY, baseScale, heroX, heroY, heroDrawScale } = getStageLayoutMetrics(
       sim.size.w,
       sim.size.h,
@@ -219,9 +233,12 @@ export function stepAndDispatchHeroFrame(params: {
       heroFrame.rowScale,
       canonicalHeight,
     );
-    const heroLiveX = isKiraDodging
-      ? Math.max(sim.size.w * 0.08, heroX + (heroCutIn.active ? heroCutIn.clashSlideX : 0))
-      : heroX + (heroCutIn.active ? heroCutIn.clashSlideX + heroCutIn.knockbackX : 0);
+    const heroLiveX =
+      activeCharId === 'auraline'
+        ? heroX
+        : isKiraDodging
+          ? Math.max(sim.size.w * 0.08, heroX + (heroCutIn.active ? heroCutIn.clashSlideX : 0))
+          : heroX + (heroCutIn.active ? heroCutIn.clashSlideX + heroCutIn.knockbackX : 0);
 
     const zuriDrones =
       activeCharId === 'zuri'
@@ -297,6 +314,7 @@ export function stepAndDispatchHeroFrame(params: {
     }
 
     if (!isLabOwnedCutIn && heroSample.shouldEmitShot && (heroFrame.muzzleRel || zuriDrones)) {
+      sim.actionSequencer.notifyProjectileSpawned();
       const tierAJuice =
         activeCharId === 'kira'
           ? sim.kiraJuiceSample
@@ -347,7 +365,7 @@ export function stepAndDispatchHeroFrame(params: {
           sim.auralineBroadsideMuzzleX = mx;
           sim.auralineBroadsideMuzzleY = my;
         } else {
-          sim.auralineScatterConeTimer = 0.28;
+          sim.auralineScatterConeTimer = 0.32;
           sim.auralineScatterMuzzleX = mx;
           sim.auralineScatterMuzzleY = my;
         }
@@ -378,8 +396,10 @@ export function stepAndDispatchHeroFrame(params: {
           });
         }
         if (isAuralineSurgeBlast) {
-          spawnBurst(sim, mx, my, 3, '#00F0FF', 1, 1.05, 0, 0.22, 0.18, 1.8, 2.4);
-          spawnBurst(sim, mx, my, 2, '#E879F9', 1, 0.95, 0, 0.20, 0.16, 1.6, 2.2);
+          // High-voltage electric cyan & liquid gold plasma overcharge muzzle sparks
+          spawnBurst(sim, mx, my, 10, '#00F0FF', 1, 1.25, 4, 0.24, 0.22, 2.0, 3.0);
+          spawnBurst(sim, mx, my, 8, '#FFC700', 1, 1.12, 4, 0.22, 0.20, 1.8, 2.8);
+          spawnBurst(sim, mx, my, 4, '#E0F7FF', 0, 1.35, 2, 0.16, 0.14, 1.6, 2.2);
         } else {
           spawnBurst(sim, mx, my, 6, '#FFC700', 1, 1.0, 0, 0.24, 0.22, 1.8, 2.8);
         }
@@ -413,16 +433,19 @@ export function stepAndDispatchHeroFrame(params: {
           sim,
           mx,
           my,
-          activeCharId === 'zuri' ? 9 : activeCharId === 'auraline' ? 5 : 6,
-          activeCharId === 'kira' ? '#FDE047' : '#FFC700',
-          0,
-          activeCharId === 'kira' ? 0.75 : 0.92,
+          activeCharId === 'zuri' ? 9 : activeCharId === 'auraline' ? 9 : 6,
+          activeCharId === 'kira' ? '#FDE047' : activeCharId === 'auraline' ? '#00F0FF' : '#FFC700',
+          activeCharId === 'auraline' ? 1 : 0,
+          activeCharId === 'kira' ? 0.75 : activeCharId === 'auraline' ? 1.12 : 0.92,
           0,
           0.28,
           0.28,
           2,
           3.4,
         );
+        if (activeCharId === 'auraline') {
+          spawnBurst(sim, mx, my, 7, '#FFC700', 1, 1.05, 4, 0.24, 0.22, 1.9, 3.0);
+        }
         if (activeCharId === 'kira') {
           spawnBurst(
             sim,

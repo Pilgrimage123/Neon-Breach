@@ -289,6 +289,7 @@ export default function App() {
     onContinueRun: controller.handleContinueRun,
     onStartNewRun: controller.handleStartNewRun,
     onClaimCombatReward: controller.handleClaimCombatReward,
+    onSkipPostCombat: controller.handleSkipPostCombatAnimation,
     onCommitColor: controller.handleCommitColor,
     onSwapEnemies: controller.handleSwapEnemies,
     onUndoTurn: controller.handleUndoTurn,
@@ -502,7 +503,7 @@ export default function App() {
                           : 'Guardian Bot'
                         : run.hero.nannyBotInstalled === 'caretaker_nanny'
                           ? lang === 'cs'
-                            ? 'Pečovatelský bot'
+                             ? 'Pečovatelský bot'
                             : 'Caretaker Bot'
                           : lang === 'cs'
                             ? 'Mentorský bot'
@@ -556,6 +557,7 @@ export default function App() {
                 onUndoTurn={controller.handleUndoTurn}
                 onOpenCodex={handleOpenCodex}
                 onCueSequenceComplete={controller.handleCueSequenceComplete}
+                onSkipPostCombat={controller.handleSkipPostCombatAnimation}
               />
 
               {run.screen === 'combat' &&

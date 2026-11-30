@@ -167,41 +167,36 @@ test('cleanWhiteBackgroundData removes bottom floor shadow & trapped between-boo
   assert.equal(data[(45 * w + 50) * 4 + 3], 255);
 });
 
-test('Auraline sprite sheet frames are cleanly pre-keyed from chroma-green with intact white fur mantle and zero floor shadow', () => {
-  const sheet = decodePngRgba('assets-src/heroes/auraline_sheet_a.png');
-  const targetIds = ['auraline_f0', 'auraline_f3', 'auraline_f7', 'auraline_f11', 'auraline_f12', 'auraline_f14'];
+test('Auraline 1200x896 4x2 portrait sprite sheets clean black background while preserving blonde pouf, white pearls, cyan monocle, and emerald-gold armor', () => {
+  const sheetA = decodePngRgba('assets-src/heroes/auraline_sheet_a.png');
+  const sheetB = decodePngRgba('assets-src/heroes/auraline_sheet_b.png');
+  const targetIds = ['auraline_f0', 'auraline_f3', 'auraline_f5', 'auraline_f7', 'auraline_f9', 'auraline_f11', 'auraline_f12', 'auraline_f14'];
 
   for (const id of targetIds) {
     const rect = AURALINE_SHEET_FRAMES.find((f) => f.id === id);
     assert.ok(rect, `Missing frame ${id}`);
+    const sheet = rect.sheet === 'emote' ? sheetB : sheetA;
     const data = cropRgba(sheet, rect);
+    cleanDarkBackgroundData(data, rect.w, rect.h, { removeDarkBackground: true });
 
-    // 1. Verify no chroma-green backdrop pixels remain
-    let chromaGreenCount = 0;
-    for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 3] > 30) {
-        const r = data[i], g = data[i + 1], b = data[i + 2];
-        if (g > 150 && g - r > 70 && g - b > 45) {
-          chromaGreenCount++;
-        }
-      }
-    }
-    assert.equal(chromaGreenCount, 0, `${id} still has ${chromaGreenCount} chroma-green pixels`);
+    // 1. Exterior top-left and top-right corners cleared to alpha 0
+    assert.equal(data[3], 0, `${id} top-left corner not cleared`);
+    assert.equal(data[(rect.w - 1) * 4 + 3], 0, `${id} top-right corner not cleared`);
 
-    // 2. Verify upper bright highlights (white fur mantle) remain opaque
+    // 2. Verify upper bright highlights (blonde pouf, white plumes & pearls) remain opaque
     let upperBrightOpaque = 0;
     const upperLimitY = Math.floor(rect.h * 0.65);
     for (let y = 0; y < upperLimitY; y++) {
       for (let x = 0; x < rect.w; x++) {
         const p = (y * rect.w + x) * 4;
-        if (data[p + 3] >= 200 && Math.min(data[p], data[p + 1], data[p + 2]) > 210) {
+        if (data[p + 3] >= 200 && Math.max(data[p], data[p + 1], data[p + 2]) > 215) {
           upperBrightOpaque++;
         }
       }
     }
     assert.ok(
-      upperBrightOpaque > 30,
-      `${id} lost upper bright white fur mantle highlights (only ${upperBrightOpaque}px left)`,
+      upperBrightOpaque > 250,
+      `${id} lost upper bright pouf/plume/pearl highlights (only ${upperBrightOpaque}px left)`,
     );
   }
 });
