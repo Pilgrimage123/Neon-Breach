@@ -2,6 +2,8 @@
 
 > **Design Rule:** This document captures **only the qualitative concept, core fantasy, and defining mechanical identity of each Hero**. It intentionally excludes concrete stats, tile counts, damage values, cooldown numbers, and Memory budgets so the roster can be continuously balanced and rebalanced in [`BALANCE_GUIDE.md`](./BALANCE_GUIDE.md) and `src/engine/data.ts` without drifting from the core fantasy.
 
+> **Arcade Caricature Mandate:** Every Hero MUST be an **over-the-top 90s Neo-Geo / *Marvel vs. Capcom* arcade caricature**—anchored by an absurd, instantly readable silhouette gimmick, exaggerated proportions/external gear, and signature physical comedy gags across `Hit`, `TECH`, and `Defeat`. Grounded, polite, or generic sci-fi trooper silhouettes are explicitly banned.
+
 ---
 
 ## 1. Kira (`KIRA-09`) — *Agile Tempo Striker*
@@ -51,3 +53,23 @@
   * **Touché (Offensive-Intent Precision Lunge):** Committing an Attack turn against a frontline Mutant telegraphing an offensive intent strikes straight into its opening for bonus precision damage and stagger pressure.
   * **Acrobatic Duelist Gear:** Wears an external mirror-chrome fencing plastron over a midnight-sapphire swallowtail coat, a spring-loaded holographic smart-monocle, a collapsible Opera Top Hat, and a plasma-rapier hilt—all pure external tools of the Guild duelist craft.
   * **Overdrive (`Grand Fleche`):** An acrobatic zigzagging light-saber blitz across all Mutants that pierces Armor, inflicts heavy stagger pressure, and leaves Leopold *En Garde* behind a fresh **Shield** primed to **Riposte**.
+
+---
+
+## 6. Ignác (`IGNAC-04`) — *Master Hearth-Kiln Artisan*
+* **Core Fantasy:** A roaring, barrel-bellied Neo-Prague Guild Master Baker & Clean-Nuclear Kiln Stoker who literally wears an oversized cast-iron & copper **Pot-Belly Hearth-Kiln** strapped across his torso—popping blazing molten-crust sourdough boules straight out of his glowing belly furnace door and home-run batting them into Mutants with a colossal **Solar-Kiln Oven Peel**.
+* **Conceptual Pillars:**
+  * **Slow Proof (Board-Baking Engine):** Held Tiles kept across Turns literally *proof* inside his hearth-kiln, escalating batch output and banking extra Board draw capacity (`UpCharge`) when Proofed batches are baked together.
+  * **Kiln Slam (All-Color Stack Surge Payoff):** Triggering a Stack Surge of any color vents his furnace for a color-matched payoff—`Attack` charges in for a nose-to-nose Peel demolition smash with stagger, extra Aegis Pip cracking, and knockback/stanchion impact; `Defense` slams the Peel down as a blast-door cleansing `Corrode` and incinerating `Caustic Slag`/`Jammed` hazards into Shield; `TECH` blasts his locomotive toque-chimney to shred frontline Armor and instantly Proof remaining Held Tiles.
+  * **External Walking-Kiln Gear & Arcade Gags:** 100% external craft-guild tools—pot-bellied cast-iron/copper oven cuirass, Popeye-scale induction gauntlets, starched toque with a real brass chimney-pipe that pops skyward on a steam jet in `TECH`, belly-oven spitting a burnt smoking loaf on `Hit`, and an overturned-kettle sprawl with a *"DING!"* kitchen-timer flag on `Defeat`.
+  * **Overdrive (`Grand Hearth Bake`):** Ignác flips down his brass kiln-goggles and throws his belly-oven hatch wide open to hurl a colossal **Molten Sourdough Meteor / Furnace Wave** across all Mutants—shredding Armor, inflicting stagger pressure, cleansing `Corrode`/`Caustic Slag`, and instantly Proofing every Tile currently on the Board for an immediate same-Turn **Kiln Slam**.
+
+---
+
+## 7. Kuba (`KUBA-02`) — *Street-Punk Rocket Rider*
+* **Core Fantasy:** An over-the-top 11-year-old Neo-Prague FabLab street-punk with a giant spiky mohawk surfing a chubby, levitating **Fat Boy Hover-Rocket** whose hinged shark-mouth nosecone clanks open to unleash hard-light **Holo-Beasts** (`Holo-Shark`, `Holo-Piranha Swarm`, `Holo-T-Rex`, and `Mega-Megalodon`).
+* **Conceptual Pillars:**
+  * **Nosecone Arsenal (3-Beast Deterministic Cycle):** Resolving `Attack` or `TECH` advances the rocket's visible loaded chamber across three hard-light beasts—`Holo-Shark` (Armor-piercing frontline chomp + extra Aegis Pip crack), `Holo-Piranha Swarm` (multi-hit all-Mutant feeding frenzy + Armor shred), and `Holo-T-Rex` (heavy bonus damage + stagger pressure toward Broken Stance)—letting `TECH` Turns fast-cycle and buff straight to the beast needed.
+  * **Rocket Wheelie (Defensive Overdrive Engine):** Resolving `Defense` pops a reckless hovering rocket wheelie that grants Shield and accelerates Overdrive charge.
+  * **External Punk-Rocket Gear & Arcade Gags:** 100% external gear—a decommissioned Nuclear Day Parade rocket casing retrofitted with a hard-light projector and chrome BMX handlebars—with a giant chrome wrench whack in `TECH`, a cartoon **Tailfin Flag** hang on `Hit`, and a **Lawn-Dart Nose-Dive** on `Defeat`.
+  * **Overdrive (`Mega-Megalodon Drop`):** Kuba slams the big red *"DO NOT PRESS"* button, splitting the nosecone wide open skyward to launch a skyscraper-sized **Holo-Megalodon** that chomps all Mutants (Armor-piercing damage + Aegis Pip crack + stagger pressure) while launching Kuba into a fresh Shield wheelie.

@@ -7,7 +7,7 @@ A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pa
 ### Heroes & Loadout
 
 **Hero**:
-A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, or Leopold; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
+A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, or Kuba; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
@@ -85,6 +85,50 @@ _Avoid_: Ambush, Opening Strike, Counter Crit
 **Grand Fleche**:
 Leopold's signature Overdrive unleashing an acrobatic multi-target light-saber blitz that pierces Armor, inflicts heavy stagger pressure, and leaves him behind a fresh Shield ready to **Riposte**.
 _Avoid_: Saber Storm, Fencing Ultimate
+
+**Ignác**:
+The stocky, barrel-bellied Neo-Prague Master Hearth-Kiln Artisan Hero (`IGNAC-04`) wearing a **Pot-Belly Hearth-Kiln** who pops molten sourdough cannonballs from his belly furnace to bat with his **Solar-Kiln Oven Peel** while baking Held Tiles via **Slow Proof** and triggering color-matched **Kiln Slam** Stack Surges.
+_Avoid_: Baker-Cyborg, Ignac-4, Pyro
+
+**Pot-Belly Hearth-Kiln**:
+Ignác's external cast-iron and burnished copper clean-nuclear hearth-oven cuirass strapped over his torso, complete with a glowing belly furnace hatch and locomotive-whistle toque chimney.
+_Avoid_: Belly Reactor, Chest Implant
+
+**Slow Proof**:
+Ignác's signature Board passive that Marks Held Tiles as **Proofed** across Turns, amplifying their output and banking UpCharge when Proofed batches resolve together.
+_Avoid_: Bake Stack, Dough Charge
+
+**Kiln Slam**:
+Ignác's all-color Stack Surge passive venting his **Pot-Belly Hearth-Kiln** for color-matched payoffs (`Attack` demolition smash with stagger and knockback, `Defense` Corrode/Slag/Jammed incineration, `TECH` Armor shred and instant Board Proofing).
+_Avoid_: Oven Smash, Furnace Burst
+
+**Grand Hearth Bake**:
+Ignác's signature Overdrive throwing his belly-oven hatch wide open to hurl a colossal Molten Sourdough Meteor / Furnace Wave across all Mutants while shredding Armor, cleansing Corrode/Slag, and instantly Proofing every Tile on the Board.
+_Avoid_: Fire Ultimate, Bread Blast
+
+**Solar-Kiln Oven Peel**:
+Ignác's external two-handed Mirror Chrome and Burnished Copper industrial baker's peel with an incandescent Furnace-Amber induction edge used to home-run bat molten boules and smash frontline Mutants.
+_Avoid_: Fire Shovel, Energy Paddle
+
+**Kuba**:
+The scrappy 11-year-old Neo-Prague FabLab street-punk Hero (`KUBA-02`) with a giant spiky mohawk surfing a levitating **Fat Boy Hover-Rocket** that cycles **Holo-Beasts** (`Holo-Shark`, `Holo-Piranha Swarm`, `Holo-T-Rex`) through its hinged nosecone via **Nosecone Arsenal** and defends with **Rocket Wheelie**.
+_Avoid_: Rocket Kid, Kuba-2, Bomb Boy
+
+**Fat Boy Hover-Rocket**:
+Kuba's hot-rodded, decommissioned Nuclear Day Parade hover-rocket casing (zero warhead) fitted with chrome BMX handlebars, a big red *"DO NOT PRESS"* button, painted shark teeth, and a hinged nosecone hard-light projector.
+_Avoid_: Nuke Bike, Hover Bomb
+
+**Nosecone Arsenal**:
+Kuba's signature passive cycling deterministically through three hard-light beasts (`Holo-Shark` → `Holo-Piranha Swarm` → `Holo-T-Rex`) on every `Attack` or `TECH` Turn.
+_Avoid_: Shark Roulette, Beast Deck
+
+**Rocket Wheelie**:
+Kuba's defensive passive where resolving `Defense` pops a hovering rocket wheelie to grant Shield and accelerate Overdrive charge.
+_Avoid_: Rocket Block, Wheelie Shield
+
+**Mega-Megalodon Drop**:
+Kuba's signature Overdrive slamming the big red *"DO NOT PRESS"* button to split the nosecone wide open skyward and launch a colossal Holo-Megalodon across all living Mutants while granting a fresh Shield wheelie.
+_Avoid_: Shark Ultimate, Nuke Drop
 
 **AI Skill Chip**:
 An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.

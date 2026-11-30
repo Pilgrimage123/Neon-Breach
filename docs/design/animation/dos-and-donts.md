@@ -38,6 +38,9 @@ Use these real project outcomes as your compass before choosing an approach:
 - **✅ Do** be sensitive to character special features (towering hair/poufs, tall crests, wings, floating drones, wide cannons) and actively reserve canvas orientation and composition headroom for them (e.g., placing Auraline's ~5-head body in the lower ~50–55% of a `9:16` frame so her ~2.5× pouf towers uncropped above).
   - **❌ Don't** squash, shrink, or crop a character's signature feature just to match a standard-height character's framing.
   - **Why**: Standard framing forces tall silhouettes to either compress their signature hook or shrink the body out of scale parity.
+- **✅ Do** use **bigger sprite frames/cells and fewer cells per sheet** (`4×2` `300×448`, `3×2`, or `2×2` `512×512` across multiple sheets) without hesitation to emphasize a Hero's over-the-top 90s arcade caricature nature, oversized props/rigs, and explosive action poses (while still keeping wide horizontal projectile beams/halos in runtime Canvas2D via `projectSpriteLandmarkToStage`).
+  - **❌ Don't** force loud, wide, or towering caricature Heroes into cramped `4×4` (`256×256`) grids that shrink body resolution or tame their silhouette.
+  - **Why**: Bigger cells preserve crisp comic ink weight and facial acting at combat scale, let AI generation push wilder 90s-arcade poses without cell-overlap conservatism, and celebrate each Hero's over-the-top identity.
 - **✅ Do** store all raw source rasters under `assets-src/{title,heroes,mutants,clinic,portraits}/`.
   - **❌ Don't** commit unbaked originals into `public/assets/`.
   - **Why**: `public/assets/` copies raw megabytes straight into `dist/` (`ADR-0011`).
