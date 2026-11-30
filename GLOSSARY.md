@@ -7,7 +7,7 @@ A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pa
 ### Heroes & Loadout
 
 **Hero**:
-A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, Kuba, or Captain CleanUp; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
+A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, Leopold, Ignác, Kuba, Captain CleanUp, or Vendula; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
@@ -149,6 +149,26 @@ _Avoid_: Scrub Hit, Kill Polish
 **Commercial Break: Ultra-Suds Blast!**:
 Captain CleanUp's signature Overdrive flying superman-dive trailing an Iridescent Soap-Suds Tidal Wave across all living Mutants—stripping `Armor`, cracking `Aegis Pips`, cleansing all Board hazards, and granting a **`Bubble-Shield`**.
 _Avoid_: Soap Ultimate, Suds Wave
+
+**Vendula**:
+The exaggerated, ultra-glamorous Neo-Prague District III boutique fashionista Hero (`VENDULA-08`) who stacks **Luxury Bags** on `3+`-Tile hauls via **Retail Therapy**, shreds `Armor` with `TECH` Haute-Parfum swipes, and punishes Shield hits with **Return Policy** stagger counters.
+_Avoid_: Shopper Girl, Vendula-8, Fashion Operative
+
+**Luxury Bag**:
+A carried designer shopping bag stack (`0–3`) accumulated by Vendula via **Retail Therapy** and `TECH` swipes, adding bonus `Shield` on `Defense`, extra multi-hit Bag-Flail strikes on `Attack`, and ammo for **Return Policy**.
+_Avoid_: Loot Bag, Shopping Stack
+
+**Retail Therapy**:
+Vendula's signature passive stacking **`+1 Luxury Bag`** (up to `3`) whenever she resolves `3+` matching Tiles of any color, scaling both her `Attack` multi-hits and `Defense` `Shield`.
+_Avoid_: Shop Buff, Haul Passive
+
+**Return Policy**:
+Vendula's reactive counter-passive consuming `1 Luxury Bag` whenever an incoming Mutant strike hits her `Shield` to hurl the scuffed designer box back for heavy stagger pressure toward `Broken Stance` and bonus Overdrive.
+_Avoid_: Refund Counter, Bag Thorns
+
+**Black Friday Stampede!**:
+Vendula's signature Overdrive swiping her Platinum VIP Card to unleash an avalanche of hard-light luxury gift boxes, flying chrome stilettos, and perfume bursts across all living Mutants while maxing out her `Luxury Bags` behind a fresh `Shield`.
+_Avoid_: Sale Ultimate, Fashion Storm
 
 **AI Skill Chip**:
 An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.

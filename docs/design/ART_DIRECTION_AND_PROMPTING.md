@@ -78,6 +78,7 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 | **Ignác (`IGNAC-04`)** | Stocky, barrel-bellied, Popeye-forearmed **~4.5–4.8 heads tall** strongman caricature wearing an external **Pot-Belly Hearth-Kiln** cast-iron & copper oven cuirass with glowing belly furnace door, tall starched white Baker's Toque with smoking brass chimney-pipe, brass Thermal Kiln-Goggles on collar (flipped down in Surge/Overdrive), glossy Deep Peacock-Teal thermal guild apron, oversized Burnished Copper induction gauntlets, and colossal two-handed **Solar-Kiln Oven Peel**; `9:16` tall portrait framing with `~8–10%` headroom above chimney-pipe | **Glossy Burnished Copper-Bronze**, **Deep Peacock-Teal / Lacquered Turquoise**, **Mirror Chrome** | **Incandescent Furnace-Amber / White-Hot** (belly furnace grate, molten sourdough cannonballs & Peel induction edge), **Electric Turquoise-Mint** (clean-nuclear gauges & locomotive toque steam) | **Electric Turquoise-Mint** + **Molten Furnace-Amber** |
 | **Kuba (`KUBA-02`)** | Scrappy **11-year-old punk kid** (`~4–4.5` heads tall comic kid scale) with giant spiky **Electric-Yellow-to-Hot-Pink mohawk**, forehead goggles, glossy jet-black spiked leather vest, shocking neon-pink plaid shirt, and high-top sneakers surfing a chubby **Hazard Caution-Yellow & Black Checkerboard** **Fat Boy Hover-Rocket** with painted white shark-teeth hinged nosecone, chrome BMX handlebars, and huge translucent **Holo-Beast** jaws; wide `3×2` (`400×400`) cells | **Hazard Caution-Yellow & Black Checkerboard**, **Glossy Jet-Black** leather, **Shocking Neon-Pink**, **Mirror Chrome** | **Electric-Yellow-to-Hot-Pink** mohawk, **Laser-Cyan + Hot-Pink** translucent **Holo-Beasts**, **Turquoise-White** hover thruster plume | **Laser Caution-Yellow** + **Electric Punk-Magenta** |
 | **Captain CleanUp (`CLEANUP-06`)** | Flying, absurdly triangular **~5.5 heads tall** superhero-mascot caricature with giant chiseled chin, **oversized blindingly white perfect teeth** flashing a 4-point *"DING!"* flare, glossy **Electric Soap-Aqua** domino mask, boots & billowing **Microfiber Superhero Cape**, **Glossy Crisp Bleach-White** bodysuit with Bubble-Emblem, oversized **Canary-Chrome** rubber dish-gloves, spray-bottle belt, **Suds-Jet Jetpack** under cape, **Foam-Sprayer** & **Chrome Squeegee-Lance**; wide `3×2` (`400×400`) cells | **Glossy Crisp Bleach-White**, **Electric Soap-Aqua**, **Glossy Canary-Chrome**, **Mirror Chrome** | **Iridescent Pearlescent-Aqua** soap suds & **Suds-Jet** plumes, **Pure-White** 4-point tooth & chest lens flares | **Electric Ice-Aqua** + **Sparkling Lemon-White** |
+| **Vendula (`VENDULA-08`)** | Ultra-glamorous hourglass **~5.2–5.5 heads tall** caricature including **18cm Mirror-Chrome Stiletto Platforms**, tiny wasp waist, towering **Platinum-Blonde Bouffant** with giant **Champagne-Gold** hair bow, **Hot-Pink Heart-Frame Smart-Sunglasses**, bubblegum bubble, **Hot Bubblegum-Pink** patent cropped jacket & micro-miniskirt with **Snow-White** faux-marabou trim, stacks of **Designer Shopping Bags**, **Platinum VIP Card** & **Haute-Parfum Atomizer**; wide `3×2` (`400×400`) cells | **Glossy Hot Bubblegum-Pink**, **Fluffy Snow-White** marabou, **Mirror Chrome**, **Champagne-Gold** | **Sparkling Bubblegum-Pink** Haute-Parfum mist & holo-boxes, **Champagne-Gold** VIP Card & receipt ribbons | **Hot Bubblegum-Pink** + **Sparkling Diamond-Champagne** |
 | **Mutants** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
 
 ---
@@ -379,4 +380,31 @@ CHARACTER DESIGN (CAPTAIN CLEANUP — FLYING 9:16 PORTRAIT):
 LIGHTING & BACKGROUND:
 - Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
 - Tight, crisp dual neon rim lighting hugging his outer ink outlines (no bloated blurry outer halo): Electric Ice-Aqua on the left edge and Sparkling Lemon-White on the right edge, cleanly separating his Bleach-White suit and dark ink outlines from the #000000 background.
+```
+
+---
+
+### Ready-to-Run Prompt: Vendula (`VENDULA-08`) Stage 1 **Hero Key-Art**
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+
+```text
+Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of VENDULA, an over-the-top 90s arcade caricature of an ultra-glamorous Neo-Prague luxury boutique shopaholic.
+
+STYLE & RENDERING (CRITICAL):
+- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Kira Hero Key-Art.
+- Exaggerated 90s arcade caricature proportions (~5.2 to 5.5 heads tall including towering platform heels): impossibly tiny wasp waist, exaggerated voluptuous hourglass bust and hips, long sleek legs, and an expressive glamorous face with glossy pouty lips blowing a Hot Bubblegum-Pink bubblegum bubble.
+- Simplified, bold, readable shapes that survive downscaling to combat sprite size.
+- Deep crushed near-black shadow troughs contrasted against razor-sharp glossy bubblegum-pink patent leather, mirror chrome, champagne-gold foil, fluffy snow-white marabou fur, and sparkling diamond highlights.
+- Hyper-saturated jewel and neon colors—hilariously dramatic, ultra-boujee 90s arcade fashionista attitude.
+
+CHARACTER DESIGN (VENDULA — 9:16 PORTRAIT):
+- Composition: Compose Vendula in a dynamic 3/4 supermodel hip-pop stance with ~8–10% clean #000000 headroom above her towering hair bow and full horizontal clearance for her stacks of designer shopping bags.
+- Hair & Eyewear: Towering voluminous Platinum-Blonde bouffant / high bubble-ponytail crowned with a giant glossy Champagne-Gold hair bow, plus oversized Hot-Pink Heart-Frame Smart-Sunglasses perched down on her nose so her expressive eyes peek playfully over the rims.
+- Outfit & Footwear: Form-fitting Glossy Hot Bubblegum-Pink / Flamingo-Rose patent-leather cropped boutique jacket and micro-miniskirt trimmed with fluffy Snow-White faux-marabou fur, a sparkling Diamond-Chrome chain belt, and towering 18cm Mirror-Chrome Stiletto Platform heels.
+- External Boutique Gear: Stacks of glossy pink, white, and champagne-gold ribboned designer shopping bags and hatboxes dangling from one forearm, while her other hand holds up a glowing Champagne-Gold Platinum VIP Credit Card alongside a crystal-chrome Haute-Parfum atomizer at her belt.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging her outer ink outlines (no bloated blurry outer halo): Hot Bubblegum-Pink on the left edge and Sparkling Diamond-Champagne on the right edge, cleanly separating every dark ink outline from the #000000 background.
 ```
