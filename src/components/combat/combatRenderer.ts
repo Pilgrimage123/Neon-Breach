@@ -7,6 +7,8 @@ import type {
   TurnPreview,
 } from '../../engine/types';
 import { AURALINE_CANONICAL_HEIGHT, AURALINE_SHEET_FRAMES } from '../../utils/auralineSpriteSheet';
+import { BOZENA_CANONICAL_HEIGHT, BOZENA_SHEET_FRAMES } from '../../utils/bozenaSpriteSheet';
+import { LEOPOLD_CANONICAL_HEIGHT, LEOPOLD_SHEET_FRAMES } from '../../utils/leopoldSpriteSheet';
 import { DEFAULT_BRUTE_JUICE_CONFIG } from '../../utils/bruteJuiceController';
 import { DEFAULT_FERAL_NURSE_JUICE_CONFIG } from '../../utils/feralNurseJuiceController';
 import {
@@ -218,18 +220,26 @@ export function renderCombatStage(
   const charId: CharacterId = hero.characterId ?? 'kira';
   const activeFrames = sim.heroFramesByChar[charId];
   const sheetFrames =
-    charId === 'auraline'
-      ? AURALINE_SHEET_FRAMES
-      : charId === 'zuri'
-        ? ZURI_SHEET_FRAMES
-        : KIRA_SHEET_FRAMES;
+    charId === 'leopold'
+      ? LEOPOLD_SHEET_FRAMES
+      : charId === 'bozena'
+        ? BOZENA_SHEET_FRAMES
+        : charId === 'auraline'
+          ? AURALINE_SHEET_FRAMES
+          : charId === 'zuri'
+            ? ZURI_SHEET_FRAMES
+            : KIRA_SHEET_FRAMES;
   const defaultRefFrame = sheetFrames[charId === 'zuri' ? 8 : 0];
   const canonicalHeight =
-    charId === 'auraline'
-      ? AURALINE_CANONICAL_HEIGHT
-      : charId === 'zuri'
-        ? ZURI_CANONICAL_HEIGHT
-        : KIRA_CANONICAL_HEIGHT;
+    charId === 'leopold'
+      ? LEOPOLD_CANONICAL_HEIGHT
+      : charId === 'bozena'
+        ? BOZENA_CANONICAL_HEIGHT
+        : charId === 'auraline'
+          ? AURALINE_CANONICAL_HEIGHT
+          : charId === 'zuri'
+            ? ZURI_CANONICAL_HEIGHT
+            : KIRA_CANONICAL_HEIGHT;
   const pendingDrops = combat.director?.pendingReinforcements ?? [];
   const { slotCenters, dropCenters, effectiveSlotCount } = computeEnemySlotLayout(
     enemies,
@@ -562,6 +572,7 @@ export function renderCombatStage(
     tacticalViewActive,
     activePreview,
     precomputedThreat,
+    seqPhase: seqFrame?.phase,
     lang: renderOptions?.lang ?? 'cs',
   });
 
@@ -676,6 +687,8 @@ export function renderCombatStage(
     tacticalViewActive,
     heroTargetHeight,
     enemyLanesX,
+    elapsed,
+    reducedMotion,
   });
 
   // Pass 8.5: Tactical View High-Contrast Plaques

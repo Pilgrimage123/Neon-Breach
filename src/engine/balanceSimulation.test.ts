@@ -293,7 +293,7 @@ test('Balance simulation matrix: tier monotonicity, hero parity, zero lethal bre
       `Expected strict avg HP-loss monotonicity T${i + 1} (${tierAvgHp[i].toFixed(1)}) < T${i + 2} (${tierAvgHp[i + 1].toFixed(1)})`,
     );
   }
-  const heroes: CharacterId[] = ['kira', 'auraline', 'zuri'];
+  const heroes: CharacterId[] = ['kira', 'auraline', 'zuri', 'bozena', 'leopold'];
   for (const hero of heroes) {
     const heroHpCurve = ([1, 2, 3, 4, 5] as DifficultyTier[]).map(
       (t) => matrix.find((s) => s.difficultyTier === t && s.characterId === hero)!.avgHpLostPerRun,
@@ -366,7 +366,7 @@ test('Balance simulation matrix: tier monotonicity, hero parity, zero lethal bre
     `Expected Tier 5 Grandmaster to punish Novice Kira (WR=${Math.round(noviceKiraT5.winRate * 100)}%) while rewarding Tactical Kira (WR=${Math.round(tacticalKiraT5.winRate * 100)}%)`,
   );
 
-  assert.equal(heroes.length, 3);
+  assert.equal(heroes.length, 5);
   assert.ok(getDifficultyProfile(5).enemyDamageMultiplier > getDifficultyProfile(1).enemyDamageMultiplier);
   assert.ok(typeof executeEnemyTurn === 'function');
 });

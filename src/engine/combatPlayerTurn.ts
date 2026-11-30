@@ -347,6 +347,15 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
   const nextPrimedDrone: TileType | null = heroSpec.triDroneSync
     ? color
     : (combat.primedDrone ?? null);
+  let nextLeashTension = combat.leashTension;
+  if (heroSpec.tightLeash) {
+    const prevTension = combat.leashTension ?? 0;
+    if (color === 'defense' || color === 'tech') {
+      nextLeashTension = Math.min(heroSpec.tightLeash.maxTension, prevTension + 1);
+    } else if (color === 'attack' && prevTension > 0) {
+      nextLeashTension = 0;
+    }
+  }
 
   let finalBoard = keptTiles;
   let finalDrawPile = combat.drawPile.map((t) => ({ ...t }));
@@ -402,6 +411,7 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
     blitzReflexCooldown: nextBlitzCooldown,
     blitzUsedThisRound: nextBlitzUsedThisRound,
     primedDrone: nextPrimedDrone,
+    leashTension: nextLeashTension,
   };
 
   const transition = !anyLivingEnemy
@@ -426,7 +436,8 @@ export function executeOverdrive(run: RunState): RunState {
   if (run.hero.overdrive < 100) return run;
 
   const combat = run.combat;
-  const odSpec = getHeroSpec(run.hero.characterId).overdrive;
+  const heroSpec = getHeroSpec(run.hero.characterId);
+  const odSpec = heroSpec.overdrive;
   const nextHero = {
     ...run.hero,
     overdrive: 0,
@@ -454,13 +465,14 @@ export function executeOverdrive(run: RunState): RunState {
     targetIdx: number,
     dmg: number,
     cuePrefix: string,
+    pierceRatio = 0,
   ): ReturnType<typeof applyDamageToEnemy> => {
     const targetBefore = nextEnemies[targetIdx];
     const isCloaked = (targetBefore.cloakedTurns ?? 0) > 0 && dmg > 0;
     const { taken: directDmg, passed: passThroughDmg } = isCloaked
       ? splitCloakedDamage(dmg)
       : { taken: dmg, passed: 0 };
-    const res = applyDamageToEnemy(targetBefore, directDmg, 0, false);
+    const res = applyDamageToEnemy(targetBefore, directDmg, pierceRatio, false);
     nextEnemies[targetIdx] = res.enemy;
     totalDamageDealt += res.effectiveDamageDealt;
     if (res.phaseGateHit) {
@@ -483,7 +495,12 @@ export function executeOverdrive(run: RunState): RunState {
     if (isCloaked && passThroughDmg > 0) {
       const behindIdx = findNextLivingEnemyBehind(nextEnemies, targetIdx);
       if (behindIdx !== -1) {
-        applyOverdriveHit(behindIdx, passThroughDmg, `${cuePrefix}_pass_${behindIdx}`);
+        applyOverdriveHit(
+          behindIdx,
+          passThroughDmg,
+          `${cuePrefix}_pass_${behindIdx}`,
+          pierceRatio,
+        );
       }
     }
     return res;
@@ -518,13 +535,14 @@ export function executeOverdrive(run: RunState): RunState {
 
   // Step 2: All-Enemy Shockwave / AoE Bombardment
   const armorShred = odSpec.armorShred ?? 0;
+  const odPierceRatio = odSpec.pierceArmor ? 1.0 : 0;
   for (let i = 0; i < nextEnemies.length; i++) {
     const enemy = nextEnemies[i];
     if (enemy.hp <= 0 || enemy.escaped || enemy.isMercyTarget) continue;
     if (armorShred > 0) {
       nextEnemies[i] = { ...enemy, armor: Math.max(0, enemy.armor - armorShred) };
     }
-    applyOverdriveHit(i, odSpec.damage, `cue_${combat.turn}_od_${i}`);
+    applyOverdriveHit(i, odSpec.damage, `cue_${combat.turn}_od_${i}`, odPierceRatio);
   }
 
   if (newlyDefeatedIds.length > 0) {
@@ -574,6 +592,14 @@ export function executeOverdrive(run: RunState): RunState {
       isContagion: undefined,
     }));
 
+  const nextLeashTension =
+    heroSpec.tightLeash && (odSpec.grantLeashTension ?? 0) > 0
+      ? Math.min(
+          heroSpec.tightLeash.maxTension,
+          (combat.leashTension ?? 0) + (odSpec.grantLeashTension ?? 0),
+        )
+      : combat.leashTension;
+
   const updatedOdCombat: CombatState = {
     ...combat,
     phase: anyLiving ? 'PLAYER_IDLE' : 'VICTORY',
@@ -587,6 +613,7 @@ export function executeOverdrive(run: RunState): RunState {
     tugOfWarPurged: tugRes.tugOfWarPurged,
     mercyBonusAwarded: mercy.mercyBonusAwarded,
     lootBountyAwarded: (combat.lootBountyAwarded ?? 0) + lootBountyEarnedNow,
+    leashTension: nextLeashTension,
   };
 
   const transition = !anyLiving

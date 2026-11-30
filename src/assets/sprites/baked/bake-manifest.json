@@ -174,6 +174,69 @@
       "outputSha256": "0ac2bdfc735f85ba9e24f10ce6339ddb7c5ce9556f3110def92cb0829e44e87b"
     },
     {
+      "id": "bozenaSheetA",
+      "source": "assets-src/heroes/bozena_sheet_a.png",
+      "output": "src/assets/sprites/baked/bozena_sheet_a.png",
+      "width": 1024,
+      "height": 1024,
+      "sourceSha256": "db0dc1b4c6dc047d3aa4575ed595839cd5243c22f8d519936055be824b278db6",
+      "outputSha256": "6c0868fd78694934f9421c98cf2ce77fe3f02bc1b06ece48a94cac52b6aab41a"
+    },
+    {
+      "id": "bozenaSheetB",
+      "source": "assets-src/heroes/bozena_sheet_b.png",
+      "output": "src/assets/sprites/baked/bozena_sheet_b.png",
+      "width": 1024,
+      "height": 1024,
+      "sourceSha256": "a91dd6cedfb0163d02a0f1ac0e3c0994e2125877583b61999f8a15d1c46663a9",
+      "outputSha256": "b12dfde024908a363edc30b9de588b6f81e212c6b5c5e921516ef717d11030c0"
+    },
+    {
+      "id": "baronSheetA",
+      "source": "assets-src/heroes/baron_sheet_a.png",
+      "output": "src/assets/sprites/baked/baron_sheet_a.png",
+      "width": 1024,
+      "height": 1024,
+      "sourceSha256": "c545d88be788ec2b9158bf7a84a3f9aaeb93bc6d70c13933433f029dac1f1b32",
+      "outputSha256": "78f13313f10f8e62f807d9d8cba86a8b17214616940ca022a7525632406201d3"
+    },
+    {
+      "id": "leopoldSheetA",
+      "source": "assets-src/heroes/leopold_sheet_a.png",
+      "output": "src/assets/sprites/baked/leopold_sheet_a.png",
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "4e28acde151f835ce213e6ea30f8b0774246234f94ab944ce57df394e3e3ea82",
+      "outputSha256": "146bdd7a943f7d7f56ee41828240091302c1a0afec6bcd2ba4466dc3588da030"
+    },
+    {
+      "id": "leopoldSheetB",
+      "source": "assets-src/heroes/leopold_sheet_b.png",
+      "output": "src/assets/sprites/baked/leopold_sheet_b.png",
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "10dc2d03fadddbcd4b827ba3ade8aa2bd00f096822dceae63f623ebb79f957c9",
+      "outputSha256": "a28da424b5a5fe5a4bd290a0292ac02e3d8508dfaf81e9a7773f9e62de003562"
+    },
+    {
+      "id": "leopoldSheetC",
+      "source": "assets-src/heroes/leopold_sheet_c.png",
+      "output": "src/assets/sprites/baked/leopold_sheet_c.png",
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "e91aaa3004a8964a014aae7200ad065368fe23fab043cf17776bb3c2aab9cbee",
+      "outputSha256": "cb538bda5ef56deb0b3337e4e9e936e8ed3e56d9aabeed95b0c684bb415ed70e"
+    },
+    {
+      "id": "leopoldSheetD",
+      "source": "assets-src/heroes/leopold_sheet_d.png",
+      "output": "src/assets/sprites/baked/leopold_sheet_d.png",
+      "width": 1200,
+      "height": 896,
+      "sourceSha256": "d3be3b200976c8596d1059a69f56857140f199f2b1cf3d1f0567eb214d045685",
+      "outputSha256": "9c3c01604e2d205c007bf7b9e27d02495ff294e858c5f06f3b5950f5eb151d14"
+    },
+    {
       "id": "kiraSheetA",
       "source": "assets-src/heroes/kira_sheet_a.png",
       "output": "src/assets/sprites/baked/kira_sheet_a.png",

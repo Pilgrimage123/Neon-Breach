@@ -58,14 +58,22 @@ export function CodexHeroTab({ selectedHero, lang }: CodexHeroTabProps) {
       ? 'text-[#FFC700]'
       : selectedHero === 'zuri'
         ? 'text-[#34D399]'
-        : 'text-[#00F0FF]';
+        : selectedHero === 'bozena'
+          ? 'text-[#E879F9]'
+          : selectedHero === 'leopold'
+            ? 'text-[#FB923C]'
+            : 'text-[#00F0FF]';
 
   const heroAccentBorder =
     selectedHero === 'auraline'
       ? 'border-[#FFC700]/65'
       : selectedHero === 'zuri'
         ? 'border-[#10B981]/65'
-        : 'border-[#00F0FF]/65';
+        : selectedHero === 'bozena'
+          ? 'border-[#E879F9]/65'
+          : selectedHero === 'leopold'
+            ? 'border-[#FB923C]/65'
+            : 'border-[#00F0FF]/65';
 
   return (
     <div

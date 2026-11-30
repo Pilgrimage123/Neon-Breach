@@ -178,6 +178,7 @@ export function startNodeEncounter(run: RunState, nodeId: string): RunState {
     committedUndosUsed: 0,
     battleResetsUsed: 0,
     failedAttempts: 0,
+    leashTension: workingHero.characterId === 'bozena' ? 0 : undefined,
     ...(node.type === 'ELITE'
       ? {
           cradleObjective: {

@@ -63,6 +63,51 @@ export function buildBackgroundTaskOrder(selectedChar: CharacterId): string[] {
       'char:kira_emote',
     ];
   }
+  if (selectedChar === 'leopold') {
+    return [
+      'backdrop',
+      'char:leopold',
+      'enemy:stalker',
+      'enemy:larva',
+      'enemy:skitter',
+      'enemy:stinger',
+      'enemy:spitter',
+      'enemy:mutdog',
+      'enemy:feral_nurse',
+      'enemy:brute',
+      'enemy:boss',
+      'char:leopold_emote',
+      'nurse',
+      'char:kira',
+      'char:auraline',
+      'char:zuri',
+      'char:zuri_drones',
+      'char:bozena',
+      'char:baron',
+    ];
+  }
+  if (selectedChar === 'bozena') {
+    return [
+      'backdrop',
+      'char:bozena',
+      'char:baron',
+      'enemy:stalker',
+      'enemy:larva',
+      'enemy:skitter',
+      'enemy:stinger',
+      'enemy:spitter',
+      'enemy:mutdog',
+      'enemy:feral_nurse',
+      'enemy:brute',
+      'enemy:boss',
+      'char:bozena_emote',
+      'nurse',
+      'char:kira',
+      'char:auraline',
+      'char:zuri',
+      'char:zuri_drones',
+    ];
+  }
   if (selectedChar === 'auraline') {
     return [
       'backdrop',

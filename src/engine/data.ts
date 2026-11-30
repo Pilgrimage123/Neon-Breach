@@ -16,6 +16,8 @@ export const MAX_IMPLANTS = 4;
 export const KIRA_MEMORY_CAPACITY = 12;
 export const AURALINE_MEMORY_CAPACITY = 14;
 export const ZURI_MEMORY_CAPACITY = 13;
+export const BOZENA_MEMORY_CAPACITY = 13;
+export const LEOPOLD_MEMORY_CAPACITY = 13;
 export const CHIP_DEALER_RESTOCK_COST = 12;
 export const CLINIC_PURGE_COST = 30;
 export const HEIRLOOM_ENGRAVE_COST = 25;
@@ -29,15 +31,30 @@ export interface HeroOverdriveSpec {
   armor?: number;
   upcharge?: number;
   armorShred?: number;
+  pierceArmor?: boolean;
   shield: number;
   damageBoostPct: number;
   cleanseCorrode: number;
+  grantLeashTension?: number;
 }
 
 export interface HeroTriDroneSyncSpec {
   attackPierceDamage: number;
   defenseShield: number;
   techHeal: number;
+}
+
+export interface HeroTightLeashSpec {
+  maxTension: number;
+  damagePerTension: number;
+  armorShredPerTension: number;
+  extraStaggerPerTension: number;
+}
+
+export interface HeroDuelistSpec {
+  riposteDamage: number;
+  toucheBonusDamage: number;
+  toucheExtraStagger: number;
 }
 
 export interface HeroSpec {
@@ -55,6 +72,8 @@ export interface HeroSpec {
   techOverdrivePerTile: number;
   blitzReflexCooldownTurns?: number;
   triDroneSync?: HeroTriDroneSyncSpec;
+  tightLeash?: HeroTightLeashSpec;
+  duelist?: HeroDuelistSpec;
   overdrive: HeroOverdriveSpec;
 }
 
@@ -130,6 +149,61 @@ export const HERO_SPECS: Record<CharacterId, HeroSpec> = {
       cleanseCorrode: 2,
     },
   },
+  bozena: {
+    id: 'bozena',
+    maxHp: 64,
+    startingArmor: 0,
+    dudUpchargePerTile: 0,
+    dudArmorPerTile: 0,
+    dudOverdrivePerTile: 0,
+    startingCredits: 45,
+    memoryCapacity: BOZENA_MEMORY_CAPACITY,
+    heldTileBonus: 0,
+    attackOverdrivePerTile: 6,
+    defenseOverdrivePerTile: 10,
+    techOverdrivePerTile: 10,
+    tightLeash: {
+      maxTension: 3,
+      damagePerTension: 5,
+      armorShredPerTension: 4,
+      extraStaggerPerTension: 4,
+    },
+    overdrive: {
+      damage: 16,
+      armorShred: 10,
+      shield: 10,
+      damageBoostPct: 0,
+      cleanseCorrode: 0,
+      grantLeashTension: 2,
+    },
+  },
+  leopold: {
+    id: 'leopold',
+    maxHp: 62,
+    startingArmor: 0,
+    dudUpchargePerTile: 0,
+    dudArmorPerTile: 0,
+    dudOverdrivePerTile: 0,
+    startingCredits: 45,
+    memoryCapacity: LEOPOLD_MEMORY_CAPACITY,
+    heldTileBonus: 0,
+    attackOverdrivePerTile: 8,
+    defenseOverdrivePerTile: 10,
+    techOverdrivePerTile: 8,
+    duelist: {
+      riposteDamage: 5,
+      toucheBonusDamage: 5,
+      toucheExtraStagger: 4,
+    },
+    overdrive: {
+      damage: 15,
+      armorShred: 0,
+      pierceArmor: true,
+      shield: 12,
+      damageBoostPct: 0,
+      cleanseCorrode: 0,
+    },
+  },
 };
 
 export function getHeroSpec(characterId: CharacterId = 'kira'): HeroSpec {
@@ -188,9 +262,35 @@ const ZURI_INNATE_TILES: readonly TileSpec[] = [
   },
 ];
 
+const BOZENA_INNATE_TILES: readonly TileSpec[] = [
+  { type: 'attack', value: 5 },
+  { type: 'attack', value: 4 },
+  { type: 'defense', value: 8 },
+  { type: 'defense', value: 6, upcharge: 1 },
+  {
+    type: 'tech',
+    value: 0,
+    techEffect: { kind: 'tactical_shield', shieldAmount: 6, damageBoostPct: 28 },
+  },
+];
+
+const LEOPOLD_INNATE_TILES: readonly TileSpec[] = [
+  { type: 'attack', value: 5 },
+  { type: 'attack', value: 4, upcharge: 1 },
+  { type: 'defense', value: 8 },
+  { type: 'defense', value: 7 },
+  {
+    type: 'tech',
+    value: 0,
+    techEffect: { kind: 'tactical_shield', shieldAmount: 7, damageBoostPct: 26 },
+  },
+];
+
 export function getInnateTilesForCharacter(characterId: CharacterId = 'kira'): readonly TileSpec[] {
   if (characterId === 'auraline') return AURALINE_INNATE_TILES;
   if (characterId === 'zuri') return ZURI_INNATE_TILES;
+  if (characterId === 'bozena') return BOZENA_INNATE_TILES;
+  if (characterId === 'leopold') return LEOPOLD_INNATE_TILES;
   return KIRA_INNATE_TILES;
 }
 

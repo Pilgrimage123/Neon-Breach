@@ -50,6 +50,7 @@ export function applyCombatCues(
   options?: ApplyCombatCuesOptions,
 ): void {
   syncCombatBloodState(sim, combat);
+  sim.leashTension = sim.leashTensionLabOverride ?? (combat.leashTension ?? 0);
 
   const cues: AnimationCue[] = combat.lastCues;
   if (!cues || cues.length === 0) {
@@ -279,7 +280,13 @@ export function applyCombatCues(
         isSurge: Boolean(cue.surge),
       });
       const plasmaColor =
-        charId === 'zuri' ? '#FF2E7E' : charId === 'auraline' ? '#FFC700' : '#00F0FF';
+        charId === 'zuri'
+          ? '#FF2E7E'
+          : charId === 'auraline'
+            ? '#FFC700'
+            : charId === 'leopold'
+              ? '#FF7A00'
+              : '#00F0FF';
       if (cue.targetId) ensureEnemyAnim(sim, cue.targetId);
 
       if (isDefPulse) {
@@ -349,7 +356,15 @@ export function applyCombatCues(
             }
             if (cue.value) {
               const dmgColor =
-                charId === 'auraline' ? (cue.surge ? '#FDE047' : '#67E8F9') : '#FF6B9E';
+                charId === 'auraline'
+                  ? cue.surge
+                    ? '#FDE047'
+                    : '#67E8F9'
+                  : charId === 'leopold'
+                    ? cue.surge
+                      ? '#FFF4D6'
+                      : '#FF9E3D'
+                    : '#FF6B9E';
               spawnFloatingText(sim, livePos.x, livePos.y - 40, `-${cue.value}`, dmgColor, cue.surge ? 1.3 : 1.05);
             }
             if (cue.targetId && koIds.has(cue.targetId)) {
@@ -428,6 +443,8 @@ export function applyCombatCues(
       sim.shieldDomeTimer = 0.48;
       if (charId === 'auraline') {
         sim.auralineAegisDomeTimer = 0.52;
+      } else if (charId === 'leopold') {
+        sim.leopoldRiposteFlashTimer = 0.38;
       }
       spawnBurst(sim, heroX, groundY - 95, cue.surge ? 20 : 12, '#00E5FF', 1, 0.85);
       if (cue.value) {

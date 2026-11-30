@@ -147,6 +147,78 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       tacticalLoop:
         'Střídej barvy dílků v každém tahu (např. TECH → Útok → Obrana), aby tvůj nabitý dron pálil v každé akci (+4 HP, +4 Průraz DMG, +6 Štít) a rychle nabíjej Protokol Solární roj.',
     },
+    bozena: {
+      roleTag: 'Kontrola → Trest · Dvojice na vodítku',
+      playstyleLead:
+        'Přísná hvězdně-solární inkvizitorka se 64 Max HP a 13 RAM, vyzbrojená teleskopickou solární berlou a chromovaným navijákem Holo-vodítka po boku svého hýčkaného královského pudla Barona v externím holo-bojovém postroji. Obrannými a TECH tahy hromadí Napětí vodítka a pak Barona vypustí do drtivého výpadu.',
+      passivePowers: [
+        {
+          name: 'Napnuté vodítko (Napětí vodítka)',
+          badge: 'DEF / TECH / Krytí → +1 Napětí (Max 3)',
+          description:
+            'Dokončení tahu Obrany či TECH — nebo pohlcení příchozího poškození mutanta do Štítu — přidá +1 Napětí vodítka (až 3). Bezplatné manévry Prohození (0 AP) Napětí nepřidávají.',
+        },
+        {
+          name: 'Vypuštěný výpad (Útok)',
+          badge: '+5 DMG · -4 BRN · +4 Omráčení / Napětí',
+          description:
+            'Aktivace Útoku s >0 Napětím vodítka spotřebuje veškeré uložené Napětí: Baron vyrazí přes most a za každý stupeň Napětí přidá +5 DMG, strhne -4 Brnění a udělí +4 Omráčení na proražení Aegis Pipů.',
+        },
+        {
+          name: 'Taktický štít a Nabití',
+          badge: '64 HP · 13 RAM · +1 UC DEF',
+          description:
+            'Nese vrozený dílek 6 DEF (+1 Nabití) a Taktický štít TECH (+6 Štít / +28 % posílení DMG) spolu s čipy Drtivý výpočet.AI a Ochranná síť.AI pro plynulé sbírání Napětí.',
+        },
+      ],
+      overdriveRule:
+        'Dostupné při 100 % Overdrive [Mezerník]. Velký verdikt je volná akce (0 AP), při které Božena odepne Holo-vodítko a Baron vyšle kolosální projekci spektrálního lvího pudla přes všechny mutanty.',
+      overdriveBreakdown: [
+        'Udělí 16 průrazného DMG a strhne -10 Brnění VŠEM živým mutantům.',
+        'Přidá +10 Štítu na vykrytí následného protiútoku.',
+        'Přidá +2 Napětí vodítka (max 3), takže okamžitý následný Útok spustí Vypuštěný výpad.',
+      ],
+      synergies:
+        'Kondenzátor Aegis (udrží 50 % Štítu pro další blokování a Napětí), Rezonátor přetížení (Přetížení od 3 dílků), Lamač pancíře.AI a Těžké plátování.',
+      tacticalLoop:
+        'Nasbírej 2–3 Napětí vodítka přes Obranu, Taktický štít TECH a krytí Štítem, při 100 % Overdrive odpal Velký verdikt pro stržení Brnění a doplnění Napětí, a pak udeř Útokem s Vypuštěným výpadem!',
+    },
+    leopold: {
+      roleTag: 'Krytí → Protiúder · Akrobatický duelista',
+      playstyleLead:
+        'Výstřední mistr šermu z neo-pražského cechu se 62 Max HP a 13 RAM, vybavený zrcadlovým chromovým plastronem, skládacím cylindrem Opera, pružinovým holografickým monoklem a plazmovým kordem. Trestá nepřátelské výpady štítovou Ripostou a útočné záměry bleskovým výpadem Touché.',
+      passivePowers: [
+        {
+          name: 'Riposta (Štítový protiúder)',
+          badge: 'Krytí Štítem → 5 Průraz protiúder',
+          description:
+            'Kdykoli je úder mutanta pohlcen Leopoldovým Štítem, okamžitě vyšle přesný protiúder plazmovým kordem za 5 průrazného DMG, který ničí i Aegis Pipy.',
+        },
+        {
+          name: 'Touché (Trestání záměru)',
+          badge: 'Útok proti útočnému záměru → +5 DMG · +4 Omráčení',
+          description:
+            'Provedení Útoku proti přednímu mutantovi, který signalizuje Útok, Silný úder nebo Výpad, zasáhne přímo jeho odkrytí za +5 bonusového DMG a +4 tlaku na Prolomení postoje.',
+        },
+        {
+          name: 'Šermířský arzenál En Garde',
+          badge: '62 HP · 13 RAM · +10 % OD / DEF dílek',
+          description:
+            'Nese vrozené dílky 5 ATK, 4 ATK (+1 Nabití), 8 DEF, 7 DEF a Taktický štít TECH (+7 Štít / +26 % posílení DMG) spolu s čipy Drtivý výpočet.AI a Ochranná síť.AI.',
+        },
+      ],
+      overdriveRule:
+        'Dostupné při 100 % Overdrive [Mezerník]. Velká flèche je volná akce (0 AP), při které Leopold v akrobatickém výskoku zasáhne všechny mutanty světelným kordem a dopadne do střehu En Garde.',
+      overdriveBreakdown: [
+        'Udělí 15 průrazného DMG VŠEM živým mutantům.',
+        'Okamžitě přidá +12 Štítu pro vyvolání Riposty při odvetě.',
+        'Neukončí tah (0 AP), takže můžeš ihned navázat Útokem Touché.',
+      ],
+      synergies:
+        'Kondenzátor Aegis (udrží 50 % Štítu pro opakované Riposty), Rezonátor přetížení (Přetížení od 3 dílků), Lamač pancíře.AI a Fázový emitor čepele.',
+      tacticalLoop:
+        'Zvedni Štít a nalákej mutanty do Ripost za 5 Průrazu, trestej útočné záměry v první linii Útokem Touché pro rychlé omráčení a při 100 % Overdrive odpal Velkou flèche se čerstvým +12 Štítem!',
+    },
   },
   glossary: {
     armor: {

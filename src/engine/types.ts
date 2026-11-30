@@ -235,7 +235,7 @@ export interface MapNode {
   districtBadge?: DynastyDistrictBadge;
 }
 
-export type CharacterId = 'kira' | 'auraline' | 'zuri';
+export type CharacterId = 'kira' | 'auraline' | 'zuri' | 'bozena' | 'leopold';
 
 export type NannyBotId = 'guardian_nanny' | 'caretaker_nanny' | 'tutor_nanny';
 
@@ -417,6 +417,12 @@ export interface TurnPreview {
   armorGained?: number;
   freeTurnTriggered?: boolean;
   droneSyncTriggered?: TileType | null;
+  leashTensionGained?: number;
+  unleashedMaulHits?: number;
+  unleashedMaulDamage?: number;
+  unleashedMaulShred?: number;
+  toucheTriggered?: boolean;
+  toucheBonusDamage?: number;
 }
 
 export interface HeroThreatPreview {
@@ -545,6 +551,7 @@ export interface CombatState {
   blitzUsedThisRound?: boolean;
   evasiveDodgeTriggeredThisRound?: boolean;
   primedDrone?: TileType | null;
+  leashTension?: number;
 }
 
 export type ScreenPhase = 'title' | 'map' | 'combat' | 'clinic' | 'chip_dealer' | 'medbay' | 'event' | 'victory' | 'gameover';

@@ -7,7 +7,7 @@ A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pa
 ### Heroes & Loadout
 
 **Hero**:
-A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, or Zuri; Czech: _Hrdinka_ / _Hrdinky_).
+A human protagonist (equipped with external chrome-and-solar tactical gear—visors, armor harnesses, autonomous drones as tools, never altering intrinsic human nature) leading a Run across the sky-bridge (Kira, Auraline, Zuri, Božena, or Leopold; Czech: _Hrdinka_ / _Hrdina_ / _Hrdinové_).
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
@@ -41,6 +41,50 @@ _Avoid_: Upcycled Dud, Malfunction Tag
 **Tri-Drone Sync**:
 Zuri's signature command passive where resolving a Tile color primes the matching autonomous drone (Solar Hawk on Attack, Aegis Walker on Defense, Med-Rotor on TECH) so it fires a support pulse when she switches to a different color on the following Turn.
 _Avoid_: Drone Combo, Swarm Resonance
+
+**Božena**:
+The strict Stellar-Solar Inquisitor matriarch Hero (`BOZENA-01`) who builds **Leash Tension** by restraining her battle poodle on non-Attack Turns and Shield blocks before unleashing him on Attack Turns.
+_Avoid_: Granny, Inquisitor Granny, Bozena-1
+
+**Baron**:
+Božena's pampered pedigree Standard Poodle companion wearing an external chrome-and-holo battle harness that projects oversized hard-light jaws, lion-mane armor, and pom-pom boosters.
+_Avoid_: Cyber-Poodle, Robo-Dog, Holo-Dog
+
+**Tight Leash**:
+Božena's signature passive that builds **Leash Tension** whenever she resolves non-Attack Tiles or absorbs incoming Mutant damage behind Shield.
+_Avoid_: Restraint Stack, Dog Charge
+
+**Leash Tension**:
+The escalating restraint charge stored by **Tight Leash** and spent on Attack Turns to trigger **Unleashed Maul**.
+_Avoid_: Ferocity, Anger, Rage
+
+**Unleashed Maul**:
+Baron's Attack payoff that consumes **Leash Tension** to lunge across the sky-bridge, cracking Aegis Pips, shredding Armor, and pressuring Broken Stance.
+_Avoid_: Poodle Bite, Sic Attack
+
+**Grand Verdict**:
+Božena's signature Overdrive that unclips Baron to project a colossal hard-light Spectral Lion-Poodle stampede across all Mutants while granting Shield and re-priming the leash.
+_Avoid_: Excommunication Blast, Dog Ultimate
+
+**Holo-Leash**:
+The hard-light energy tether linking Božena's leash reel to Baron's battle harness, shifting from slack to taut as **Leash Tension** climbs.
+_Avoid_: Energy Rope, Dog Chain
+
+**Leopold**:
+The flamboyant Neo-Prague Guild Fencing Master Hero (`LEOPOLD-05`) whose acrobatic plasma-rapier dueling pairs reactive **Riposte** parries with **Touché** precision lunges.
+_Avoid_: Gentleman, Fencer, Leopold-5
+
+**Riposte**:
+Leopold's reactive counter-thrust passive firing an immediate Armor-piercing, Aegis-cracking plasma-rapier strike whenever a Mutant attacks into his Shield.
+_Avoid_: Counterattack, Thorns, Parry Hit
+
+**Touché**:
+Leopold's precision fencing passive dealing bonus damage and stagger pressure when his Attack strikes a frontline Mutant telegraphing an offensive intent.
+_Avoid_: Ambush, Opening Strike, Counter Crit
+
+**Grand Fleche**:
+Leopold's signature Overdrive unleashing an acrobatic multi-target light-saber blitz that pierces Armor, inflicts heavy stagger pressure, and leaves him behind a fresh Shield ready to **Riposte**.
+_Avoid_: Saber Storm, Fencing Ultimate
 
 **AI Skill Chip**:
 An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.

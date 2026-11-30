@@ -1,5 +1,6 @@
 import {
   getPreloadedBackdrop,
+  getPreloadedBaronFrames,
   getPreloadedBruteFrames,
   getPreloadedCrawlerFrames,
   getPreloadedEnemyCutout,
@@ -13,7 +14,9 @@ import {
 } from '../../assets/assetPreloader';
 import type { CharacterId } from '../../engine/types';
 import { AURALINE_SHEET_FRAMES } from '../../utils/auralineSpriteSheet';
+import { BOZENA_SHEET_FRAMES } from '../../utils/bozenaSpriteSheet';
 import { KIRA_SHEET_FRAMES } from '../../utils/kiraSpriteSheet';
+import { LEOPOLD_SHEET_FRAMES } from '../../utils/leopoldSpriteSheet';
 import { ZURI_SHEET_FRAMES } from '../../utils/zuriSpriteSheet';
 import type { CombatStageSim } from './combatStageTypes';
 
@@ -23,11 +26,15 @@ export function ensureHeroFrameSlots(
 ): HTMLCanvasElement[] {
   if (!sim.heroFramesByChar[id]) {
     const len =
-      id === 'auraline'
-        ? AURALINE_SHEET_FRAMES.length
-        : id === 'zuri'
-          ? ZURI_SHEET_FRAMES.length
-          : KIRA_SHEET_FRAMES.length;
+      id === 'leopold'
+        ? LEOPOLD_SHEET_FRAMES.length
+        : id === 'bozena'
+          ? BOZENA_SHEET_FRAMES.length
+          : id === 'auraline'
+            ? AURALINE_SHEET_FRAMES.length
+            : id === 'zuri'
+              ? ZURI_SHEET_FRAMES.length
+              : KIRA_SHEET_FRAMES.length;
     sim.heroFramesByChar[id] = new Array<HTMLCanvasElement>(len);
   }
   return sim.heroFramesByChar[id] as HTMLCanvasElement[];
@@ -39,7 +46,7 @@ export function hydrateSimFromPreload(sim: CombatStageSim): boolean {
   if (cachedBg && !sim.backdropImg) {
     sim.backdropImg = cachedBg;
   }
-  for (const cid of ['kira', 'auraline', 'zuri'] as const) {
+  for (const cid of ['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const) {
     const cachedFrames = getPreloadedHeroFrames(cid);
     if (cachedFrames) {
       const slots = ensureHeroFrameSlots(sim, cid);
@@ -47,6 +54,11 @@ export function hydrateSimFromPreload(sim: CombatStageSim): boolean {
         if (cachedFrames[i]) slots[i] = cachedFrames[i];
       }
     }
+  }
+  const cachedBaron = getPreloadedBaronFrames();
+  if (cachedBaron && !sim.baronFrames) {
+    sim.baronFrames = cachedBaron;
+    addedNewCutout = true;
   }
   const cachedDrones = getPreloadedZuriDroneFrames();
   if (cachedDrones) {

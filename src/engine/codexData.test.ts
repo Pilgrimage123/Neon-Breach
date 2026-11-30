@@ -20,9 +20,11 @@ test('getHeroCodexProfile mirrors HERO_SPECS, innate tiles, and starting chips a
     kira: { atk: 4, def: 3, tech: 2, memory: 3 },
     auraline: { atk: 4, def: 3, tech: 2, memory: 4 },
     zuri: { atk: 3, def: 2, tech: 4, memory: 4 },
+    bozena: { atk: 4, def: 3, tech: 2, memory: 5 },
+    leopold: { atk: 4, def: 3, tech: 2, memory: 5 },
   };
 
-  for (const charId of ['kira', 'auraline', 'zuri'] as const) {
+  for (const charId of ['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const) {
     const profile = getHeroCodexProfile(charId);
     const spec = HERO_SPECS[charId];
     const innate = getInnateTilesForCharacter(charId);
@@ -65,7 +67,7 @@ test('glossary terms and hero codex translations are complete in both EN and CS'
       assert.ok(entry.keywords.length > 0);
     }
 
-    for (const charId of ['kira', 'auraline', 'zuri'] as const) {
+    for (const charId of ['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const) {
       const hero = pack.heroes[charId];
       assert.ok(hero, `Missing hero codex ${charId} in ${lang}`);
       assert.ok(hero.passivePowers.length >= 3);

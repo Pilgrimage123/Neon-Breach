@@ -156,7 +156,9 @@ export function parseAndValidateRun(raw: string | null): RunState | null {
       hero.characterId !== undefined &&
       hero.characterId !== 'kira' &&
       hero.characterId !== 'auraline' &&
-      hero.characterId !== 'zuri'
+      hero.characterId !== 'zuri' &&
+      hero.characterId !== 'bozena' &&
+      hero.characterId !== 'leopold'
     ) {
       return null;
     }
@@ -307,6 +309,14 @@ export function parseAndValidateRun(raw: string | null): RunState | null {
       }
       if (c.director && !Array.isArray(c.director.parCaches)) {
         delete c.director;
+      }
+      if (hero.characterId === 'bozena') {
+        const maxTension = 3;
+        if (!isFiniteNumber(c.leashTension) || c.leashTension < 0) {
+          c.leashTension = 0;
+        } else if (c.leashTension > maxTension) {
+          c.leashTension = maxTension;
+        }
       }
     }
     return parsed;

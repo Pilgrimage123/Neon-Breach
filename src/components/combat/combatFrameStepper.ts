@@ -8,6 +8,19 @@ import {
   toAuralineHeroAnimStateSnapshot,
   triggerAuralineJuiceState,
 } from '../../utils/auralineJuiceController';
+import {
+  stepBaronJuice,
+  triggerBaronJuiceState,
+} from '../../utils/baronJuiceController';
+import {
+  stepBozenaJuice,
+  toBozenaHeroAnimStateSnapshot,
+  triggerBozenaJuiceState,
+} from '../../utils/bozenaJuiceController';
+import {
+  BOZENA_CANONICAL_HEIGHT,
+  BOZENA_SHEET_FRAMES,
+} from '../../utils/bozenaSpriteSheet';
 import { stepCharacterAnimState } from '../../utils/characterAnimator';
 import type { HeroFrameSample } from '../../utils/heroAnimator';
 import {
@@ -19,6 +32,15 @@ import {
   toHeroAnimStateSnapshot,
   triggerKiraJuiceState,
 } from '../../utils/kiraJuiceController';
+import {
+  LEOPOLD_CANONICAL_HEIGHT,
+  LEOPOLD_SHEET_FRAMES,
+} from '../../utils/leopoldSpriteSheet';
+import {
+  stepLeopoldJuice,
+  toLeopoldHeroAnimStateSnapshot,
+  triggerLeopoldJuiceState,
+} from '../../utils/leopoldJuiceController';
 import { projectSpriteLandmarkToStage } from './stageMeshMath';
 import { sampleZuriDroneFormation } from '../../utils/zuriDroneFormation';
 import { ZURI_CANONICAL_HEIGHT } from '../../utils/zuriSpriteSheet';
@@ -45,11 +67,15 @@ export function stepAndDispatchHeroFrame(params: {
   const { sim, combat, hero, hoveredColor, simDt, elapsed, isPaused, activeCanvas } = params;
   const activeCharId: CharacterId = hero.characterId ?? 'kira';
   const canonicalHeight =
-    activeCharId === 'auraline'
-      ? AURALINE_CANONICAL_HEIGHT
-      : activeCharId === 'zuri'
-        ? ZURI_CANONICAL_HEIGHT
-        : KIRA_CANONICAL_HEIGHT;
+    activeCharId === 'leopold'
+      ? LEOPOLD_CANONICAL_HEIGHT
+      : activeCharId === 'auraline'
+        ? AURALINE_CANONICAL_HEIGHT
+        : activeCharId === 'zuri'
+          ? ZURI_CANONICAL_HEIGHT
+          : activeCharId === 'bozena'
+            ? BOZENA_CANONICAL_HEIGHT
+            : KIRA_CANONICAL_HEIGHT;
   const reducedMotion =
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
@@ -71,6 +97,9 @@ export function stepAndDispatchHeroFrame(params: {
   let heroSample: HeroFrameSample;
   if (activeCharId === 'kira') {
     sim.auralineJuiceSample = null;
+    sim.bozenaJuiceSample = null;
+    sim.baronJuiceSample = null;
+    sim.leopoldJuiceSample = null;
     if (
       sim.heroState.elapsed === 0 &&
       (sim.heroState.mode !== sim.kiraJuiceState.mode ||
@@ -115,6 +144,9 @@ export function stepAndDispatchHeroFrame(params: {
     };
   } else if (activeCharId === 'auraline') {
     sim.kiraJuiceSample = null;
+    sim.bozenaJuiceSample = null;
+    sim.baronJuiceSample = null;
+    sim.leopoldJuiceSample = null;
     if (
       sim.heroState.elapsed === 0 &&
       (sim.heroState.mode !== sim.auralineJuiceState.mode ||
@@ -163,9 +195,112 @@ export function stepAndDispatchHeroFrame(params: {
       shouldEmitKickImpact: aj.shouldEmitKickImpact,
       isDashing: aj.isDashing,
     };
+  } else if (activeCharId === 'bozena') {
+    sim.kiraJuiceSample = null;
+    sim.auralineJuiceSample = null;
+    sim.leopoldJuiceSample = null;
+    const leashTension = sim.leashTensionLabOverride ?? (combat.leashTension ?? sim.leashTension ?? 0);
+    sim.leashTension = leashTension;
+    if (
+      sim.heroState.elapsed === 0 &&
+      (sim.heroState.mode !== sim.bozenaJuiceState.mode ||
+        sim.bozenaJuiceState.elapsed > 0.005 ||
+        sim.heroState.mode !== 'idle')
+    ) {
+      triggerBozenaJuiceState(sim.bozenaJuiceState, sim.heroState.mode, {
+        lowHpHit: sim.heroState.lowHpHit,
+      });
+      triggerBaronJuiceState(sim.baronJuiceState, sim.heroState.mode, {
+        lowHpHit: sim.heroState.lowHpHit,
+      });
+    }
+    const stepCtx = {
+      isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
+      isVictory: canStartVictoryAnim,
+      hoveredColor,
+      totalTime: elapsed,
+      leashTension,
+      reducedMotion,
+    };
+    const bz = stepBozenaJuice(sim.bozenaJuiceState, simDt, stepCtx, sim.bozenaJuiceConfig);
+    const br = stepBaronJuice(sim.baronJuiceState, simDt, stepCtx, sim.baronJuiceConfig);
+    sim.bozenaJuiceSample = bz;
+    sim.baronJuiceSample = br;
+    sim.heroState = toBozenaHeroAnimStateSnapshot(bz.state);
+    const frame = BOZENA_SHEET_FRAMES[bz.frameIndex] ?? BOZENA_SHEET_FRAMES[0];
+    const prevFrame = BOZENA_SHEET_FRAMES[bz.prevFrameIndex] ?? frame;
+    heroSample = {
+      state: sim.heroState,
+      frameIndex: bz.frameIndex,
+      frame,
+      prevFrameIndex: bz.prevFrameIndex,
+      prevFrame,
+      frameBlendAlpha: bz.blendAlpha,
+      xProgress: bz.xProgress,
+      yHopPx: bz.hopYPx,
+      breathScaleY: bz.springScaleY,
+      breathScaleX: bz.springScaleX,
+      tiltRad: bz.rotationRad,
+      shouldEmitShot: bz.shouldEmitShot,
+      shouldEmitKickImpact: bz.shouldEmitKickImpact,
+      isDashing: bz.isDashing,
+    };
+  } else if (activeCharId === 'leopold') {
+    sim.kiraJuiceSample = null;
+    sim.auralineJuiceSample = null;
+    sim.bozenaJuiceSample = null;
+    sim.baronJuiceSample = null;
+    if (
+      sim.heroState.elapsed === 0 &&
+      (sim.heroState.mode !== sim.leopoldJuiceState.mode ||
+        sim.leopoldJuiceState.elapsed > 0.005 ||
+        sim.heroState.mode !== 'idle')
+    ) {
+      triggerLeopoldJuiceState(sim.leopoldJuiceState, sim.heroState.mode, {
+        lowHpHit: sim.heroState.lowHpHit,
+      });
+    }
+    const lj = stepLeopoldJuice(
+      sim.leopoldJuiceState,
+      simDt,
+      {
+        isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
+        isVictory: canStartVictoryAnim,
+        hoveredColor,
+        totalTime: elapsed,
+        reducedMotion,
+      },
+      sim.leopoldJuiceConfig,
+    );
+    sim.leopoldJuiceSample = lj;
+    sim.heroState = toLeopoldHeroAnimStateSnapshot(lj.state);
+    if (lj.riposteIntensity > 0) {
+      sim.leopoldRiposteFlashTimer = Math.max(sim.leopoldRiposteFlashTimer, 0.36);
+    }
+    const frame = LEOPOLD_SHEET_FRAMES[lj.frameIndex] ?? LEOPOLD_SHEET_FRAMES[0];
+    const prevFrame = LEOPOLD_SHEET_FRAMES[lj.prevFrameIndex] ?? frame;
+    heroSample = {
+      state: sim.heroState,
+      frameIndex: lj.frameIndex,
+      frame,
+      prevFrameIndex: lj.prevFrameIndex,
+      prevFrame,
+      frameBlendAlpha: lj.blendAlpha,
+      xProgress: lj.xProgress,
+      yHopPx: lj.hopYPx,
+      breathScaleY: lj.springScaleY,
+      breathScaleX: lj.springScaleX,
+      tiltRad: lj.rotationRad,
+      shouldEmitShot: lj.shouldEmitShot,
+      shouldEmitKickImpact: lj.shouldEmitKickImpact,
+      isDashing: lj.isDashing,
+    };
   } else {
     sim.kiraJuiceSample = null;
     sim.auralineJuiceSample = null;
+    sim.bozenaJuiceSample = null;
+    sim.baronJuiceSample = null;
+    sim.leopoldJuiceSample = null;
     heroSample = stepCharacterAnimState(sim.heroState, simDt, activeCharId, {
       isDead: hero.hp <= 0 || combat.phase === 'DEFEAT',
       isVictory: canStartVictoryAnim,
@@ -196,6 +331,12 @@ export function stepAndDispatchHeroFrame(params: {
     }
     if (sim.auralineReactorAuraTimer > 0) {
       sim.auralineReactorAuraTimer = Math.max(0, sim.auralineReactorAuraTimer - simDt);
+    }
+    if (sim.leopoldSaberArcTimer > 0) {
+      sim.leopoldSaberArcTimer = Math.max(0, sim.leopoldSaberArcTimer - simDt);
+    }
+    if (sim.leopoldRiposteFlashTimer > 0) {
+      sim.leopoldRiposteFlashTimer = Math.max(0, sim.leopoldRiposteFlashTimer - simDt);
     }
   }
 
@@ -313,16 +454,24 @@ export function stepAndDispatchHeroFrame(params: {
       sim.kiraDropkickRingTimer = Math.max(sim.kiraDropkickRingTimer, 0.34);
     }
 
-    if (!isLabOwnedCutIn && heroSample.shouldEmitShot && (heroFrame.muzzleRel || zuriDrones)) {
+    if (!isLabOwnedCutIn && heroSample.shouldEmitShot && (heroFrame.muzzleRel || zuriDrones || activeCharId === 'leopold')) {
       sim.actionSequencer.notifyProjectileSpawned();
       const tierAJuice =
         activeCharId === 'kira'
           ? sim.kiraJuiceSample
           : activeCharId === 'auraline'
             ? sim.auralineJuiceSample
-            : null;
+            : activeCharId === 'bozena'
+              ? sim.bozenaJuiceSample
+              : activeCharId === 'leopold'
+                ? sim.leopoldJuiceSample
+                : null;
+      const leopoldLandmarkRel =
+        activeCharId === 'leopold'
+          ? (heroFrame.saberTipRel ?? heroFrame.saberHiltRel ?? null)
+          : null;
       const tierAMuzzleProj =
-        (activeCharId === 'kira' || activeCharId === 'auraline') && heroFrame.muzzleRel
+        (activeCharId === 'kira' || activeCharId === 'auraline' || activeCharId === 'bozena') && heroFrame.muzzleRel
           ? projectSpriteLandmarkToStage(heroFrame.muzzleRel, {
               frame: heroFrame,
               worldX: heroLiveX,
@@ -340,7 +489,25 @@ export function stepAndDispatchHeroFrame(params: {
                 : [1, 1],
               shearPx: [tierAJuice?.shearXPx ?? 0, 0],
             })
-          : null;
+          : leopoldLandmarkRel
+            ? projectSpriteLandmarkToStage(leopoldLandmarkRel, {
+                frame: heroFrame,
+                worldX: heroLiveX,
+                worldY: heroY,
+                drawScale: heroDrawScale,
+                facingSign: 1,
+                nativeFacingSign: 1,
+                rotationRad: tierAJuice?.rotationRad ?? 0,
+                deform: tierAJuice?.deform,
+                squashStretch: tierAJuice
+                  ? [
+                      tierAJuice.springScaleX * tierAJuice.facingScale,
+                      tierAJuice.springScaleY,
+                    ]
+                  : [1, 1],
+                shearPx: [tierAJuice?.shearXPx ?? 0, 0],
+              })
+            : null;
       const mx = zuriDrones
         ? zuriDrones.strike.muzzleX
         : tierAMuzzleProj
@@ -387,7 +554,22 @@ export function stepAndDispatchHeroFrame(params: {
         activeCharId === 'auraline' && heroSample.state.mode === 'dash_kick';
       const isAuralineBroadside =
         activeCharId === 'auraline' && heroSample.state.mode === 'overdrive';
-      if (isAuralineSurgeBlast || isAuralineBroadside) {
+      const isLeopoldMeleeSlash = activeCharId === 'leopold';
+      if (isLeopoldMeleeSlash) {
+        const arcDur = heroSample.state.mode === 'overdrive' ? 0.44 : 0.36;
+        sim.leopoldSaberArcTimer = arcDur;
+        sim.leopoldSaberArcDuration = arcDur;
+        sim.leopoldSaberArcSurge = heroSample.state.mode !== 'shoot';
+        if (onImpact) {
+          sim.pendingImpacts.push({
+            triggerOn: 'delay',
+            delayRemaining: 0.06,
+            execute: onImpact,
+          });
+        }
+        spawnBurst(sim, mx, my, 10, '#FF7A00', 1, 1.15, 0, 0.24, 0.22, 1.8, 3.0);
+        spawnBurst(sim, mx, my, 6, '#FFF7E6', 0, 1.25, 0, 0.16, 0.14, 1.6, 2.4);
+      } else if (isAuralineSurgeBlast || isAuralineBroadside) {
         if (onImpact) {
           sim.pendingImpacts.push({
             triggerOn: 'delay',
@@ -465,7 +647,27 @@ export function stepAndDispatchHeroFrame(params: {
       }
     }
 
-    if (!isLabOwnedCutIn && heroSample.shouldEmitKickImpact && activeCharId === 'auraline') {
+    if (!isLabOwnedCutIn && heroSample.shouldEmitKickImpact && (activeCharId === 'auraline' || activeCharId === 'bozena' || activeCharId === 'leopold')) {
+      if (activeCharId === 'bozena') {
+        const kx = sim.pendingShotTargetX;
+        const ky = sim.pendingShotTargetY;
+        sim.kickWaveTimer = 0.30;
+        sim.kickWaveX = kx;
+        sim.kickWaveY = ky;
+        spawnBurst(sim, kx, ky, 18, '#00F0FF', 1, 1.25, 0, 0.28, 0.26, 2.2, 3.8);
+        spawnBurst(sim, kx, ky, 12, '#FFC700', 0, 1.15, 0, 0.28, 0.24, 2.0, 3.5);
+      } else if (activeCharId === 'leopold') {
+        const kx = sim.pendingShotTargetX;
+        const ky = sim.pendingShotTargetY;
+        sim.leopoldSaberArcTimer = 0.42;
+        sim.leopoldSaberArcDuration = 0.42;
+        sim.leopoldSaberArcSurge = true;
+        sim.kickWaveTimer = 0.28;
+        sim.kickWaveX = kx;
+        sim.kickWaveY = ky;
+        spawnBurst(sim, kx, ky, 18, '#FF7A00', 1, 1.28, 0, 0.26, 0.24, 2.2, 3.8);
+        spawnBurst(sim, kx, ky, 12, '#FFF7E6', 0, 1.18, 0, 0.22, 0.20, 2.0, 3.4);
+      }
       sim.actionSequencer.triggerImpactNow();
       const kickCb = drainTriggerImpacts(sim, 'kick');
       if (kickCb) kickCb();

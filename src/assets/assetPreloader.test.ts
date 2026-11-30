@@ -68,4 +68,23 @@ test('buildBackgroundTaskOrder prioritizes selected character combat assets ahea
   assert.ok(kiraOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
   assert.ok(auralineOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
   assert.ok(zuriOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
+
+  const bozenaOrder = buildBackgroundTaskOrder('bozena');
+  assert.equal(bozenaOrder[0], 'backdrop');
+  assert.equal(bozenaOrder[1], 'char:bozena');
+  assert.equal(bozenaOrder[2], 'char:baron');
+  assert.ok(
+    bozenaOrder.indexOf('char:baron') < bozenaOrder.indexOf('char:kira'),
+    'Expected Bozena and Baron frames before Kira',
+  );
+  assert.ok(bozenaOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
+
+  const leopoldOrder = buildBackgroundTaskOrder('leopold');
+  assert.equal(leopoldOrder[0], 'backdrop');
+  assert.equal(leopoldOrder[1], 'char:leopold');
+  assert.ok(
+    leopoldOrder.indexOf('char:leopold') < leopoldOrder.indexOf('char:kira'),
+    'Expected Leopold frames before Kira',
+  );
+  assert.ok(leopoldOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
 });

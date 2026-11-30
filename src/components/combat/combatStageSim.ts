@@ -7,9 +7,21 @@ import {
   createAuralineJuiceState,
 } from '../../utils/auralineJuiceController';
 import {
+  DEFAULT_BARON_JUICE_CONFIG,
+  createBaronJuiceState,
+} from '../../utils/baronJuiceController';
+import {
+  DEFAULT_BOZENA_JUICE_CONFIG,
+  createBozenaJuiceState,
+} from '../../utils/bozenaJuiceController';
+import {
   DEFAULT_KIRA_JUICE_CONFIG,
   createKiraJuiceState,
 } from '../../utils/kiraJuiceController';
+import {
+  DEFAULT_LEOPOLD_JUICE_CONFIG,
+  createLeopoldJuiceState,
+} from '../../utils/leopoldJuiceController';
 import { CombatActionSequencer } from './CombatActionSequencer';
 import {
   BLOOD_DROP_POOL_SIZE,
@@ -313,6 +325,31 @@ export function createCombatStageSim(): CombatStageSim {
     auralineBroadsideMuzzleY: 0,
     auralineAegisDomeTimer: 0,
     auralineReactorAuraTimer: 0,
+    bozenaJuiceState: createBozenaJuiceState(),
+    bozenaJuiceConfig: { ...DEFAULT_BOZENA_JUICE_CONFIG },
+    bozenaJuiceSample: null,
+    baronJuiceState: createBaronJuiceState(),
+    baronJuiceConfig: { ...DEFAULT_BARON_JUICE_CONFIG },
+    baronJuiceSample: null,
+    leopoldJuiceState: createLeopoldJuiceState(),
+    leopoldJuiceConfig: { ...DEFAULT_LEOPOLD_JUICE_CONFIG },
+    leopoldJuiceSample: null,
+    leopoldSaberHiltX: 0,
+    leopoldSaberHiltY: 0,
+    leopoldSaberTipX: 0,
+    leopoldSaberTipY: 0,
+    leopoldSaberArcTimer: 0,
+    leopoldSaberArcDuration: 0.36,
+    leopoldSaberArcSurge: false,
+    leopoldRiposteFlashTimer: 0,
+    leashTension: 0,
+    leashTensionLabOverride: null,
+    holoLeashStartX: 0,
+    holoLeashStartY: 0,
+    holoLeashEndX: 0,
+    holoLeashEndY: 0,
+    holoLeashActive: false,
+    holoLeashUnclipped: false,
     enemyAnims: new Map(),
     enemyWoundOrigins: new Map(),
     prevEnemySlots: new Map(),
@@ -344,7 +381,8 @@ export function createCombatStageSim(): CombatStageSim {
     deckGradCache: null,
     deckGradBackY: 0,
     deckGradFrontY: 0,
-    heroFramesByChar: { kira: null, auraline: null, zuri: null },
+    heroFramesByChar: { kira: null, auraline: null, zuri: null, bozena: null, leopold: null },
+    baronFrames: null,
     zuriDroneFrames: null,
     enemyCutouts: new Map(),
     crawlerFrames: new Map(),
@@ -425,6 +463,24 @@ export function resetCombatStageSim(sim: CombatStageSim): void {
   sim.auralineBroadsideTimer = 0;
   sim.auralineAegisDomeTimer = 0;
   sim.auralineReactorAuraTimer = 0;
+  sim.bozenaJuiceState = createBozenaJuiceState();
+  sim.bozenaJuiceSample = null;
+  sim.baronJuiceState = createBaronJuiceState();
+  sim.baronJuiceSample = null;
+  sim.leopoldJuiceState = createLeopoldJuiceState();
+  sim.leopoldJuiceSample = null;
+  sim.leopoldSaberHiltX = 0;
+  sim.leopoldSaberHiltY = 0;
+  sim.leopoldSaberTipX = 0;
+  sim.leopoldSaberTipY = 0;
+  sim.leopoldSaberArcTimer = 0;
+  sim.leopoldSaberArcDuration = 0.36;
+  sim.leopoldSaberArcSurge = false;
+  sim.leopoldRiposteFlashTimer = 0;
+  sim.leashTension = 0;
+  sim.leashTensionLabOverride = null;
+  sim.holoLeashActive = false;
+  sim.holoLeashUnclipped = false;
   sim.heroAnim = {
     flashTimer: 0,
     lunge: 0,
@@ -560,8 +616,9 @@ export function getEnemyLaneMetrics(w: number, enemyCount: number): { baseX: num
 }
 
 export function getHeroVisualHeightRatio(charId: CharacterId): number {
-  if (charId === 'kira') return 0.77;
+  if (charId === 'kira' || charId === 'bozena') return 0.77;
   if (charId === 'auraline') return 0.81;
+  if (charId === 'leopold') return 0.92;
   return 1;
 }
 

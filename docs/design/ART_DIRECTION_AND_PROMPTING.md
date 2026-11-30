@@ -73,6 +73,8 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 | **Kira (`KIRA-09`)** | Cropped biker jacket, glowing LED visor/goggles, voluminous undercut ponytail, compact plasma pistol | Crimson-red leather, pitch-black tactical pants, chrome buckles | Hot Magenta-to-Electric-Cyan hair, Violet-Pink plasma | **Electric Cyan** + **Hot Magenta** |
 | **Auraline (`AURALINE-07`)** | **~5 heads tall** sole-to-crown body in lower ~50–55% of `9:16` frame + expressive **baroque/rococo long dress** with **chunky, simplified cyber holo-plating** (sculpted pauldrons, **cinched V-pointed ornamental armored slim corset** with cyan plasma-cable lacing, wide panniers, bold glowing cyan holo-lace motifs, **exaggerated caricature high rococo pouf** ~2.5× face height filling upper ~35–40% with holo-plumes & solar-reactor crest, oversized rail-cannon) | Glossy **Royal Emerald-Chrome** + **Liquid Gold** bold embossed plating | **Electric Cyan** bold holo-filigree, plasma corset lacing, Reactor Core vents & cannon coils, **Golden-Blonde** glowing hair | **Electric Cyan** + **Hot Liquid Gold** |
 | **Zuri (`ZURI-03`)** | Curvy, full-figured, **generously endowed** **~5 heads tall** arcade scale matching Kira + **restorative legless 4-pod hover-thruster rig** (heavy obsidian/gold/indigo jet pods below hips, no lower legs/boots), **sculpted high Afrofuturist twin braided Afro-puffs / geometric crown-locs** with gold cuffs & glowing solar-gold tech beads, **chunky oversized round geek smart-glasses with flip-down holo-magnifier lens**, gold hoops, **Afrofuturist tribal golden-black geometric bicep tattoo** (right upper arm), **high-collared asymmetrical Deep Royal Indigo/Obsidian solar-engineer tunic** with bold simplified gold/amber Kente shoulder panels, brass utility tool-bandolier (micro-tools/calibration stylus), ankh diagnostic pouch, **oversized high-contrast Solar Gold on Obsidian Africa-emblem belt medallion**, and **chunky wrist-mounted holographic command deck** projecting floating solar-amber geometric telemetry schematics (solo, no Tri-Drones); airborne `9:16` framing with generous bottom plume clearance. **Tri-Drones (`zuri_drones_sheet.png`)**: unified **Deep Royal Indigo & Obsidian + Solar Gold** chassis with high-contrast Africa badge and smooth Kira-weight comic ink, color-coded by role: **Aegis Walker (`Defense` = Electric Cyan)**, **Med-Rotor (`TECH` = Emerald-Mint Green)**, **Solar Hawk (`Attack` = Fiery Crimson-Red)** | **Deep Royal Indigo & Glossy Obsidian** armor/tunic & drone hulls, **Solar Gold** trim, **Warm Amber/Terracotta** bold Kente accents (zero crimson-red overlap on Zuri herself) | **Solar-Amber** floating geometric holo-HUD & tech beads, **Electric Blue-Violet** downward thruster plumes; Drones: **Electric Cyan** (`DEF`), **Emerald-Mint Green** (`TECH`), **Crimson-Red** (`ATK`) | **Solar Gold** + **Electric Violet** |
+| **Božena (`BOZENA-01`) & Baron** | **Božena (Solo)**: Compact, wiry, ramrod-upright **~5 heads tall** arcade scale matching Kira; tight high silver-white granny bun pierced by **two glowing Solar Gold starburst inquisitor hairpins**; **gold pince-nez inquisitor spectacles** with tiny floating holo-reticle (eyes clearly visible); high-collared starched **Pearl-White & Imperial Amethyst** inquisitor cassock/mantle with chunky **Solar Gold** pauldrons, armored Inquisitorial Seal sash, chunky block-heeled tactical granny boots, reinforced holo-reticule handbag, **Telescopic Solar-Crozier** (right hand), and **Chrome Holo-Leash Reel** (left hand). **Baron (`baron_sheet_a.png`)**: Snow-white/silver-lavender continental lion-cut pedigree Standard Poodle with tiny velvet-and-gold inquisitor ribbon on his topknot, wearing an **external chrome-and-gold battle harness** projecting oversized **Electric Astral-Cyan** hard-light exo-jaws, lion-mane armor, and pom-pom boosters | **Pearl-White / Lacquered Ivory-Porcelain**, **Imperial Amethyst-Purple**, **Liquid Solar Gold** | **Solar Gold** starburst crozier & hairpins, **Electric Astral-Cyan** Baron hard-light holograms & **Holo-Leash** | **Hot Imperial Rose-Magenta** + **Liquid Solar Gold** |
+| **Leopold (`LEOPOLD-05`)** | Ultra-tall, razor-thin, wasp-waisted, stilt-legged **~6–6.5 heads tall** gentleman caricature (`~195–205 px` on stage) with an **oversized, hyper-expressive big face** (10–15% bolder face scale than Kira for wild theatrical grimaces), waxed upturned mustache, spring-loaded holographic **smart-monocle**, rakishly tilted tall **Sapphire-and-Chrome Opera Top Hat** with glowing Tangerine-Orange hatband, glossy Midnight Cobalt/Royal Sapphire swallowtail fencing coat with Mirror Chrome-Silver armored plastron & bell-guard, Blazing Tangerine-Orange silk cravat/lining, and a whip-bright **Solar Tangerine-to-White-Hot Light-Saber Rapier**; `9:16` tall portrait framing with `~8–10%` headroom above top hat | **Glossy Midnight Cobalt-Blue / Royal Sapphire**, **Mirror Chrome-Silver**, **Blazing Tangerine-Orange** silk accents | **Solar Tangerine-to-White-Hot** light-saber rapier blade & smart-monocle HUD, **Electric Cobalt-Blue** coat bevel reflections | **Blazing Tangerine-Orange** + **Electric Cobalt-Blue** |
 | **Mutants** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
 
 ---
@@ -200,4 +202,98 @@ ROLE COLOR-CODING (ATK / DEF / TECH):
 - Left — Aegis Walker (Defense = Electric Cyan): Quadruped tank walker with Indigo/Obsidian + Solar Gold hull, bright Electric Cyan glowing top radar dish, Electric Cyan cockpit visor/trim, and translucent Electric Cyan hex energy shield dome in front.
 - Center — Med-Rotor (TECH = Vibrant Emerald-Mint Green): Twin-rotor support drone with Indigo/Obsidian + Solar Gold body, gold-cuffed black braided tech-cables trailing behind, bright Emerald-Mint Green glowing twin rotor rings, glowing green medical cross core, and mechanical arms holding a green-cross medkit and glowing green bio-syringe.
 - Right — Solar Hawk (Attack = Fiery Crimson-Red / Hot Solar-Coral): Sleek gunship jet drone with Indigo/Obsidian + Solar Gold hull and Kente wing chevrons, fierce Fiery Crimson-Red glowing hawk eye visor, crimson wing strike stripes, 4-barrel rotary cannon with glowing crimson-orange muzzles, and fiery crimson-orange-to-gold afterburner jets.
+```
+
+---
+
+### Ready-to-Run Prompt: Božena (`BOZENA-01`) Stage 1 **Hero Key-Art** (Solo)
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color reference) and `assets-src/key-art/kira_key_art.png` (Hero proportion & line-weight anchor). Generate Božena **SOLO** (no poodle in frame) so Stage 2 sprite sheets stay 100% leak-free.
+
+```text
+Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), and matching the exact ~5-heads-tall sole-to-crown stylized arcade body proportions, expressive face scale, chunky comic ink line weight, and tight rim-light style of the attached Kira Hero Key-Art, paint a single full-body Hero Key-Art illustration of BOZENA, a fierce, hilariously strict Stellar-Solar Inquisitor granny.
+
+STYLE & RENDERING (CRITICAL):
+- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Kira Hero Key-Art.
+- ~5 heads tall sole-to-crown compact, wiry, ramrod-upright arcade proportions matching Kira's head/eye scale and simplified chunky shapes so every detail stays crisp at combat sprite size.
+- Deep crushed near-black shadow troughs contrasted against razor-sharp glossy chrome, lacquered porcelain enamel, and mirror-bright specular highlights.
+- Hyper-saturated jewel and neon colors—NO dull browns, NO washed-out greys, NO flat cloth.
+- Exaggerated comical caricature arcade attitude: stern, outraged schoolmarm-inquisitor scowl, raised eyebrow, sharp expressive eyes clearly visible behind her spectacles.
+
+CHARACTER DESIGN (BOZENA — SOLO, NO POODLE IN FRAME):
+- Hair & Eyewear: Tight, high silver-white granny bun pierced by two glowing Solar Gold starburst inquisitor hairpins forming a compact comic halo; gold pince-nez inquisitor spectacles perched on her nose with a tiny floating Electric Astral-Cyan holo-reticle (eyes completely visible).
+- Outfit: High-collared starched Pearl-White and Imperial Amethyst-Purple inquisitor cassock/mantle with chunky simplified Liquid Solar Gold pauldrons, an armored Inquisitorial Seal sash, chunky block-heeled tactical granny boots, and a reinforced Pearl-White & Gold holo-reticule handbag at her hip.
+- Gear & Pose: Dynamic 3/4 action stance with her right hand pointing or swinging a chunky Telescopic Solar-Crozier (half inquisitor staff, half disciplinary ruler topped with a glowing Solar Gold starburst crest) and her left hand gripping a chunky Chrome Holo-Leash Reel (with a short glowing Electric Astral-Cyan energy stub only—NO dog or companion in frame).
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging her outer ink outlines (no bloated blurry outer halo): Hot Imperial Rose-Magenta on the left edge and Liquid Solar Gold on the right edge, cleanly separating her Pearl-White robes and dark ink outlines from the #000000 background.
+```
+
+---
+
+### Ready-to-Run Prompt: Baron Stage 1 **Companion Key-Art** (Solo)
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png` (comic ink weight), and locked `assets-src/key-art/bozena_key_art.png` (palette/gloss match). Generate Baron **SOLO** (no human in frame).
+
+```text
+Using the attached NEON BREACH title emblem for rendering gloss and the attached Bozena Hero Key-Art for exact comic ink line weight, lacquered specular contrast, and Pearl-White/Gold/Amethyst color harmony, paint a single dynamic full-body illustration of BARON, a pampered pedigree continental lion-cut Standard Poodle wearing an external chrome-and-gold holographic battle harness (NO human character in frame).
+
+STYLE & RENDERING (CRITICAL):
+- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Bozena Hero Key-Art.
+- Simplified, bold, readable shapes that survive downscaling to combat sprite size (~100px tall).
+- Deep crushed near-black shadow troughs contrasted against glossy chrome, pearl-white coat highlights, and blazing Electric Astral-Cyan hard-light holograms.
+- Hilarious comical contrast: snooty, aristocratic show-dog posture paired with absurdly fierce, oversized holographic warhound energy.
+
+CHARACTER DESIGN (BARON — SOLO, EXTERNAL HOLO HARNESS):
+- Natural Dog Base: Snow-white and silver-lavender continental lion-cut Standard Poodle with sculpted fluffy chest ruff, ankle pom-poms, tail pom-pom, and a tiny Imperial Amethyst velvet-and-gold inquisitor ribbon on his topknot.
+- External Gear (NO cybernetic limbs or robotic body): A chunky polished Chrome and Liquid Solar Gold tactical battle collar and saddle harness strapped cleanly over his natural fur.
+- Hard-Light Holograms: The external harness projects oversized, semi-translucent Electric Astral-Cyan hard-light holographic battle-jaws snapping forward over his snout, a crackling hard-light lion-mane collar, and glowing cyan energy flares around his leg pom-poms.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging his outer ink outlines (no bloated blurry outer halo): Hot Imperial Rose-Magenta on the left edge and Liquid Solar Gold on the right edge, separating every dark ink outline and pearl-white curl cleanly from the #000000 background.
+```
+
+---
+
+### Ready-to-Run Prompt: Božena & Baron **Duo Showcase Key-Art** (Optional Hero-Select / Promo)
+
+> **Note:** Showcase illustration only—never attach this duo image when generating solo Stage 2 `4×4` combat sprite sheets.
+> **Attach:** Locked `assets-src/key-art/bozena_key_art.png` and `assets-src/key-art/baron_key_art.png`.
+
+```text
+Using the attached Bozena Hero Key-Art and Baron Companion Key-Art as exact character, outfit, harness, and 1990s arcade neon-chrome rendering references, paint a hilarious, high-energy Duo Showcase illustration of BOZENA AND BARON on a solid pitch-black (#000000) background.
+
+COMPOSITION & COMEDY:
+- Baron lunges furiously forward on the right with his oversized Electric Astral-Cyan hard-light holographic exo-jaws snapping wide and cyan pom-pom boosters flaring.
+- Bozena on the left is yanked backward off one heel at a dramatic comical angle, digging her chunky tactical granny boot in while gripping the Chrome Holo-Leash Reel with both hands (or one hand on the reel, the other raising her Telescopic Solar-Crozier in outrage), pince-nez slightly askew and starburst hairpins vibrating.
+- A taut, crackling Electric Astral-Cyan and Liquid Solar Gold hard-light Holo-Leash arcs between Bozena's Chrome Reel and Baron's battle harness collar.
+- Keep tight, crisp Hot Imperial Rose-Magenta (left) and Liquid Solar Gold (right) dual neon rim lighting on a completely flat #000000 background with ZERO scenery and ZERO text.
+```
+
+---
+
+### Ready-to-Run Prompt: Leopold (`LEOPOLD-05`) Stage 1 **Hero Key-Art**
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color reference) and `assets-src/key-art/kira_key_art.png` (ink weight & arcade caricature anchor). Compose on a tall `9:16` vertical canvas with `~8–10%` clean `#000000` headroom above his tilted Opera Top Hat so his ultra-lanky figure stays 100% uncropped.
+
+```text
+Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), and matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, paint a single full-body Hero Key-Art illustration of LEOPOLD, an impossibly tall, razor-thin, acrobatic light-saber gentleman fencer with an oversized, hilariously expressive grimacing face.
+
+STYLE & RENDERING (CRITICAL):
+- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Kira Hero Key-Art.
+- Exaggerated tall-thin caricature silhouette (~6 to 6.5 heads tall): impossibly lanky, wasp-waisted, stilt-legged aristocrat proportions topped by an OVERSIZED, hyper-expressive big face (10-15% bolder face scale than Kira) with huge arching eyebrows, razor-sharp chin, waxed upturned mustache, and a wildly theatrical cocky-yet-unhinged duelist grimace.
+- Deep crushed near-black shadow troughs contrasted against razor-sharp mirror chrome, glossy sapphire-lacquer armor, and hyper-saturated neon highlights.
+- Simplified, bold, readable shapes that survive downscaling to combat sprite size (NO dull browns, NO washed-out greys, NO flat cloth).
+
+CHARACTER DESIGN (LEOPOLD — 9:16 TALL PORTRAIT FRAMING):
+- Tall `9:16` vertical canvas: compose his ultra-lanky full-body En Garde fencing lunge cleanly inside the frame with ~8-10% clean #000000 headroom above his hat and full clearance for his boots and blade.
+- Headgear & Eyewear: A sleek, tall, rakishly tilted Midnight Sapphire and Mirror Chrome Opera Top Hat with a glowing Blazing Tangerine-Orange hatband, paired with a spring-loaded glowing Tangerine holographic smart-monocle over one eye (eyes and wild facial grimace completely unobstructed).
+- Outfit: Tailored Midnight Cobalt-Blue / Royal Sapphire swallowtail fencing coat with crisp Blazing Tangerine-Orange silk cravat and coat lining, an external Mirror Chrome-Silver armored fencing plastron over his chest, white fencing gloves, razor-thin sapphire trousers, and mirror-spatted acrobatic fencing boots.
+- Weapon: Right hand extended in a flashy acrobatic fencing poise wielding a sleek chrome bell-guard hilt projecting a whip-bright Solar Tangerine-to-White-Hot Light-Saber Rapier; left hand poised flamboyantly behind his back.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging his outer ink outlines (no bloated blurry outer halo): Blazing Tangerine-Orange on the left edge and Electric Cobalt-Blue on the right edge, cleanly separating every dark ink outline from the #000000 background.
 ```

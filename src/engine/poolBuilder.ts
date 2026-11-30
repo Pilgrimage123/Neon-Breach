@@ -29,10 +29,20 @@ export function createStartingSkillChips(characterId: CharacterId = 'kira'): {
             { instanceId: 'chip_start_swarm_vector', defId: 'swarm_vector' },
             { instanceId: 'chip_start_sanctuary_mesh', defId: 'sanctuary_mesh' },
           ]
-        : [
-            { instanceId: 'chip_start_predictive_aim', defId: 'predictive_aim' },
-            { instanceId: 'chip_start_auto_suture', defId: 'auto_suture' },
-          ];
+        : characterId === 'bozena'
+          ? [
+              { instanceId: 'chip_start_impact_solver', defId: 'impact_solver' },
+              { instanceId: 'chip_start_sanctuary_mesh', defId: 'sanctuary_mesh' },
+            ]
+          : characterId === 'leopold'
+            ? [
+                { instanceId: 'chip_start_impact_solver', defId: 'impact_solver' },
+                { instanceId: 'chip_start_sanctuary_mesh', defId: 'sanctuary_mesh' },
+              ]
+            : [
+                { instanceId: 'chip_start_predictive_aim', defId: 'predictive_aim' },
+                { instanceId: 'chip_start_auto_suture', defId: 'auto_suture' },
+              ];
   return {
     ownedChips,
     equippedInstanceIds: ownedChips.map((e) => e.instanceId),

@@ -47,6 +47,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
   let nextCradleObjective = combat.cradleObjective ? { ...combat.cradleObjective } : undefined;
   let nextBlitzCooldown = combat.blitzReflexCooldown ?? 0;
   let nextEvasiveDodgeTriggered = combat.evasiveDodgeTriggeredThisRound ?? false;
+  let nextLeashTension = combat.leashTension;
   const heroSpec = getHeroSpec(nextHero.characterId);
 
   const { intent, safeIndex } = getSafeEnemyIntent(enemy);
@@ -168,6 +169,13 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       nextBlitzCooldown = Math.max(0, nextBlitzCooldown - 1);
     }
 
+    if (heroSpec.tightLeash && abs.blockedByShield > 0) {
+      nextLeashTension = Math.min(
+        heroSpec.tightLeash.maxTension,
+        (nextLeashTension ?? 0) + 1,
+      );
+    }
+
     if (hpDamage > 0 && nextTugOfWarMeter !== undefined) {
       nextTugOfWarMeter = Math.max(0, nextTugOfWarMeter - hpDamage * 3);
     }
@@ -177,7 +185,41 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       nextCradleObjective.hp = Math.max(0, nextCradleObjective.hp - cradleLoss);
     }
 
-    if (blocked > 0 && hasImplant(implants, 'kinetic_reflector')) {
+    if (heroSpec.duelist && abs.blockedByShield > 0 && updatedEnemy.hp > 0) {
+      const riposteDmg = heroSpec.duelist.riposteDamage;
+      const riposteRes = applyDamageToEnemy(updatedEnemy, riposteDmg, 1.0, false);
+      reflectedDamage += riposteRes.effectiveDamageDealt;
+      updatedEnemy.hp = riposteRes.enemy.hp;
+      updatedEnemy.armor = riposteRes.enemy.armor;
+      updatedEnemy.shieldPips = riposteRes.enemy.shieldPips;
+      updatedEnemy.phaseGateTriggered = riposteRes.enemy.phaseGateTriggered;
+      cues.push({
+        id: `cue_e_${combat.turn}_${enemy.id}_riposte`,
+        kind: 'hero_slash',
+        targetId: enemy.id,
+        value: riposteDmg,
+        textLabel: riposteRes.pipCracked ? 'RIPOSTE · PIP!' : 'RIPOSTE',
+      });
+      if (riposteRes.phaseGateHit) {
+        cues.push({
+          id: `cue_e_${combat.turn}_${enemy.id}_ripostephase`,
+          kind: 'enemy_phase_gate',
+          targetId: enemy.id,
+          value: PHASE_GATE_ARMOR_BONUS,
+        });
+      }
+      if (riposteRes.defeated) {
+        defeatedNow++;
+        newlyDefeatedIds.push(enemy.id);
+        cues.push({
+          id: `cue_e_${combat.turn}_${enemy.id}_riposteko`,
+          kind: 'enemy_ko',
+          targetId: enemy.id,
+        });
+      }
+    }
+
+    if (blocked > 0 && updatedEnemy.hp > 0 && hasImplant(implants, 'kinetic_reflector')) {
       const refRes = applyDamageToEnemy(updatedEnemy, 3, 0, false);
       reflectedDamage = refRes.effectiveDamageDealt;
       updatedEnemy.hp = refRes.enemy.hp;
@@ -333,6 +375,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
         totalDamageDealt,
         tugOfWarMeter: nextTugOfWarMeter,
         cradleObjective: nextCradleObjective,
+        leashTension: nextLeashTension,
       },
       enemiesDefeated: run.enemiesDefeated + defeatedNow,
       score: run.score + reflectedDamage * 2 + rewardedKills * 50,
@@ -397,6 +440,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       cradleObjective: nextCradleObjective,
       blitzReflexCooldown: nextBlitzCooldown,
       evasiveDodgeTriggeredThisRound: nextEvasiveDodgeTriggered,
+      leashTension: nextLeashTension,
     },
     enemiesDefeated: run.enemiesDefeated + defeatedNow,
     score: run.score + reflectedDamage * 2 + rewardedKills * 50,

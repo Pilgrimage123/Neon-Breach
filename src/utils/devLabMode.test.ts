@@ -31,7 +31,7 @@ describe('devLabMode helpers', () => {
   });
 
   it('creates an isolated devlab_ sandbox combat run for any hero', () => {
-    for (const heroId of ['kira', 'auraline', 'zuri'] as const) {
+    for (const heroId of ['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const) {
       const run = createDevLabSandboxRun(heroId, 3, 424242);
       assert.equal(isDevLabRunId(run.runId), true);
       assert.equal(run.screen, 'combat');

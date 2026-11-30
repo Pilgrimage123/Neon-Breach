@@ -28,6 +28,7 @@ export interface CombatDevLabsRuntimeState {
   feralNurseJuiceConfig: FeralNurseJuiceConfig;
   cameraLabActive: boolean;
   presentationConfig: CombatPresentationConfig;
+  bozenaLeashTension?: number;
   devLabRenderer?: (ctx: DevLabRenderPassContext) => void;
 }
 

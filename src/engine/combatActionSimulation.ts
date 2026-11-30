@@ -1,3 +1,4 @@
+import { HERO_SPECS } from './data';
 import type {
   AnimationCue,
   CombatState,
@@ -175,10 +176,53 @@ export function simulatePlayerActionOnEnemies(
       pustuleRuptureCorrode = PUSTULE_RUPTURE_CORRODE;
     }
 
+    if (preview.toucheTriggered && nextEnemies[frontIdx].hp > 0 && !nextEnemies[frontIdx].escaped) {
+      const toucheStagger = HERO_SPECS.leopold.duelist?.toucheExtraStagger ?? 4;
+      nextEnemies[frontIdx] = {
+        ...nextEnemies[frontIdx],
+        turnDamageTaken: (nextEnemies[frontIdx].turnDamageTaken ?? 0) + toucheStagger,
+      };
+    }
+
     if (preview.cleaveDamage > 0) {
       for (let i = 0; i < nextEnemies.length; i++) {
         if (i === frontIdx || nextEnemies[i].hp <= 0 || nextEnemies[i].escaped) continue;
         applyHit(i, preview.cleaveDamage, pierce, false, `cue_${turn}_cleave_${i}`, true, true);
+      }
+    }
+
+    if ((preview.unleashedMaulHits ?? 0) > 0) {
+      const maulTargetIdx = nextEnemies.findIndex((e) => e.hp > 0 && !e.escaped);
+      if (maulTargetIdx !== -1) {
+        const shred = preview.unleashedMaulShred ?? 0;
+        if (shred > 0) {
+          nextEnemies[maulTargetIdx] = {
+            ...nextEnemies[maulTargetIdx],
+            armor: Math.max(0, nextEnemies[maulTargetIdx].armor - shred),
+          };
+        }
+        const hits = preview.unleashedMaulHits ?? 0;
+        const maulDmg = preview.unleashedMaulDamage ?? 0;
+        for (let h = 0; h < hits; h++) {
+          if (nextEnemies[maulTargetIdx].hp <= 0 || nextEnemies[maulTargetIdx].escaped) break;
+          applyHit(
+            maulTargetIdx,
+            maulDmg,
+            pierce,
+            false,
+            `cue_${turn}_maul_${h}`,
+            true,
+            true,
+          );
+        }
+        if (nextEnemies[maulTargetIdx].hp > 0 && !nextEnemies[maulTargetIdx].escaped) {
+          const extraStagger =
+            hits * (HERO_SPECS.bozena.tightLeash?.extraStaggerPerTension ?? 4);
+          nextEnemies[maulTargetIdx] = {
+            ...nextEnemies[maulTargetIdx],
+            turnDamageTaken: (nextEnemies[maulTargetIdx].turnDamageTaken ?? 0) + extraStagger,
+          };
+        }
       }
     }
   } else if (preview.color === 'defense' && frontIdx !== -1) {

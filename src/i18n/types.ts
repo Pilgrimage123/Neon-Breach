@@ -314,6 +314,7 @@ export interface TranslationPack {
   eventCriticalHp: string;
   upchargeShort: string;
   upchargeLabel: string;
+  leashTensionLabel: string;
   dudTag: string;
   chipDealerTitle: string;
   chipDealerSubtitle: string;

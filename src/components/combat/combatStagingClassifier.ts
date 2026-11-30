@@ -65,6 +65,40 @@ export function classifyHeroAttackStaging(params: {
     };
   }
 
+  if (charId === 'bozena') {
+    if (isOverdrive) {
+      return {
+        heroAnimMode: 'overdrive',
+        stagingMode: 'melee',
+        projectileProfile: 'pistol_bolt',
+        isMelee: true,
+      };
+    }
+    if (isSurge) {
+      return {
+        heroAnimMode: 'dash_kick',
+        stagingMode: 'melee',
+        projectileProfile: 'pistol_bolt',
+        isMelee: true,
+      };
+    }
+    return {
+      heroAnimMode: 'shoot',
+      stagingMode: isMultiTarget ? 'ranged_aoe' : 'ranged_fast',
+      projectileProfile: 'pistol_bolt',
+      isMelee: false,
+    };
+  }
+
+  if (charId === 'leopold') {
+    return {
+      heroAnimMode: isOverdrive ? 'overdrive' : isSurge ? 'dash_kick' : 'shoot',
+      stagingMode: 'melee',
+      projectileProfile: 'pistol_bolt',
+      isMelee: true,
+    };
+  }
+
   // Kira — Ranged cyber-pistol + visor-down Attack Stack Surge Blast; Energy Dropkick is her sole melee clash
   if (isOverdrive) {
     return {

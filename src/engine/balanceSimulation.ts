@@ -238,6 +238,16 @@ function scoreTacticalColor(
   if (preview.droneSyncTriggered) {
     score += 16;
   }
+  if ((preview.leashTensionGained ?? 0) > 0) {
+    score += (preview.leashTensionGained ?? 0) * 12;
+  }
+  if (
+    run.hero.characterId === 'leopold' &&
+    preview.shieldGained > 0 &&
+    baseThreat.rawIncomingDamage > 0
+  ) {
+    score += Math.min(livingEnemies.length, 3) * 16;
+  }
 
   // Avoid triggering active Tile Hex unless clearing or killing caster
   const hasSurvivingHex = (preview.hexedHealBonus ?? 0) > 0;
@@ -739,7 +749,7 @@ export function runBalanceMatrix(
   policy: SimPolicy = 'tactical',
   tiers: readonly DifficultyTier[] = [1, 2, 3, 4, 5],
 ): HeroTierSimSummary[] {
-  const heroes: readonly CharacterId[] = ['kira', 'auraline', 'zuri'];
+  const heroes: readonly CharacterId[] = ['kira', 'auraline', 'zuri', 'bozena', 'leopold'];
   const summaries: HeroTierSimSummary[] = [];
   for (const tier of tiers) {
     for (const hero of heroes) {

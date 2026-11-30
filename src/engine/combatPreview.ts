@@ -104,6 +104,12 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
     armorGained: 0,
     freeTurnTriggered: false,
     droneSyncTriggered: null,
+    leashTensionGained: 0,
+    unleashedMaulHits: 0,
+    unleashedMaulDamage: 0,
+    unleashedMaulShred: 0,
+    toucheTriggered: false,
+    toucheBonusDamage: 0,
   };
 
   if (!combat) {
@@ -153,6 +159,15 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
     droneSyncTriggered === 'defense' ? (heroSpec.triDroneSync?.defenseShield ?? 0) : 0;
   const droneHealBonus =
     droneSyncTriggered === 'tech' ? (heroSpec.triDroneSync?.techHeal ?? 0) : 0;
+  const currentLeashTension = combat.leashTension ?? 0;
+  const leashTensionGained =
+    heroSpec.tightLeash && (color === 'defense' || color === 'tech') && matching.length > 0
+      ? Math.max(
+          0,
+          Math.min(heroSpec.tightLeash.maxTension, currentLeashTension + 1) -
+            currentLeashTension,
+        )
+      : 0;
 
   const computeBaseOverdriveFromTiles = (): number => {
     let sum = 0;
@@ -236,10 +251,23 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
       baseDamage += 2;
     }
     const rawTotal = Math.floor(baseDamage * (1 + damageBoostPct / 100));
-    const totalDamage =
+    const baseTotal =
       combat.battlefieldRule === 'volatile_atmosphere' && rawTotal > 0
         ? Math.round(rawTotal * 1.25)
         : rawTotal;
+    const frontEnemy = combat.enemies.find((e) => e.hp > 0 && !e.escaped);
+    const frontIntent = frontEnemy ? getSafeEnemyIntent(frontEnemy).intent : undefined;
+    const toucheTriggered = Boolean(
+      heroSpec.duelist &&
+        cleanMatching.length > 0 &&
+        frontIntent &&
+        (frontIntent.kind === 'attack' ||
+          frontIntent.kind === 'heavy' ||
+          frontIntent.kind === 'charge' ||
+          frontIntent.kind === 'acid'),
+    );
+    const toucheBonusDamage = toucheTriggered ? (heroSpec.duelist?.toucheBonusDamage ?? 0) : 0;
+    const totalDamage = baseTotal + toucheBonusDamage;
     const cleaveDamage = surgeTriggered ? Math.floor(totalDamage * 0.5) : 0;
     const armorPiercing = hasImplant(implants, 'piercing_katana') || storkPierceBoost;
     const retaliateDamage = (() => {
@@ -256,6 +284,16 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
       const simHit = applyDamageToEnemy(front, totalDamage, armorPiercing ? 0.4 : 0, false);
       return simHit.defeated ? 0 : PUSTULE_RUPTURE_CORRODE;
     })();
+    const unleashedMaulHits =
+      heroSpec.tightLeash && currentLeashTension > 0 && cleanMatching.length > 0
+        ? currentLeashTension
+        : 0;
+    const unleashedMaulDamage =
+      unleashedMaulHits > 0 ? (heroSpec.tightLeash?.damagePerTension ?? 0) : 0;
+    const unleashedMaulShred =
+      unleashedMaulHits > 0
+        ? unleashedMaulHits * (heroSpec.tightLeash?.armorShredPerTension ?? 0)
+        : 0;
     return withSurvivingHexBonuses({
       color,
       tileCount: matching.length,
@@ -283,6 +321,12 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
       armorGained,
       freeTurnTriggered,
       droneSyncTriggered,
+      leashTensionGained: 0,
+      unleashedMaulHits,
+      unleashedMaulDamage,
+      unleashedMaulShred,
+      toucheTriggered,
+      toucheBonusDamage,
     });
   }
 
@@ -336,6 +380,7 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
       armorGained,
       freeTurnTriggered,
       droneSyncTriggered,
+      leashTensionGained,
     });
   }
 
@@ -409,6 +454,7 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
     armorGained,
     freeTurnTriggered,
     droneSyncTriggered,
+    leashTensionGained,
   });
 }
 

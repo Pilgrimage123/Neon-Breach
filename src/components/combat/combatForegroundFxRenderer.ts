@@ -15,6 +15,147 @@ import {
   sampleWeatheredBloodColors,
 } from './mutantBlood';
 
+const HOLO_LEASH_SEGMENTS = 14;
+const HOLO_LEASH_PTS_X = new Float32Array(HOLO_LEASH_SEGMENTS + 1);
+const HOLO_LEASH_PTS_Y = new Float32Array(HOLO_LEASH_SEGMENTS + 1);
+
+export function renderHoloLeash(
+  ctx: CanvasRenderingContext2D,
+  sim: CombatStageSim,
+  vfxScale: number,
+  elapsed: number,
+  reducedMotion: boolean,
+): void {
+  if (!sim.holoLeashActive) return;
+
+  const sx = sim.holoLeashStartX;
+  const sy = sim.holoLeashStartY;
+  const ex = sim.holoLeashEndX;
+  const ey = sim.holoLeashEndY;
+  const dx = ex - sx;
+  const dy = ey - sy;
+  const dist = Math.hypot(dx, dy);
+  const phase = reducedMotion ? 0 : elapsed;
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (sim.holoLeashUnclipped) {
+    // Unclipped (dash_kick / overdrive): snapped energy wisps trailing from both landmarks
+    const wispLen = Math.max(18, 26 * vfxScale);
+    const wave = reducedMotion ? 0 : Math.sin(phase * 18) * 5 * vfxScale;
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.82)';
+    ctx.lineWidth = 2.6 * vfxScale;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(
+      sx + wispLen * 0.5,
+      sy + 8 * vfxScale + wave,
+      sx + wispLen,
+      sy - 4 * vfxScale - wave * 0.6,
+    );
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 199, 0, 0.85)';
+    ctx.lineWidth = 2.4 * vfxScale;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.quadraticCurveTo(
+      ex - wispLen * 0.55,
+      ey - 6 * vfxScale - wave,
+      ex - wispLen * 1.15,
+      ey + 5 * vfxScale + wave * 0.7,
+    );
+    ctx.stroke();
+
+    ctx.fillStyle = '#E0F7FF';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 3.0 * vfxScale, 0, Math.PI * 2);
+    ctx.arc(ex, ey, 3.2 * vfxScale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  const tension = sim.leashTension;
+  if (tension > 0) {
+    // Taut (> 0 Tension): tight vibrating Astral-Cyan + Solar Gold crackling line
+    const normDist = Math.max(1, dist);
+    const nx = -dy / normDist;
+    const ny = dx / normDist;
+    const sag = Math.max(0, 3.5 - tension * 0.8) * vfxScale;
+    const ctrlX = (sx + ex) * 0.5;
+    const ctrlY = (sy + ey) * 0.5 + sag;
+    const vibAmp = reducedMotion ? 0 : Math.min(3.4, 1.2 + tension * 0.55) * vfxScale;
+
+    for (let i = 0; i <= HOLO_LEASH_SEGMENTS; i++) {
+      const t = i / HOLO_LEASH_SEGMENTS;
+      const inv = 1 - t;
+      const bx = inv * inv * sx + 2 * inv * t * ctrlX + t * t * ex;
+      const by = inv * inv * sy + 2 * inv * t * ctrlY + t * t * ey;
+      const env = Math.sin(t * Math.PI);
+      const jitter = vibAmp > 0 ? Math.sin(t * 22 + phase * 42) * vibAmp * env : 0;
+      HOLO_LEASH_PTS_X[i] = bx + nx * jitter;
+      HOLO_LEASH_PTS_Y[i] = by + ny * jitter;
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.48)';
+    ctx.lineWidth = 6.2 * vfxScale;
+    ctx.beginPath();
+    for (let i = 0; i <= HOLO_LEASH_SEGMENTS; i++) {
+      if (i === 0) ctx.moveTo(HOLO_LEASH_PTS_X[i], HOLO_LEASH_PTS_Y[i]);
+      else ctx.lineTo(HOLO_LEASH_PTS_X[i], HOLO_LEASH_PTS_Y[i]);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#00F0FF';
+    ctx.lineWidth = 2.6 * vfxScale;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#FFC700';
+    ctx.lineWidth = 1.3 * vfxScale;
+    ctx.stroke();
+
+    if (!reducedMotion) {
+      for (let s = 0; s < 3; s++) {
+        const idx = 2 + ((s * 4 + Math.floor(phase * 16)) % (HOLO_LEASH_SEGMENTS - 3));
+        const px = HOLO_LEASH_PTS_X[idx];
+        const py = HOLO_LEASH_PTS_Y[idx];
+        ctx.fillStyle = s % 2 === 0 ? '#FFC700' : '#E0F7FF';
+        ctx.beginPath();
+        ctx.arc(px, py, (1.6 + (s % 2) * 0.7) * vfxScale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else {
+    // Slack (0 Tension): soft drooping Astral-Cyan quadratic Bezier
+    const ctrlX = (sx + ex) * 0.5;
+    const ctrlY = Math.max(sy, ey) + Math.max(14, dist * 0.24) * vfxScale;
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.34)';
+    ctx.lineWidth = 4.4 * vfxScale;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.78)';
+    ctx.lineWidth = 1.8 * vfxScale;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(224, 247, 255, 0.85)';
+    ctx.lineWidth = 0.9 * vfxScale;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
 export function renderSpitterBileTorrent(
   ctx: CanvasRenderingContext2D,
   _sim: CombatStageSim,
@@ -463,11 +604,17 @@ export function renderForegroundWorldFxPass(params: {
   tacticalViewActive: boolean;
   heroTargetHeight?: number;
   enemyLanesX?: readonly number[];
+  elapsed?: number;
+  reducedMotion?: boolean;
 }): void {
   const { ctx, sim, w, h, heroBaseX, groundY, tacticalViewActive, enemyLanesX } = params;
+  const elapsed = params.elapsed ?? sim.simElapsed ?? 0;
+  const reducedMotion = Boolean(params.reducedMotion);
   const heroTargetHeight =
     params.heroTargetHeight ?? Math.min(h * (h < 220 ? 0.54 : 0.57), w * 0.29, 214);
   const vfxScale = heroTargetHeight / 214;
+
+  renderHoloLeash(ctx, sim, vfxScale, elapsed, reducedMotion);
 
   ctx.save();
   ctx.lineCap = 'round';
@@ -1259,6 +1406,100 @@ export function renderForegroundWorldFxPass(params: {
       ctx.closePath();
       ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  if (sim.leopoldSaberArcTimer > 0) {
+    const dur = Math.max(0.08, sim.leopoldSaberArcDuration || 0.36);
+    const p = reducedMotion ? 0.35 : Math.max(0, Math.min(1, 1 - sim.leopoldSaberArcTimer / dur));
+    const alpha = Math.sin((1 - p) * Math.PI * 0.5);
+    const hx = sim.leopoldSaberHiltX || heroBaseX + 24 * vfxScale;
+    const hy = sim.leopoldSaberHiltY || groundY - 115 * vfxScale;
+    const tx = sim.leopoldSaberTipX || heroBaseX + 140 * vfxScale;
+    const ty = sim.leopoldSaberTipY || groundY - 125 * vfxScale;
+    const dx = tx - hx;
+    const dy = ty - hy;
+    const bladeLen = Math.max(52 * vfxScale, Math.hypot(dx, dy));
+    const baseAng = Math.atan2(dy, dx);
+    const sweepSpan = sim.leopoldSaberArcSurge ? 1.45 : 0.95;
+    const startAng = baseAng - sweepSpan * (0.65 - p * 0.25);
+    const endAng = baseAng + sweepSpan * (0.45 + p * 0.2);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    // Outer Solar Tangerine slash smear
+    ctx.strokeStyle = `rgba(255, 122, 0, ${0.86 * alpha})`;
+    ctx.lineWidth = (sim.leopoldSaberArcSurge ? 18 : 12) * vfxScale * (1 - p * 0.45);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(hx, hy, bladeLen * (0.94 + p * 0.14), startAng, endAng);
+    ctx.stroke();
+
+    // Inner White-Hot core crescent
+    ctx.strokeStyle = `rgba(255, 248, 225, ${0.95 * alpha})`;
+    ctx.lineWidth = (sim.leopoldSaberArcSurge ? 6.5 : 4.2) * vfxScale * (1 - p * 0.5);
+    ctx.beginPath();
+    ctx.arc(hx, hy, bladeLen * (0.97 + p * 0.12), startAng + 0.08, endAng);
+    ctx.stroke();
+
+    // Projected rapier thrust lance from saberHiltWorld -> saberTipWorld
+    const lanceGrad = ctx.createLinearGradient(hx, hy, tx + dx * 0.45, ty + dy * 0.45);
+    lanceGrad.addColorStop(0, `rgba(255, 122, 0, ${0.35 * alpha})`);
+    lanceGrad.addColorStop(0.45, `rgba(255, 184, 0, ${0.88 * alpha})`);
+    lanceGrad.addColorStop(0.85, `rgba(255, 252, 238, ${0.96 * alpha})`);
+    lanceGrad.addColorStop(1, 'rgba(255, 252, 238, 0)');
+    ctx.strokeStyle = lanceGrad;
+    ctx.lineWidth = (sim.leopoldSaberArcSurge ? 8 : 5.5) * vfxScale * (1 - p * 0.35);
+    ctx.beginPath();
+    ctx.moveTo(hx, hy);
+    ctx.lineTo(tx + dx * 0.45, ty + dy * 0.45);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  if (sim.leopoldRiposteFlashTimer > 0) {
+    const rp = reducedMotion ? 0.4 : Math.max(0, Math.min(1, 1 - sim.leopoldRiposteFlashTimer / 0.38));
+    const rAlpha = Math.sin((1 - rp) * Math.PI * 0.5);
+    const hx = sim.leopoldSaberHiltX || heroBaseX + 24 * vfxScale;
+    const hy = sim.leopoldSaberHiltY || groundY - 115 * vfxScale;
+    const tx = sim.leopoldSaberTipX || heroBaseX + 140 * vfxScale;
+    const ty = sim.leopoldSaberTipY || groundY - 125 * vfxScale;
+    const fx = (hx + tx) * 0.5;
+    const fy = (hy + ty) * 0.5;
+    const starR = (26 + rp * 28) * vfxScale;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    // Cobalt + Tangerine parry ring
+    ctx.strokeStyle = `rgba(56, 189, 248, ${0.82 * rAlpha})`;
+    ctx.lineWidth = 2.6 * vfxScale;
+    ctx.beginPath();
+    ctx.arc(fx, fy, starR * 0.62, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 4-point Riposte counter-parry star
+    ctx.strokeStyle = `rgba(255, 138, 28, ${0.9 * rAlpha})`;
+    ctx.lineWidth = 4.2 * vfxScale * (1 - rp * 0.35);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(fx - starR, fy);
+    ctx.lineTo(fx + starR, fy);
+    ctx.moveTo(fx, fy - starR * 0.85);
+    ctx.lineTo(fx, fy + starR * 0.85);
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.95 * rAlpha})`;
+    ctx.lineWidth = 2 * vfxScale;
+    ctx.beginPath();
+    ctx.moveTo(fx - starR * 0.65, fy);
+    ctx.lineTo(fx + starR * 0.65, fy);
+    ctx.moveTo(fx, fy - starR * 0.55);
+    ctx.lineTo(fx, fy + starR * 0.55);
+    ctx.stroke();
+
     ctx.restore();
   }
 

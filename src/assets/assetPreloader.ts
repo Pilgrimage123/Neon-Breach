@@ -3,6 +3,11 @@ import {
   AURALINE_SHEET_A_FRAMES,
   AURALINE_SHEET_B_FRAMES,
 } from '../utils/auralineSpriteSheet';
+import { BARON_SHEET_A_FRAMES } from '../utils/baronSpriteSheet';
+import {
+  BOZENA_SHEET_A_FRAMES,
+  BOZENA_SHEET_B_FRAMES,
+} from '../utils/bozenaSpriteSheet';
 import {
   CRAWLER_FRAMES_BY_VARIANT,
   type CrawlerVariant,
@@ -12,6 +17,12 @@ import {
   KIRA_SHEET_A_FRAMES,
   KIRA_SHEET_B_FRAMES,
 } from '../utils/kiraSpriteSheet';
+import {
+  LEOPOLD_SHEET_A_FRAMES,
+  LEOPOLD_SHEET_B_FRAMES,
+  LEOPOLD_SHEET_C_FRAMES,
+  LEOPOLD_SHEET_D_FRAMES,
+} from '../utils/leopoldSpriteSheet';
 import { NURSE_FRAMES } from '../utils/nurseSpriteSheet';
 import { BRUTE_SHEET_FRAMES } from '../utils/bruteSpriteSheet';
 import {
@@ -74,8 +85,15 @@ interface SheetSpec<R extends SpriteRect = SpriteRect> {
 const SHEET_SPECS = {
   auralineSheetA: { url: GAME_ASSETS.auralineSheetA, frames: AURALINE_SHEET_A_FRAMES },
   auralineSheetB: { url: GAME_ASSETS.auralineSheetB, frames: AURALINE_SHEET_B_FRAMES },
+  bozenaSheetA: { url: GAME_ASSETS.bozenaSheetA, frames: BOZENA_SHEET_A_FRAMES },
+  bozenaSheetB: { url: GAME_ASSETS.bozenaSheetB, frames: BOZENA_SHEET_B_FRAMES },
+  baronSheetA: { url: GAME_ASSETS.baronSheetA, frames: BARON_SHEET_A_FRAMES },
   kiraSheetA: { url: GAME_ASSETS.kiraSheetA, frames: KIRA_SHEET_A_FRAMES },
   kiraSheetB: { url: GAME_ASSETS.kiraSheetB, frames: KIRA_SHEET_B_FRAMES },
+  leopoldSheetA: { url: GAME_ASSETS.leopoldSheetA, frames: LEOPOLD_SHEET_A_FRAMES },
+  leopoldSheetB: { url: GAME_ASSETS.leopoldSheetB, frames: LEOPOLD_SHEET_B_FRAMES },
+  leopoldSheetC: { url: GAME_ASSETS.leopoldSheetC, frames: LEOPOLD_SHEET_C_FRAMES },
+  leopoldSheetD: { url: GAME_ASSETS.leopoldSheetD, frames: LEOPOLD_SHEET_D_FRAMES },
   zuriCombat: { url: GAME_ASSETS.zuri, frames: ZURI_COMBAT_FRAMES },
   zuriEmote: { url: GAME_ASSETS.zuriEmote, frames: ZURI_EMOTE_FRAMES },
   zuriDrones: { url: GAME_ASSETS.zuriDrones, frames: ZURI_DRONE_FRAMES },
@@ -143,6 +161,12 @@ export function loadTitleLogoFrames(
 }
 
 function getPortraitSpec(charId: CharacterId): { url: string; frame: SpriteRect } {
+  if (charId === 'leopold') {
+    return { url: GAME_ASSETS.leopoldSheetA, frame: LEOPOLD_SHEET_A_FRAMES[0] };
+  }
+  if (charId === 'bozena') {
+    return { url: GAME_ASSETS.bozenaSheetA, frame: BOZENA_SHEET_A_FRAMES[0] };
+  }
   if (charId === 'auraline') {
     return { url: GAME_ASSETS.auralineSheetA, frame: AURALINE_SHEET_A_FRAMES[0] };
   }
@@ -190,6 +214,10 @@ export function loadCrawlerVariantFrames(variant: CrawlerVariant): Promise<HTMLC
 
 export function getPreloadedZuriDroneFrames(): HTMLCanvasElement[] | null {
   return getSheet(SHEET_SPECS.zuriDrones);
+}
+
+export function getPreloadedBaronFrames(): HTMLCanvasElement[] | null {
+  return getSheet(SHEET_SPECS.baronSheetA);
 }
 
 export function getPreloadedNurseFrames(): HTMLCanvasElement[] | null {
@@ -286,6 +314,20 @@ export function getPreloadedEnemyCutout(arch: EnemyArchetype): PreloadedEnemyCut
 }
 
 export function getPreloadedHeroFrames(charId: CharacterId): HTMLCanvasElement[] | null {
+  if (charId === 'leopold') {
+    const sheetA = getSheet(SHEET_SPECS.leopoldSheetA);
+    const sheetB = getSheet(SHEET_SPECS.leopoldSheetB);
+    const sheetC = getSheet(SHEET_SPECS.leopoldSheetC);
+    const sheetD = getSheet(SHEET_SPECS.leopoldSheetD);
+    if (!sheetA || !sheetB || !sheetC || !sheetD) return null;
+    return [...sheetA, ...sheetB, ...sheetC, ...sheetD];
+  }
+  if (charId === 'bozena') {
+    const sheetA = getSheet(SHEET_SPECS.bozenaSheetA);
+    if (!sheetA) return null;
+    const sheetB = getSheet(SHEET_SPECS.bozenaSheetB);
+    return sheetB ? [...sheetA, ...sheetB] : [...sheetA];
+  }
   if (charId === 'auraline') {
     const sheetA = getSheet(SHEET_SPECS.auralineSheetA);
     if (!sheetA) return null;
@@ -317,6 +359,7 @@ export function areCriticalCombatAssetsReady(
   if (!getPreloadedBackdrop()) return false;
   if (!getPreloadedHeroFrames(charId)) return false;
   if (charId === 'zuri' && !getPreloadedZuriDroneFrames()) return false;
+  if (charId === 'bozena' && !getPreloadedBaronFrames()) return false;
   for (let i = 0; i < enemyArchetypes.length; i++) {
     const arch = enemyArchetypes[i];
     if (isCrawlerArchetype(arch)) {
@@ -384,6 +427,21 @@ async function runBackgroundTask(taskId: string): Promise<void> {
     await loadSheet(SHEET_SPECS.kiraSheetA);
   } else if (taskId === 'char:kira_emote') {
     await loadSheet(SHEET_SPECS.kiraSheetB);
+  } else if (taskId === 'char:leopold') {
+    await Promise.all([
+      loadSheet(SHEET_SPECS.leopoldSheetA),
+      loadSheet(SHEET_SPECS.leopoldSheetB),
+      loadSheet(SHEET_SPECS.leopoldSheetC),
+      loadSheet(SHEET_SPECS.leopoldSheetD),
+    ]);
+  } else if (taskId === 'char:leopold_emote') {
+    await loadSheet(SHEET_SPECS.leopoldSheetD);
+  } else if (taskId === 'char:bozena') {
+    await Promise.all([loadSheet(SHEET_SPECS.bozenaSheetA), loadSheet(SHEET_SPECS.bozenaSheetB)]);
+  } else if (taskId === 'char:bozena_emote') {
+    await loadSheet(SHEET_SPECS.bozenaSheetB);
+  } else if (taskId === 'char:baron') {
+    await loadSheet(SHEET_SPECS.baronSheetA);
   } else if (taskId === 'char:auraline') {
     await Promise.all([
       loadSheet(SHEET_SPECS.auralineSheetA),
@@ -439,6 +497,8 @@ export function preloadForTitleScreen(selectedChar: CharacterId): void {
     loadPortraitFrame('kira'),
     loadPortraitFrame('auraline'),
     loadPortraitFrame('zuri'),
+    loadPortraitFrame('bozena'),
+    loadPortraitFrame('leopold'),
   ]);
 
   void titleCritical.then(async () => {
@@ -466,7 +526,20 @@ export async function ensureCombatAssetsReady(
 
   const criticalPromises: Promise<unknown>[] = [
     loadDecodedImage(GAME_ASSETS.arenaBackdrop),
-    charId === 'auraline'
+    charId === 'leopold'
+      ? Promise.all([
+          loadSheet(SHEET_SPECS.leopoldSheetA),
+          loadSheet(SHEET_SPECS.leopoldSheetB),
+          loadSheet(SHEET_SPECS.leopoldSheetC),
+          loadSheet(SHEET_SPECS.leopoldSheetD),
+        ])
+      : charId === 'bozena'
+      ? Promise.all([
+          loadSheet(SHEET_SPECS.bozenaSheetA),
+          loadSheet(SHEET_SPECS.bozenaSheetB),
+          loadSheet(SHEET_SPECS.baronSheetA),
+        ])
+      : charId === 'auraline'
       ? Promise.all([
           loadSheet(SHEET_SPECS.auralineSheetA),
           loadSheet(SHEET_SPECS.auralineSheetB),

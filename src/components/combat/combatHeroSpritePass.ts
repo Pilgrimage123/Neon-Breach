@@ -10,7 +10,13 @@ import type {
 import type { Language } from '../../i18n/translations';
 import { AURALINE_SHEET_FRAMES } from '../../utils/auralineSpriteSheet';
 import { resolveAuralineCutInFrameIndex } from '../../utils/auralineJuiceController';
+import { BARON_CANONICAL_HEIGHT, BARON_SHEET_FRAMES } from '../../utils/baronSpriteSheet';
+import { resolveBaronCutInFrameIndex } from '../../utils/baronJuiceController';
+import { BOZENA_SHEET_FRAMES } from '../../utils/bozenaSpriteSheet';
+import { resolveBozenaCutInFrameIndex } from '../../utils/bozenaJuiceController';
 import { resolveKiraCutInFrameIndex } from '../../utils/kiraJuiceController';
+import { LEOPOLD_SHEET_FRAMES } from '../../utils/leopoldSpriteSheet';
+import { resolveLeopoldCutInFrameIndex } from '../../utils/leopoldJuiceController';
 import {
   KIRA_SHEET_FRAMES,
   type HeroFrameDef as SpriteFrame,
@@ -31,6 +37,7 @@ import {
   createIdentityControlPoints,
   deriveHeroDeformAndUniforms,
 } from './stageSpriteAdapter';
+import { projectSpriteLandmarkToStage } from './stageMeshMath';
 
 export function drawCanvas2DCutInFlash(
   ctx: CanvasRenderingContext2D,
@@ -61,6 +68,12 @@ export function resolveHeroCutInFrameIndex(
   }
   if (charId === 'auraline') {
     return resolveAuralineCutInFrameIndex(cutIn, seqPhase, heroMode, fallbackIndex);
+  }
+  if (charId === 'bozena') {
+    return resolveBozenaCutInFrameIndex(cutIn, seqPhase, heroMode, fallbackIndex);
+  }
+  if (charId === 'leopold') {
+    return resolveLeopoldCutInFrameIndex(cutIn, seqPhase, heroMode, fallbackIndex);
   }
   if (heroMode === 'dodge' || heroMode === 'victory' || heroMode === 'defeat') {
     return fallbackIndex;
@@ -202,6 +215,7 @@ export function renderHeroSpritePass(params: {
   tacticalViewActive: boolean;
   activePreview: TurnPreview | null;
   precomputedThreat?: HeroThreatPreview;
+  seqPhase?: SequencerFrameState['phase'];
   lang?: Language;
 }): void {
   const {
@@ -238,6 +252,7 @@ export function renderHeroSpritePass(params: {
     tacticalViewActive,
     activePreview,
     precomputedThreat,
+    seqPhase,
     lang = 'cs',
   } = params;
 
@@ -246,11 +261,15 @@ export function renderHeroSpritePass(params: {
   const heroFrame = heroSample.frame;
   const activeFrames = sim.heroFramesByChar[charId];
   const sheetFrames =
-    charId === 'auraline'
-      ? AURALINE_SHEET_FRAMES
-      : charId === 'zuri'
-        ? ZURI_SHEET_FRAMES
-        : KIRA_SHEET_FRAMES;
+    charId === 'leopold'
+      ? LEOPOLD_SHEET_FRAMES
+      : charId === 'bozena'
+        ? BOZENA_SHEET_FRAMES
+        : charId === 'auraline'
+          ? AURALINE_SHEET_FRAMES
+          : charId === 'zuri'
+            ? ZURI_SHEET_FRAMES
+            : KIRA_SHEET_FRAMES;
 
   const shadowRadiusX = isProne ? heroTargetHeight * 0.54 : heroTargetHeight * 0.32;
   baseCtx.fillStyle = 'rgba(3, 7, 18, 0.68)';
@@ -442,7 +461,11 @@ export function renderHeroSpritePass(params: {
           ? sim.kiraJuiceSample
           : charId === 'auraline'
             ? sim.auralineJuiceSample
-            : null;
+            : charId === 'bozena'
+              ? sim.bozenaJuiceSample
+              : charId === 'leopold'
+                ? sim.leopoldJuiceSample
+                : null;
 
       if (webglRenderer) {
         const { deform, uniforms } = deriveHeroDeformAndUniforms({
@@ -559,7 +582,199 @@ export function renderHeroSpritePass(params: {
         }
         baseCtx.restore();
       }
+
+      if (charId === 'leopold') {
+        const leopoldJuice = sim.leopoldJuiceSample;
+        const projOpts = {
+          frame: drawFrame,
+          worldX: heroCutInDrawX,
+          worldY: heroY,
+          drawScale,
+          facingSign: 1 as const,
+          nativeFacingSign: 1 as const,
+          rotationRad: Math.abs(heroTotalTiltRad) > 0.0005 ? heroTotalTiltRad : 0,
+          deform: leopoldJuice?.deform,
+          squashStretch: leopoldJuice
+            ? ([
+                leopoldJuice.springScaleX * leopoldJuice.facingScale * heroCutIn.scaleX,
+                leopoldJuice.springScaleY * heroCutIn.scaleY,
+              ] as [number, number])
+            : ([heroCutIn.scaleX, heroCutIn.scaleY] as [number, number]),
+          shearPx: [leopoldJuice?.shearXPx ?? 0, 0] as [number, number],
+        };
+        const hiltWorld = drawFrame.saberHiltRel
+          ? projectSpriteLandmarkToStage(drawFrame.saberHiltRel, projOpts)
+          : null;
+        const tipWorld = drawFrame.saberTipRel
+          ? projectSpriteLandmarkToStage(drawFrame.saberTipRel, projOpts)
+          : null;
+        sim.leopoldSaberHiltX = hiltWorld ? hiltWorld.x : heroCutInDrawX + 24 * drawScale;
+        sim.leopoldSaberHiltY = hiltWorld ? hiltWorld.y : heroY - 115 * drawScale;
+        sim.leopoldSaberTipX = tipWorld ? tipWorld.x : heroCutInDrawX + 140 * drawScale;
+        sim.leopoldSaberTipY = tipWorld ? tipWorld.y : heroY - 125 * drawScale;
+      }
     }
+  }
+
+  sim.holoLeashActive = false;
+  sim.holoLeashUnclipped = false;
+
+  if (charId === 'bozena' && sim.baronFrames && hero.hp > 0) {
+    const baronSample = sim.baronJuiceSample;
+    const baronFallbackIdx = baronSample?.frameIndex ?? 0;
+    const baronFrameIdx = resolveBaronCutInFrameIndex(
+      heroCutIn,
+      seqPhase,
+      heroSample.state.mode,
+      baronFallbackIdx,
+    );
+    const baronFrame = BARON_SHEET_FRAMES[baronFrameIdx] ?? BARON_SHEET_FRAMES[0];
+    const baronCanvas = sim.baronFrames[baronFrameIdx] ?? sim.baronFrames[0];
+    const bozenaFrame = activeFrames ? (sheetFrames[resolvedHeroFrameIndex] ?? heroFrame) : heroFrame;
+    const bozenaScale = (heroTargetHeight / canonicalHeight) * bozenaFrame.rowScale;
+    const bozenaJuice = sim.bozenaJuiceSample;
+
+    const baronRestX = heroCutInDrawX + 75 * baseScale;
+    const effectiveDashTargetX =
+      sim.dashTargetX > heroCutInDrawX ? sim.dashTargetX : enemyBaseX;
+    const baronLungeDist = Math.max(70, effectiveDashTargetX - baronRestX - w * 0.08);
+    const baronWorldX = baronRestX + (baronSample?.xProgress ?? 0) * baronLungeDist;
+    const baronScale = (heroTargetHeight / BARON_CANONICAL_HEIGHT) * baronFrame.rowScale;
+    const baronWorldY =
+      groundY + (baronSample?.hopYPx ?? 0) * (heroTargetHeight / BARON_CANONICAL_HEIGHT);
+
+    if (baronCanvas) {
+      baseCtx.save();
+      baseCtx.fillStyle = 'rgba(3, 7, 18, 0.56)';
+      baseCtx.beginPath();
+      baseCtx.ellipse(baronWorldX, groundY - 1, 28 * baseScale, 5.5 * baseScale, 0, 0, Math.PI * 2);
+      baseCtx.fill();
+      baseCtx.restore();
+
+      const baronTotalTiltRad = baronSample?.rotationRad ?? 0;
+      if (webglRenderer) {
+        const { deform, uniforms } = deriveHeroDeformAndUniforms({
+          mode: heroSample.state.mode,
+          breathScaleX: baronSample
+            ? baronSample.springScaleX * baronSample.facingScale
+            : 1,
+          breathScaleY: baronSample ? baronSample.springScaleY : 1,
+          tiltRad: baronTotalTiltRad,
+          frameBlendAlpha: 1,
+          flashTimer: sim.heroAnim.flashTimer,
+          corrode: hero.corrode,
+          hoveredColor,
+          elapsed: tacticalViewActive ? 0 : elapsed,
+          isProne,
+          cutIn: heroCutIn,
+        });
+        if (baronSample) {
+          deform.feet = { ...baronSample.deform.feet };
+          deform.pelvis = { ...baronSample.deform.pelvis };
+          deform.waist = { ...baronSample.deform.waist };
+          deform.head = { ...baronSample.deform.head };
+          uniforms.shearPx = [baronSample.shearXPx, 0];
+          uniforms.tintRgba = [
+            uniforms.tintRgba[0] * baronSample.tintRgba[0],
+            uniforms.tintRgba[1] * baronSample.tintRgba[1],
+            uniforms.tintRgba[2] * baronSample.tintRgba[2],
+            uniforms.tintRgba[3] * baronSample.tintRgba[3],
+          ];
+          if (baronSample.flashRgba && baronSample.flashRgba[3] > uniforms.flashRgba[3]) {
+            uniforms.flashRgba = [...baronSample.flashRgba];
+          }
+          uniforms.uvDistortAmp = [...baronSample.uvDistortAmp];
+          uniforms.uvDistortFreq = baronSample.uvDistortFreq;
+        }
+        webglRenderer.drawSprite({
+          id: 'hero:baron',
+          primarySource: baronCanvas,
+          worldX: baronWorldX,
+          worldY: baronWorldY,
+          widthPx: baronFrame.w * baronScale,
+          heightPx: baronFrame.h * baronScale,
+          anchorOffsetXPx: baronFrame.anchorX * baronScale,
+          anchorOffsetYPx: baronFrame.bottomY * baronScale,
+          facingSign: 1,
+          rotationRad: Math.abs(baronTotalTiltRad) > 0.0005 ? baronTotalTiltRad : 0,
+          alpha: 1,
+          drawPriority: heroCutIn.drawPriority,
+          deform,
+          uniforms,
+        });
+      } else {
+        baseCtx.save();
+        if (heroCutIn.role === 'bystander' && dimmerAlpha > 0.01) {
+          baseCtx.globalAlpha = Math.max(0.24, 1 - dimmerAlpha * 0.92);
+        }
+        baseCtx.translate(baronWorldX, baronWorldY);
+        if (Math.abs(baronTotalTiltRad) > 0.0005) {
+          baseCtx.rotate(baronTotalTiltRad);
+        }
+        const bScaleX = baronSample ? baronSample.springScaleX * baronSample.facingScale : 1;
+        const bScaleY = baronSample ? baronSample.springScaleY : 1;
+        baseCtx.scale(bScaleX, bScaleY);
+        if (baronSample && Math.abs(baronSample.shearXPx) > 0.05) {
+          const shearSkew = -baronSample.shearXPx / Math.max(1, baronFrame.h * baronScale);
+          baseCtx.transform(1, 0, shearSkew, 1, 0, 0);
+        }
+        baseCtx.drawImage(
+          baronCanvas,
+          -baronFrame.anchorX * baronScale,
+          -baronFrame.bottomY * baronScale,
+          baronFrame.w * baronScale,
+          baronFrame.h * baronScale,
+        );
+        if (baronSample?.flashRgba) {
+          drawCanvas2DCutInFlash(
+            baseCtx,
+            baronSample.flashRgba,
+            heroTargetHeight * 0.24,
+            -heroTargetHeight * 0.26,
+          );
+        }
+        baseCtx.restore();
+      }
+    }
+
+    const leashHandRel = bozenaFrame.leashHandRel ?? { dx: 72, dy: -75 };
+    const leashHandWorld = projectSpriteLandmarkToStage(leashHandRel, {
+      frame: bozenaFrame,
+      worldX: heroCutInDrawX,
+      worldY: heroY,
+      drawScale: bozenaScale,
+      facingSign: 1,
+      nativeFacingSign: 1,
+      rotationRad: bozenaJuice?.rotationRad ?? 0,
+      deform: bozenaJuice?.deform,
+      squashStretch: bozenaJuice
+        ? [bozenaJuice.springScaleX * bozenaJuice.facingScale, bozenaJuice.springScaleY]
+        : [1, 1],
+      shearPx: [bozenaJuice?.shearXPx ?? 0, 0],
+    });
+    const collarRel = baronFrame.collarRel ?? { dx: 18, dy: -122 };
+    const collarWorld = projectSpriteLandmarkToStage(collarRel, {
+      frame: baronFrame,
+      worldX: baronWorldX,
+      worldY: baronWorldY,
+      drawScale: baronScale,
+      facingSign: 1,
+      nativeFacingSign: 1,
+      rotationRad: baronSample?.rotationRad ?? 0,
+      deform: baronSample?.deform,
+      squashStretch: baronSample
+        ? [baronSample.springScaleX * baronSample.facingScale, baronSample.springScaleY]
+        : [1, 1],
+      shearPx: [baronSample?.shearXPx ?? 0, 0],
+    });
+
+    sim.holoLeashStartX = leashHandWorld.x;
+    sim.holoLeashStartY = leashHandWorld.y;
+    sim.holoLeashEndX = collarWorld.x;
+    sim.holoLeashEndY = collarWorld.y;
+    sim.holoLeashActive = true;
+    sim.holoLeashUnclipped =
+      heroSample.state.mode === 'dash_kick' || heroSample.state.mode === 'overdrive';
   }
 
   if (zuriDrones && sim.zuriDroneFrames && hero.hp > 0) {

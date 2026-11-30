@@ -1,6 +1,6 @@
 import type { TileType } from '../engine/types';
 
-export type HeroSheetSource = 'combat' | 'emote' | 'dodge';
+export type HeroSheetSource = 'combat' | 'surge' | 'guard' | 'emote' | 'dodge';
 
 export interface HeroFrameDef {
   id: string;
@@ -18,10 +18,26 @@ export interface HeroFrameDef {
   rowScale: number;
   /** Which sprite sheet image this frame belongs to */
   sheet?: HeroSheetSource;
+  /** Optional 0-based sheet index for multi-sheet heroes (e.g. Leopold's 4 sheets 0..3) */
+  sheetIndex?: 0 | 1 | 2 | 3;
   /** Optional muzzle point relative to (anchorX, bottomY) in unscaled sprite pixels */
   muzzleRel?: { dx: number; dy: number };
   /** Optional kick arc tip relative to (anchorX, bottomY) in unscaled sprite pixels */
   kickTipRel?: { dx: number; dy: number };
+  /** Optional Chrome Holo-Leash Reel hand origin relative to (anchorX, bottomY) in unscaled sprite pixels */
+  leashHandRel?: { dx: number; dy: number };
+  /** Optional Telescopic Solar-Crozier tip relative to (anchorX, bottomY) in unscaled sprite pixels */
+  crozierTipRel?: { dx: number; dy: number };
+  /** Optional companion harness collar tether target relative to (anchorX, bottomY) in unscaled sprite pixels */
+  collarRel?: { dx: number; dy: number };
+  /** Optional companion Spectral-Jaw tip relative to (anchorX, bottomY) in unscaled sprite pixels */
+  jawTipRel?: { dx: number; dy: number };
+  /** Optional light-saber rapier hilt origin relative to (anchorX, bottomY) in unscaled sprite pixels */
+  saberHiltRel?: { dx: number; dy: number };
+  /** Optional light-saber rapier blade tip relative to (anchorX, bottomY) in unscaled sprite pixels */
+  saberTipRel?: { dx: number; dy: number };
+  /** Optional spring-loaded smart-monocle origin relative to (anchorX, bottomY) in unscaled sprite pixels */
+  monocleRel?: { dx: number; dy: number };
   /** Optional sub-rectangles (relative to frame top-left) to clear before background removal */
   excludeRects?: readonly { x: number; y: number; w: number; h: number }[];
 }

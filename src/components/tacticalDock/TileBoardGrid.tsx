@@ -91,6 +91,36 @@ export function TileBoardGrid({
             ⚡+{run.hero.pendingUpcharge} {t.upchargeShort}
           </span>
         )}
+        {run.hero.characterId === 'bozena' && (() => {
+          const maxTension = HERO_SPECS.bozena.tightLeash?.maxTension ?? 3;
+          const tension = Math.max(0, Math.min(maxTension, combat?.leashTension ?? 0));
+          return (
+            <span
+              data-testid="bozena-leash-tension-hud"
+              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-bold whitespace-nowrap ${
+                tension > 0
+                  ? 'border-[#E879F9]/70 bg-fuchsia-950/60 text-[#F0ABFC]'
+                  : 'border-white/15 bg-slate-950/60 text-slate-300'
+              }`}
+              title={`${t.leashTensionLabel}: ${tension}/${maxTension}`}
+            >
+              <span>{t.leashTensionLabel}</span>
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                {Array.from({ length: maxTension }, (_, idx) => (
+                  <span
+                    key={idx}
+                    className={`h-2 w-2 rounded-full border ${
+                      idx < tension
+                        ? 'border-[#FFC700] bg-[#E879F9] shadow-[0_0_6px_rgba(232,121,249,0.75)]'
+                        : 'border-slate-500/70 bg-slate-900/80'
+                    }`}
+                  />
+                ))}
+              </span>
+              <span>{tension}/{maxTension}</span>
+            </span>
+          );
+        })()}
         <span className="text-slate-300 whitespace-nowrap shrink-0">
           {combat?.board.length ?? 0}/{Math.min(9, 6 + (run.hero.pendingUpcharge ?? 0))} · {t.poolTotalLabel}: {run.masterPool.length}
         </span>

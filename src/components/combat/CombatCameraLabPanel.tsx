@@ -108,7 +108,7 @@ export function CombatCameraLabPanel({
           <span className="mr-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
             Hero:
           </span>
-          {(['kira', 'auraline', 'zuri'] as const).map((cid) => {
+          {(['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const).map((cid) => {
             const selected = activeHeroId === cid;
             return (
               <button

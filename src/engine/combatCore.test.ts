@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AURALINE_MEMORY_CAPACITY,
+  BOZENA_MEMORY_CAPACITY,
   KIRA_MEMORY_CAPACITY,
+  LEOPOLD_MEMORY_CAPACITY,
   MAX_UPCHARGE_BOARD_CAPACITY,
   ZURI_MEMORY_CAPACITY,
 } from './data';
 import { buildEnemiesForNode } from './encounterBuilder';
+import { repositionFrontEnemies } from '../utils/tacticalSandboxAndHints';
 import { getEquippedChipMemory } from './poolBuilder';
 import {
   advanceRoundAfterEnemies,
@@ -1424,4 +1427,387 @@ test('Revised Hero Engines: Kira Blitz Reflex + Evasive Dodge + Energy Dropkick 
   assert.equal(zuriTechPrev.droneSyncTriggered, 'defense');
   assert.equal(zuriTechPrev.shieldGained, 7);
 });
+
+test('Božena starter stats, Tight Leash init, and 9-tile starting pool work accurately', () => {
+  const bozenaRun = createInitialRun(42, 'bozena');
+  assert.ok(bozenaRun.combat);
+  assert.equal(bozenaRun.hero.characterId, 'bozena');
+  assert.equal(bozenaRun.hero.hp, 64);
+  assert.equal(bozenaRun.hero.maxHp, 64);
+  assert.equal(bozenaRun.hero.credits, 45);
+  assert.equal(bozenaRun.hero.memoryCapacity, BOZENA_MEMORY_CAPACITY);
+  assert.equal(BOZENA_MEMORY_CAPACITY, 13);
+  assert.equal(bozenaRun.masterPool.length, 9);
+  assert.equal(bozenaRun.combat.leashTension, 0);
+
+  const kiraRun = createInitialRun(42, 'kira');
+  assert.equal(kiraRun.combat?.leashTension, undefined);
+});
+
+test('Božena Tight Leash gains +1 tension on Defense and TECH (capped at 3), and Push does not grant tension', () => {
+  const base = createInitialRun(101, 'bozena');
+  const combatRun: RunState = {
+    ...base,
+    combat: {
+      ...base.combat!,
+      leashTension: 0,
+      board: [
+        makeTile('bd1', 'defense', 8),
+        makeTile('bt1', 'tech', 0, false, {
+          kind: 'tactical_shield',
+          shieldAmount: 6,
+          damageBoostPct: 28,
+        }),
+        makeTile('ba1', 'attack', 5),
+      ],
+      enemies: [
+        { ...base.combat!.enemies[0], id: 'e1', hp: 30, armor: 0, shieldPips: 0 },
+        { ...base.combat!.enemies[0], id: 'e2', hp: 30, armor: 0, shieldPips: 0 },
+      ],
+    },
+  };
+
+  // Push does NOT grant tension
+  const swapRes = repositionFrontEnemies(combatRun.combat!);
+  assert.equal(swapRes.swapped, true);
+  const afterPush: RunState = {
+    ...combatRun,
+    combat: { ...combatRun.combat!, enemies: swapRes.enemies },
+  };
+  assert.equal(afterPush.combat?.leashTension, 0);
+
+  // Defense preview + resolve grants +1 tension (0 -> 1)
+  const defPrev = previewColorResolution(afterPush, 'defense');
+  assert.equal(defPrev.leashTensionGained, 1);
+  const afterDef = resolvePlayerColor(afterPush, 'defense');
+  assert.equal(afterDef.combat?.leashTension, 1);
+
+  // TECH preview + resolve grants +1 tension (1 -> 2)
+  const techTurn: RunState = {
+    ...afterDef,
+    combat: { ...afterDef.combat!, phase: 'PLAYER_IDLE' },
+  };
+  const techPrev = previewColorResolution(techTurn, 'tech');
+  assert.equal(techPrev.leashTensionGained, 1);
+  const afterTech = resolvePlayerColor(techTurn, 'tech');
+  assert.equal(afterTech.combat?.leashTension, 2);
+
+  // Capped at maxTension = 3
+  const cappedTurn: RunState = {
+    ...afterTech,
+    combat: {
+      ...afterTech.combat!,
+      phase: 'PLAYER_IDLE',
+      leashTension: 3,
+      board: [makeTile('bd2', 'defense', 8)],
+    },
+  };
+  const cappedPrev = previewColorResolution(cappedTurn, 'defense');
+  assert.equal(cappedPrev.leashTensionGained, 0);
+  const afterCapped = resolvePlayerColor(cappedTurn, 'defense');
+  assert.equal(afterCapped.combat?.leashTension, 3);
+});
+
+test('Božena Shield block during enemy turn grants +1 Leash Tension per attack (capped at 3)', () => {
+  const base = createInitialRun(102, 'bozena');
+  const enemyTurnRun: RunState = {
+    ...base,
+    hero: { ...base.hero, shield: 10, hp: 64 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_RESOLVED',
+      leashTension: 0,
+      enemies: [
+        {
+          ...base.combat!.enemies[0],
+          id: 'e1',
+          hp: 20,
+          intentCycle: [{ kind: 'attack', value: 6 }],
+          currentIntentIndex: 0,
+        },
+        {
+          ...base.combat!.enemies[0],
+          id: 'e2',
+          hp: 20,
+          intentCycle: [{ kind: 'attack', value: 8 }],
+          currentIntentIndex: 0,
+        },
+      ],
+    },
+  };
+
+  // Enemy 1 attacks for 6 -> Shield absorbs 6 -> leashTension 0 -> 1 (shield left: 4)
+  const afterE1 = executeSingleEnemyAction(enemyTurnRun, 0);
+  assert.equal(afterE1.hero.shield, 4);
+  assert.equal(afterE1.combat?.leashTension, 1);
+
+  // Enemy 2 attacks for 8 -> Shield absorbs 4 -> leashTension 1 -> 2 (shield left: 0)
+  const afterE2 = executeSingleEnemyAction(afterE1, 1);
+  assert.equal(afterE2.hero.shield, 0);
+  assert.equal(afterE2.combat?.leashTension, 2);
+
+  // Enemy 1 attacks again with 0 Shield -> no tension gained
+  const afterE3 = executeSingleEnemyAction(
+    { ...afterE2, combat: { ...afterE2.combat!, phase: 'PLAYER_RESOLVED' } },
+    0,
+  );
+  assert.equal(afterE3.combat?.leashTension, 2);
+});
+
+test('Božena Unleashed Maul consumes Leash Tension on Attack: shreds Armor, fires T discrete hits (cracking Aegis Pips), and pressures Broken Stance', () => {
+  const base = createInitialRun(103, 'bozena');
+  const maulRun: RunState = {
+    ...base,
+    combat: {
+      ...base.combat!,
+      leashTension: 2,
+      board: [makeTile('ba1', 'attack', 4)],
+      enemies: [
+        {
+          ...base.combat!.enemies[0],
+          id: 'e1',
+          hp: 30,
+          maxHp: 30,
+          armor: 8,
+          shieldPips: 1,
+          maxShieldPips: 1,
+          intentCycle: [{ kind: 'charge', value: 18 }],
+          currentIntentIndex: 0,
+        },
+      ],
+    },
+  };
+
+  const atkPrev = previewColorResolution(maulRun, 'attack');
+  assert.equal(atkPrev.unleashedMaulHits, 2);
+  assert.equal(atkPrev.unleashedMaulDamage, 5);
+  assert.equal(atkPrev.unleashedMaulShred, 8);
+
+  // Main attack (4) cracks 1 Aegis Pip -> Maul shreds 8 Armor (8 -> 0) -> 2 hits of 5 dmg (30 -> 20 HP)
+  // Stagger pressure: 8 armor + 10 HP + 8 extra stagger = 26 >= 16 -> staggered!
+  const afterAtk = resolvePlayerColor(maulRun, 'attack');
+  assert.equal(afterAtk.combat?.leashTension, 0);
+  const front = afterAtk.combat?.enemies[0];
+  assert.ok(front);
+  assert.equal(front.shieldPips, 0);
+  assert.equal(front.armor, 0);
+  assert.equal(front.hp, 20);
+  assert.equal(front.staggered, true);
+
+  // Also test extra stagger pressure when raw damage alone is below 16 (e.g., 4 + 5 = 9 < 16, + 4 extra stagger = 13; with T=2: 4 + 5 + 5 = 14 < 16, + 8 extra stagger = 22 >= 16)
+  const staggerRun: RunState = {
+    ...base,
+    combat: {
+      ...base.combat!,
+      leashTension: 2,
+      board: [makeTile('ba2', 'attack', 4)],
+      enemies: [
+        {
+          ...base.combat!.enemies[0],
+          id: 'e2',
+          hp: 30,
+          maxHp: 30,
+          armor: 0,
+          shieldPips: 0,
+          intentCycle: [{ kind: 'heavy', value: 16 }],
+          currentIntentIndex: 0,
+        },
+      ],
+    },
+  };
+  const afterStaggerAtk = resolvePlayerColor(staggerRun, 'attack');
+  assert.equal(afterStaggerAtk.combat?.enemies[0].hp, 16);
+  assert.equal(afterStaggerAtk.combat?.enemies[0].staggered, true);
+});
+
+test('Božena Overdrive (Grand Verdict) shreds Armor & deals AoE damage across living Mutants, grants Shield, and grants Leash Tension capped at 3', () => {
+  const base = createInitialRun(104, 'bozena');
+  const odRun: RunState = {
+    ...base,
+    hero: { ...base.hero, overdrive: 100, shield: 0 },
+    combat: {
+      ...base.combat!,
+      leashTension: 0,
+      enemies: [
+        { ...base.combat!.enemies[0], id: 'e1', hp: 30, maxHp: 30, armor: 12, shieldPips: 0 },
+        { ...base.combat!.enemies[0], id: 'e2', hp: 30, maxHp: 30, armor: 12, shieldPips: 0 },
+      ],
+    },
+  };
+
+  const afterOd = executeOverdrive(odRun);
+  assert.equal(afterOd.hero.overdrive, 0);
+  assert.equal(afterOd.hero.shield, 10);
+  assert.equal(afterOd.combat?.leashTension, 2);
+  for (const enemy of afterOd.combat!.enemies) {
+    assert.equal(enemy.armor, 0);
+    assert.equal(enemy.hp, 16);
+  }
+
+  // Also test cap at 3 when starting at 2
+  const cappedOdRun: RunState = {
+    ...odRun,
+    combat: { ...odRun.combat!, leashTension: 2 },
+  };
+  const afterCappedOd = executeOverdrive(cappedOdRun);
+  assert.equal(afterCappedOd.combat?.leashTension, 3);
+});
+
+test('Leopold starter stats, innate tiles, and 9-tile starting pool work accurately', () => {
+  const leopoldRun = createInitialRun(42, 'leopold');
+  assert.ok(leopoldRun.combat);
+  assert.equal(leopoldRun.hero.characterId, 'leopold');
+  assert.equal(leopoldRun.hero.hp, 62);
+  assert.equal(leopoldRun.hero.maxHp, 62);
+  assert.equal(leopoldRun.hero.credits, 45);
+  assert.equal(leopoldRun.hero.memoryCapacity, LEOPOLD_MEMORY_CAPACITY);
+  assert.equal(LEOPOLD_MEMORY_CAPACITY, 13);
+  assert.equal(leopoldRun.masterPool.length, 9);
+  assert.ok(getEquippedChipMemory(leopoldRun.hero) <= LEOPOLD_MEMORY_CAPACITY);
+});
+
+test('Leopold Touché grants +5 precision damage and +4 stagger pressure on Attack against offensive-intent frontline Mutant', () => {
+  const base = createInitialRun(110, 'leopold');
+  const offensiveEnemy = {
+    ...base.combat!.enemies[0],
+    id: 'e_heavy',
+    hp: 40,
+    maxHp: 40,
+    armor: 0,
+    shieldPips: 0,
+    staggered: false,
+    turnDamageTaken: 0,
+    currentIntentIndex: 0,
+    intentCycle: [{ kind: 'heavy' as const, value: 12 }],
+  };
+  const runOffensive: RunState = {
+    ...base,
+    hero: { ...base.hero, damageBoostPct: 0 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_IDLE',
+      board: [makeTile('la1', 'attack', 7), makeTile('ld1', 'defense', 8)],
+      enemies: [offensiveEnemy],
+    },
+  };
+
+  const prev = previewColorResolution(runOffensive, 'attack');
+  assert.equal(prev.toucheTriggered, true);
+  assert.equal(prev.toucheBonusDamage, 5);
+  assert.equal(prev.totalDamage, 12);
+
+  const afterAtk = resolvePlayerColor(runOffensive, 'attack');
+  assert.equal(afterAtk.combat!.enemies[0].hp, 28);
+  assert.equal(afterAtk.combat!.enemies[0].turnDamageTaken, 16);
+  assert.equal(afterAtk.combat!.enemies[0].staggered, true);
+
+  // Non-offensive intent (armor) does NOT trigger Touché
+  const passiveRun: RunState = {
+    ...runOffensive,
+    combat: {
+      ...runOffensive.combat!,
+      enemies: [
+        {
+          ...offensiveEnemy,
+          intentCycle: [{ kind: 'armor' as const, value: 6 }],
+        },
+      ],
+    },
+  };
+  const passivePrev = previewColorResolution(passiveRun, 'attack');
+  assert.equal(passivePrev.toucheTriggered, false);
+  assert.equal(passivePrev.toucheBonusDamage, 0);
+  assert.equal(passivePrev.totalDamage, 7);
+});
+
+test('Leopold Riposte fires 5 Armor-piercing counter-thrust when Mutant attack is absorbed behind Shield', () => {
+  const base = createInitialRun(111, 'leopold');
+  const enemyArmored = {
+    ...base.combat!.enemies[0],
+    id: 'e_armored',
+    hp: 20,
+    maxHp: 20,
+    armor: 8,
+    shieldPips: 0,
+    staggered: false,
+    currentIntentIndex: 0,
+    intentCycle: [{ kind: 'attack' as const, value: 6 }],
+  };
+  const enemyPip = {
+    ...base.combat!.enemies[0],
+    id: 'e_pip',
+    hp: 20,
+    maxHp: 20,
+    armor: 0,
+    shieldPips: 1,
+    staggered: false,
+    currentIntentIndex: 0,
+    intentCycle: [{ kind: 'attack' as const, value: 4 }],
+  };
+
+  const runWithShield: RunState = {
+    ...base,
+    hero: { ...base.hero, shield: 10 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_RESOLVED',
+      enemies: [enemyArmored, enemyPip],
+    },
+  };
+
+  // Mutant 1 hits Shield -> 5 Armor-piercing Riposte
+  const afterE1 = executeSingleEnemyAction(runWithShield, 0);
+  assert.equal(afterE1.hero.shield, 4);
+  assert.equal(afterE1.combat!.enemies[0].hp, 15);
+  assert.equal(afterE1.combat!.enemies[0].armor, 8);
+  assert.ok(
+    afterE1.combat!.lastCues.some(
+      (c) => c.kind === 'hero_slash' && c.targetId === 'e_armored' && c.value === 5,
+    ),
+  );
+
+  // Mutant 2 hits Shield -> Riposte cracks Aegis Pip
+  const afterE2 = executeSingleEnemyAction(afterE1, 1);
+  assert.equal(afterE2.hero.shield, 0);
+  assert.equal(afterE2.combat!.enemies[1].shieldPips, 0);
+  assert.equal(afterE2.combat!.enemies[1].hp, 20);
+
+  // No Shield -> No Riposte
+  const runNoShield: RunState = {
+    ...base,
+    hero: { ...base.hero, shield: 0 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_RESOLVED',
+      enemies: [enemyArmored],
+    },
+  };
+  const afterNoShield = executeSingleEnemyAction(runNoShield, 0);
+  assert.equal(afterNoShield.combat!.enemies[0].hp, 20);
+});
+
+test('Leopold Overdrive (Grand Fleche) deals 15 Armor-piercing damage across all living Mutants and grants +12 Shield', () => {
+  const base = createInitialRun(112, 'leopold');
+  const odRun: RunState = {
+    ...base,
+    hero: { ...base.hero, overdrive: 100, shield: 0 },
+    combat: {
+      ...base.combat!,
+      phase: 'PLAYER_IDLE',
+      enemies: [
+        { ...base.combat!.enemies[0], id: 'e1', hp: 30, maxHp: 30, armor: 10, shieldPips: 0 },
+        { ...base.combat!.enemies[0], id: 'e2', hp: 30, maxHp: 30, armor: 10, shieldPips: 0 },
+      ],
+    },
+  };
+
+  const afterOd = executeOverdrive(odRun);
+  assert.equal(afterOd.hero.overdrive, 0);
+  assert.equal(afterOd.hero.shield, 12);
+  for (const enemy of afterOd.combat!.enemies) {
+    assert.equal(enemy.hp, 15);
+    assert.equal(enemy.armor, 10);
+  }
+});
+
 

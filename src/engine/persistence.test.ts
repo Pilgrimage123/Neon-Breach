@@ -66,6 +66,18 @@ test('parseAndValidateRun validates v3 runs, rejects corrupted saves, and backfi
   const zeroMaxHp = structuredClone(validAuraline);
   zeroMaxHp.hero.maxHp = 0;
   assert.equal(parseAndValidateRun(JSON.stringify(zeroMaxHp)), null);
+
+  const validBozena = createInitialRun(204, 'bozena');
+  validBozena.combat!.leashTension = 2;
+  const restoredBozena = parseAndValidateRun(JSON.stringify(validBozena));
+  assert.ok(restoredBozena);
+  assert.equal(restoredBozena.hero.characterId, 'bozena');
+  assert.equal(restoredBozena.combat?.leashTension, 2);
+
+  const validLeopold = createInitialRun(205, 'leopold');
+  const restoredLeopold = parseAndValidateRun(JSON.stringify(validLeopold));
+  assert.ok(restoredLeopold);
+  assert.equal(restoredLeopold.hero.characterId, 'leopold');
 });
 
 test('clearActiveRun removes active save reliably and saveInheritedHeirloom caps at MAX_HEIRLOOM_STACKS (6)', () => {

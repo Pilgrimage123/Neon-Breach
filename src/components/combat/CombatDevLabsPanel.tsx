@@ -13,11 +13,22 @@ import {
   DEFAULT_AURALINE_JUICE_CONFIG,
   triggerAuralineJuiceState,
 } from '../../utils/auralineJuiceController';
+import { triggerBaronJuiceState } from '../../utils/baronJuiceController';
+import {
+  type BozenaJuiceConfig,
+  DEFAULT_BOZENA_JUICE_CONFIG,
+  triggerBozenaJuiceState,
+} from '../../utils/bozenaJuiceController';
 import { triggerCharacterAnimation } from '../../utils/characterAnimator';
 import {
   DEFAULT_KIRA_JUICE_CONFIG,
   type KiraJuiceConfig,
 } from '../../utils/kiraJuiceController';
+import {
+  DEFAULT_LEOPOLD_JUICE_CONFIG,
+  type LeopoldJuiceConfig,
+  triggerLeopoldJuiceState,
+} from '../../utils/leopoldJuiceController';
 import type { DevLabTabId } from '../../utils/devLabMode';
 import type { HeroAnimMode } from '../../utils/heroAnimator';
 import { KIRA_DODGE_DURATION } from '../../utils/kiraSpriteSheet';
@@ -586,6 +597,65 @@ export function CombatDevLabsPanel({
     requestDraw();
   };
 
+  const [bozenaJuiceConfig, setBozenaJuiceConfig] = useState<BozenaJuiceConfig>(() => ({
+    ...DEFAULT_BOZENA_JUICE_CONFIG,
+  }));
+
+  const updateBozenaJuiceConfig = (next: BozenaJuiceConfig) => {
+    setBozenaJuiceConfig(next);
+    if (simRef.current) {
+      simRef.current.bozenaJuiceConfig = next;
+      simRef.current.baronJuiceConfig = {
+        ...simRef.current.baronJuiceConfig,
+        springStiffness: next.springStiffness,
+        springDamping: next.springDamping,
+        deformIntensity: next.deformIntensity,
+        maxVelocityShearPx: next.maxVelocityShearPx,
+        flipDurationSec: next.flipDurationSec,
+      };
+      simRef.current.needsRedraw = true;
+    }
+    requestDraw();
+  };
+
+  const [bozenaLeashTension, setBozenaLeashTension] = useState<number>(0);
+
+  const [leopoldJuiceConfig, setLeopoldJuiceConfig] = useState<LeopoldJuiceConfig>(() => ({
+    ...DEFAULT_LEOPOLD_JUICE_CONFIG,
+  }));
+
+  const updateLeopoldJuiceConfig = (next: LeopoldJuiceConfig) => {
+    setLeopoldJuiceConfig(next);
+    if (simRef.current) {
+      simRef.current.leopoldJuiceConfig = next;
+      simRef.current.needsRedraw = true;
+    }
+    requestDraw();
+  };
+
+  const toggleBozenaLeashTension = (next: number) => {
+    setBozenaLeashTension(next);
+    if (simRef.current) {
+      simRef.current.leashTensionLabOverride = next;
+      simRef.current.leashTension = next;
+      simRef.current.needsRedraw = true;
+    }
+    requestDraw();
+  };
+
+  useEffect(() => {
+    const sim = simRef.current;
+    if (!sim) return;
+    if (heroLabOpen && activeHeroId === 'bozena') {
+      sim.leashTensionLabOverride = bozenaLeashTension;
+      sim.leashTension = bozenaLeashTension;
+    } else {
+      sim.leashTensionLabOverride = null;
+    }
+    sim.needsRedraw = true;
+    requestDraw();
+  }, [simRef, requestDraw, heroLabOpen, activeHeroId, bozenaLeashTension]);
+
   const fireHeroTrigger = (mode: HeroAnimMode) => {
     const sim = simRef.current;
     if (!sim) return;
@@ -605,6 +675,22 @@ export function CombatDevLabsPanel({
       } else if (mode === 'upgrade') {
         sim.auralineReactorAuraTimer = 0.62;
         sim.upgradeBeamTimer = 0.52;
+      }
+    }
+    if (activeChar === 'bozena') {
+      triggerBozenaJuiceState(sim.bozenaJuiceState, mode);
+      triggerBaronJuiceState(sim.baronJuiceState, mode);
+    }
+    if (activeChar === 'leopold') {
+      triggerLeopoldJuiceState(sim.leopoldJuiceState, mode);
+      if (mode === 'dodge' || mode === 'guard') {
+        sim.leopoldRiposteFlashTimer = 0.44;
+        if (mode === 'guard') sim.shieldDomeTimer = 0.48;
+      } else if (mode === 'shoot' || mode === 'dash_kick' || mode === 'overdrive') {
+        const dur = mode === 'overdrive' ? 0.44 : 0.36;
+        sim.leopoldSaberArcTimer = dur;
+        sim.leopoldSaberArcDuration = dur;
+        sim.leopoldSaberArcSurge = mode !== 'shoot';
       }
     }
     if (mode === 'dodge' && activeChar === 'kira') {
@@ -780,6 +866,12 @@ export function CombatDevLabsPanel({
           onChangeKiraConfig={updateKiraJuiceConfig}
           auralineJuiceConfig={auralineJuiceConfig}
           onChangeAuralineConfig={updateAuralineJuiceConfig}
+          bozenaJuiceConfig={bozenaJuiceConfig}
+          onChangeBozenaConfig={updateBozenaJuiceConfig}
+          bozenaLeashTension={bozenaLeashTension}
+          onToggleBozenaLeashTension={toggleBozenaLeashTension}
+          leopoldJuiceConfig={leopoldJuiceConfig}
+          onChangeLeopoldConfig={updateLeopoldJuiceConfig}
         />
       )}
 

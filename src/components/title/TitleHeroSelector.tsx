@@ -23,16 +23,18 @@ export function TitleHeroSelector({
       role="radiogroup"
       aria-label={t.selectHeroLabel}
       className={`grid gap-2 ${
-        compactCards ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-3'
+        compactCards ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5'
       }`}
     >
-      {(['kira', 'auraline', 'zuri'] as const).map((charId) => {
+      {(['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const).map((charId) => {
         const isSelected = selectedCharacter === charId;
         const meta = t.characters[charId];
         const spec = HERO_SPECS[charId];
         const passiveName = meta.passive.split(':')[0]?.trim() ?? meta.passive;
         const isAuraline = charId === 'auraline';
         const isZuri = charId === 'zuri';
+        const isBozena = charId === 'bozena';
+        const isLeopold = charId === 'leopold';
         return (
           <button
             key={charId}
@@ -49,7 +51,11 @@ export function TitleHeroSelector({
                   ? 'border-[#FFC700] bg-amber-950/40 ring-1 ring-[#FFC700]/75'
                   : isZuri
                     ? 'border-[#10B981] bg-emerald-950/40 ring-1 ring-[#10B981]/75'
-                    : 'border-[#00F0FF] bg-cyan-950/40 ring-1 ring-[#00F0FF]/75'
+                    : isBozena
+                      ? 'border-[#E879F9] bg-fuchsia-950/40 ring-1 ring-[#E879F9]/75'
+                      : isLeopold
+                        ? 'border-[#FB923C] bg-orange-950/40 ring-1 ring-[#FB923C]/75'
+                        : 'border-[#00F0FF] bg-cyan-950/40 ring-1 ring-[#00F0FF]/75'
                 : 'border-white/15 opacity-85 hover:opacity-100 hover:border-white/35'
             }`}
           >
@@ -69,7 +75,11 @@ export function TitleHeroSelector({
                       ? 'text-[#FFC700]'
                       : isZuri
                         ? 'text-[#34D399]'
-                        : 'text-[#00F0FF]'
+                        : isBozena
+                          ? 'text-[#E879F9]'
+                          : isLeopold
+                            ? 'text-[#FB923C]'
+                            : 'text-[#00F0FF]'
                   }`}
                 >
                   {meta.code}
@@ -100,7 +110,11 @@ export function TitleHeroSelector({
                       ? 'text-amber-300'
                       : isZuri
                         ? 'text-emerald-300'
-                        : 'text-cyan-300'
+                        : isBozena
+                          ? 'text-fuchsia-300'
+                          : isLeopold
+                            ? 'text-orange-300'
+                            : 'text-cyan-300'
                   }
                 >
                   ★ {passiveName}

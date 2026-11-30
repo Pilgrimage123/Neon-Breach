@@ -3,7 +3,10 @@ import auralineSurgeBlastVfxUrl from './images/auraline_surge_blast_vfx.png';
 import titleBgUrl from './images/title_bg_1794552837177.jpg';
 import auralineSheetAUrl from './sprites/baked/auraline_sheet_a.png';
 import auralineSheetBUrl from './sprites/baked/auraline_sheet_b.png';
+import baronSheetAUrl from './sprites/baked/baron_sheet_a.png';
 import bossPortraitUrl from './sprites/baked/boss_portrait.png';
+import bozenaSheetAUrl from './sprites/baked/bozena_sheet_a.png';
+import bozenaSheetBUrl from './sprites/baked/bozena_sheet_b.png';
 import brutePortraitUrl from './sprites/baked/brute_portrait.png';
 import bruteSheetUrl from './sprites/baked/brute_spritesheet.png';
 import crawlerSheetUrl from './sprites/baked/crawler_spritesheet.png';
@@ -12,6 +15,10 @@ import feralNurseSheetAUrl from './sprites/baked/feral_nurse_sheet_a.png';
 import feralNurseSheetBUrl from './sprites/baked/feral_nurse_sheet_b.png';
 import kiraSheetAUrl from './sprites/baked/kira_sheet_a.png';
 import kiraSheetBUrl from './sprites/baked/kira_sheet_b.png';
+import leopoldSheetAUrl from './sprites/baked/leopold_sheet_a.png';
+import leopoldSheetBUrl from './sprites/baked/leopold_sheet_b.png';
+import leopoldSheetCUrl from './sprites/baked/leopold_sheet_c.png';
+import leopoldSheetDUrl from './sprites/baked/leopold_sheet_d.png';
 import matriarchExplodedUrl from './sprites/baked/matriarch_exploded.png';
 import matriarchIntactUrl from './sprites/baked/matriarch_intact.png';
 import mutdogPortraitUrl from './sprites/baked/mutdog_portrait.png';
@@ -70,6 +77,15 @@ export const GAME_ASSETS = {
   auralineSheetA: auralineSheetAUrl,
   auralineSheetB: auralineSheetBUrl,
   auralineSurgeBlastVfx: auralineSurgeBlastVfxUrl,
+  bozena: bozenaSheetAUrl,
+  bozenaSheetA: bozenaSheetAUrl,
+  bozenaSheetB: bozenaSheetBUrl,
+  baronSheetA: baronSheetAUrl,
+  leopold: leopoldSheetAUrl,
+  leopoldSheetA: leopoldSheetAUrl,
+  leopoldSheetB: leopoldSheetBUrl,
+  leopoldSheetC: leopoldSheetCUrl,
+  leopoldSheetD: leopoldSheetDUrl,
   zuri: zuriSheetUrl,
   zuriEmote: zuriEmoteSheetUrl,
   zuriDrones: zuriDronesSheetUrl,

@@ -7,10 +7,25 @@ import type {
   AuralineJuiceState,
 } from '../../utils/auralineJuiceController';
 import type {
+  BaronJuiceConfig,
+  BaronJuiceSample,
+  BaronJuiceState,
+} from '../../utils/baronJuiceController';
+import type {
+  BozenaJuiceConfig,
+  BozenaJuiceSample,
+  BozenaJuiceState,
+} from '../../utils/bozenaJuiceController';
+import type {
   KiraJuiceConfig,
   KiraJuiceSample,
   KiraJuiceState,
 } from '../../utils/kiraJuiceController';
+import type {
+  LeopoldJuiceConfig,
+  LeopoldJuiceSample,
+  LeopoldJuiceState,
+} from '../../utils/leopoldJuiceController';
 import type { BruteFrameSample } from '../../utils/bruteSpriteSheet';
 import type { BruteJuiceSample, BruteJuiceState } from '../../utils/bruteJuiceController';
 import type { FeralNurseAnimSample } from '../../utils/feralNurseSpriteSheet';
@@ -331,6 +346,31 @@ export interface CombatStageSim {
   auralineBroadsideMuzzleY: number;
   auralineAegisDomeTimer: number;
   auralineReactorAuraTimer: number;
+  bozenaJuiceState: BozenaJuiceState;
+  bozenaJuiceConfig: BozenaJuiceConfig;
+  bozenaJuiceSample: BozenaJuiceSample | null;
+  baronJuiceState: BaronJuiceState;
+  baronJuiceConfig: BaronJuiceConfig;
+  baronJuiceSample: BaronJuiceSample | null;
+  leopoldJuiceState: LeopoldJuiceState;
+  leopoldJuiceConfig: LeopoldJuiceConfig;
+  leopoldJuiceSample: LeopoldJuiceSample | null;
+  leopoldSaberHiltX: number;
+  leopoldSaberHiltY: number;
+  leopoldSaberTipX: number;
+  leopoldSaberTipY: number;
+  leopoldSaberArcTimer: number;
+  leopoldSaberArcDuration: number;
+  leopoldSaberArcSurge: boolean;
+  leopoldRiposteFlashTimer: number;
+  leashTension: number;
+  leashTensionLabOverride: number | null;
+  holoLeashStartX: number;
+  holoLeashStartY: number;
+  holoLeashEndX: number;
+  holoLeashEndY: number;
+  holoLeashActive: boolean;
+  holoLeashUnclipped: boolean;
   heroAnim: ActorAnim;
   ghosts: AfterimageGhost[];
   ghostSampleTimer: number;
@@ -367,6 +407,7 @@ export interface CombatStageSim {
   deckGradBackY: number;
   deckGradFrontY: number;
   heroFramesByChar: Record<CharacterId, HTMLCanvasElement[] | null>;
+  baronFrames: HTMLCanvasElement[] | null;
   zuriDroneFrames: HTMLCanvasElement[] | null;
   enemyCutouts: Map<EnemyArchetype, EnemyCutoutEntry>;
   crawlerFrames: Map<CrawlerVariant, HTMLCanvasElement[]>;

@@ -8,6 +8,12 @@ import {
   AURALINE_SHEET_B_FRAMES,
   AURALINE_SHEET_OPTIONS,
 } from '../src/utils/auralineSpriteSheet';
+import { BARON_SHEET_A_FRAMES, BARON_SHEET_OPTIONS } from '../src/utils/baronSpriteSheet';
+import {
+  BOZENA_SHEET_A_FRAMES,
+  BOZENA_SHEET_B_FRAMES,
+  BOZENA_SHEET_OPTIONS,
+} from '../src/utils/bozenaSpriteSheet';
 import { BRUTE_SHEET_FRAMES, BRUTE_SHEET_OPTIONS } from '../src/utils/bruteSpriteSheet';
 import { CRAWLER_FRAMES_BY_VARIANT } from '../src/utils/crawlerSpriteSheet';
 import {
@@ -20,6 +26,13 @@ import {
   KIRA_SHEET_B_FRAMES,
   KIRA_SHEET_OPTIONS,
 } from '../src/utils/kiraSpriteSheet';
+import {
+  LEOPOLD_SHEET_A_FRAMES,
+  LEOPOLD_SHEET_B_FRAMES,
+  LEOPOLD_SHEET_C_FRAMES,
+  LEOPOLD_SHEET_D_FRAMES,
+  LEOPOLD_SHEET_OPTIONS,
+} from '../src/utils/leopoldSpriteSheet';
 import { MUTDOG_SHEET_FRAMES, MUTDOG_SHEET_OPTIONS } from '../src/utils/mutdogSpriteSheet';
 import { NURSE_FRAMES, NURSE_SHEET_OPTIONS } from '../src/utils/nurseSpriteSheet';
 import { SPITTER_SHEET_FRAMES } from '../src/utils/spitterSpriteSheet';
@@ -92,6 +105,55 @@ const MULTI_FRAME_SPECS: readonly MultiFrameBakeSpec[] = [
     outputFile: 'auraline_sheet_b.png',
     frames: AURALINE_SHEET_B_FRAMES,
     options: AURALINE_SHEET_OPTIONS,
+  },
+  {
+    id: 'bozenaSheetA',
+    sourceRel: 'assets-src/heroes/bozena_sheet_a.png',
+    outputFile: 'bozena_sheet_a.png',
+    frames: BOZENA_SHEET_A_FRAMES,
+    options: BOZENA_SHEET_OPTIONS,
+  },
+  {
+    id: 'bozenaSheetB',
+    sourceRel: 'assets-src/heroes/bozena_sheet_b.png',
+    outputFile: 'bozena_sheet_b.png',
+    frames: BOZENA_SHEET_B_FRAMES,
+    options: BOZENA_SHEET_OPTIONS,
+  },
+  {
+    id: 'baronSheetA',
+    sourceRel: 'assets-src/heroes/baron_sheet_a.png',
+    outputFile: 'baron_sheet_a.png',
+    frames: BARON_SHEET_A_FRAMES,
+    options: BARON_SHEET_OPTIONS,
+  },
+  {
+    id: 'leopoldSheetA',
+    sourceRel: 'assets-src/heroes/leopold_sheet_a.png',
+    outputFile: 'leopold_sheet_a.png',
+    frames: LEOPOLD_SHEET_A_FRAMES,
+    options: LEOPOLD_SHEET_OPTIONS,
+  },
+  {
+    id: 'leopoldSheetB',
+    sourceRel: 'assets-src/heroes/leopold_sheet_b.png',
+    outputFile: 'leopold_sheet_b.png',
+    frames: LEOPOLD_SHEET_B_FRAMES,
+    options: LEOPOLD_SHEET_OPTIONS,
+  },
+  {
+    id: 'leopoldSheetC',
+    sourceRel: 'assets-src/heroes/leopold_sheet_c.png',
+    outputFile: 'leopold_sheet_c.png',
+    frames: LEOPOLD_SHEET_C_FRAMES,
+    options: LEOPOLD_SHEET_OPTIONS,
+  },
+  {
+    id: 'leopoldSheetD',
+    sourceRel: 'assets-src/heroes/leopold_sheet_d.png',
+    outputFile: 'leopold_sheet_d.png',
+    frames: LEOPOLD_SHEET_D_FRAMES,
+    options: LEOPOLD_SHEET_OPTIONS,
   },
   {
     id: 'kiraSheetA',

@@ -20,7 +20,7 @@ interface CodexModalProps {
   onClose: () => void;
 }
 
-const HERO_IDS: readonly CharacterId[] = ['kira', 'auraline', 'zuri'];
+const HERO_IDS: readonly CharacterId[] = ['kira', 'auraline', 'zuri', 'bozena', 'leopold'];
 
 export function CodexModal({
   lang,
@@ -147,7 +147,11 @@ export function CodexModal({
                     ? 'border-[#FFC700] bg-amber-950/45 text-[#FFC700]'
                     : charId === 'zuri'
                       ? 'border-[#10B981] bg-emerald-950/45 text-[#34D399]'
-                      : 'border-[#00F0FF] bg-cyan-950/45 text-[#00F0FF]';
+                      : charId === 'bozena'
+                        ? 'border-[#E879F9] bg-fuchsia-950/45 text-[#E879F9]'
+                        : charId === 'leopold'
+                          ? 'border-[#FB923C] bg-orange-950/45 text-[#FB923C]'
+                          : 'border-[#00F0FF] bg-cyan-950/45 text-[#00F0FF]';
                 return (
                   <button
                     key={charId}

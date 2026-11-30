@@ -21,6 +21,12 @@ import {
   classifyHeroAttackStaging,
   computeNoseToNoseMeleeSlides,
 } from './combatStagingClassifier';
+import { applyCombatCues } from './combatCueDispatcher';
+import { stepAndDispatchHeroFrame } from './combatFrameStepper';
+import { createCombatStageSim, getHeroVisualHeightRatio } from './combatStageSim';
+import { resolveHeroCutInFrameIndex } from './combatHeroSpritePass';
+import { projectSpriteLandmarkToStage } from './stageMeshMath';
+import { createDevLabSandboxRun } from '../../utils/devLabMode';
 import { deriveEnemyDeformAndUniforms } from './stageSpriteAdapter';
 
 function screenToWorldCorner(
@@ -1273,6 +1279,191 @@ test('Hero remains visible inside viewport across Beat 1 and Beat 2 when firing 
     );
   }
   await doneAoe;
+});
+
+test('Bozena & Baron stage wiring: staging classifier, lockstep stepping, leashTension propagation, and 3-state Holo-Leash', () => {
+  // 1. Staging classification: ranged crozier on baseline shoot; Baron unleashed lunge on dash_kick/overdrive
+  const bozenaShoot = classifyHeroAttackStaging({
+    charId: 'bozena',
+    isSurge: false,
+    damageValue: 10,
+    targetCount: 1,
+    attackToggle: 0,
+    isOverdrive: false,
+  });
+  assert.equal(bozenaShoot.heroAnimMode, 'shoot');
+  assert.equal(bozenaShoot.stagingMode, 'ranged_fast');
+  assert.equal(bozenaShoot.isMelee, false);
+
+  const bozenaMaul = classifyHeroAttackStaging({
+    charId: 'bozena',
+    isSurge: true,
+    damageValue: 26,
+    targetCount: 1,
+    attackToggle: 0,
+    isOverdrive: false,
+  });
+  assert.equal(bozenaMaul.heroAnimMode, 'dash_kick');
+  assert.equal(bozenaMaul.stagingMode, 'melee');
+  assert.equal(bozenaMaul.isMelee, true);
+
+  const bozenaGrandVerdict = classifyHeroAttackStaging({
+    charId: 'bozena',
+    isSurge: false,
+    damageValue: 30,
+    targetCount: 3,
+    attackToggle: 0,
+    isOverdrive: true,
+  });
+  assert.equal(bozenaGrandVerdict.heroAnimMode, 'overdrive');
+  assert.equal(bozenaGrandVerdict.stagingMode, 'melee');
+  assert.equal(bozenaGrandVerdict.isMelee, true);
+
+  // 2. Sim initialization & leashTension propagation from CombatState
+  const run = createDevLabSandboxRun('bozena', 3, 777);
+  assert.ok(run.combat !== null);
+  const sim = createCombatStageSim();
+  assert.equal(sim.heroFramesByChar.bozena, null);
+  assert.equal(sim.baronFrames, null);
+  assert.equal(sim.leashTension, 0);
+
+  run.combat.leashTension = 3;
+  applyCombatCues(sim, run.combat, run.hero);
+  assert.equal(sim.leashTension, 3);
+
+  // 3. Lockstep stepping of Bozena & Baron Tier A controllers
+  const mockCanvas = { dataset: {} } as unknown as HTMLCanvasElement;
+  const sample = stepAndDispatchHeroFrame({
+    sim,
+    combat: run.combat,
+    hero: run.hero,
+    hoveredColor: null,
+    simDt: 0.016,
+    elapsed: 0.1,
+    isPaused: false,
+    activeCanvas: mockCanvas,
+  });
+  assert.ok(sim.bozenaJuiceSample !== null);
+  assert.ok(sim.baronJuiceSample !== null);
+  assert.equal(sample.frameIndex, sim.bozenaJuiceSample.frameIndex);
+  // High tension (3) should engage high-tension brace/snarl frames on both actors
+  assert.ok(sim.bozenaJuiceSample.frameIndex === 16 || sim.bozenaJuiceSample.frameIndex === 17);
+  assert.ok(sim.baronJuiceSample.frameIndex >= 3 && sim.baronJuiceSample.frameIndex <= 5);
+
+  // 4. Holo-Leash state tracking on sim
+  sim.holoLeashActive = true;
+  sim.holoLeashStartX = 240;
+  sim.holoLeashStartY = 260;
+  sim.holoLeashEndX = 320;
+  sim.holoLeashEndY = 270;
+  sim.holoLeashUnclipped = false;
+  assert.equal(sim.holoLeashActive, true);
+  assert.equal(sim.leashTension, 3);
+});
+
+test('Leopold stage wiring: Acrobatic Melee staging, towering height ratio, Tier A stepping, cut-in resolution, and saber landmark projection', () => {
+  // 1. Acrobatic Melee staging across shoot, dash_kick, and overdrive
+  const leopoldTouche = classifyHeroAttackStaging({
+    charId: 'leopold',
+    isSurge: false,
+    damageValue: 12,
+    targetCount: 1,
+    attackToggle: 0,
+    isOverdrive: false,
+  });
+  assert.equal(leopoldTouche.heroAnimMode, 'shoot');
+  assert.equal(leopoldTouche.stagingMode, 'melee');
+  assert.equal(leopoldTouche.isMelee, true);
+
+  const leopoldFleche = classifyHeroAttackStaging({
+    charId: 'leopold',
+    isSurge: true,
+    damageValue: 24,
+    targetCount: 1,
+    attackToggle: 0,
+    isOverdrive: false,
+  });
+  assert.equal(leopoldFleche.heroAnimMode, 'dash_kick');
+  assert.equal(leopoldFleche.stagingMode, 'melee');
+  assert.equal(leopoldFleche.isMelee, true);
+
+  const leopoldGrandFleche = classifyHeroAttackStaging({
+    charId: 'leopold',
+    isSurge: false,
+    damageValue: 32,
+    targetCount: 3,
+    attackToggle: 0,
+    isOverdrive: true,
+  });
+  assert.equal(leopoldGrandFleche.heroAnimMode, 'overdrive');
+  assert.equal(leopoldGrandFleche.stagingMode, 'melee');
+  assert.equal(leopoldGrandFleche.isMelee, true);
+
+  // 2. Towering silhouette height ratio (~0.92 vs Kira's 0.77)
+  assert.ok(getHeroVisualHeightRatio('leopold') > getHeroVisualHeightRatio('auraline'));
+  assert.equal(getHeroVisualHeightRatio('leopold'), 0.92);
+
+  // 3. Sim initialization & Tier A stepping
+  const run = createDevLabSandboxRun('leopold', 3, 909);
+  assert.ok(run.combat !== null);
+  const sim = createCombatStageSim();
+  assert.equal(sim.heroFramesByChar.leopold, null);
+
+  const mockCanvas = { dataset: {} } as unknown as HTMLCanvasElement;
+  const sample = stepAndDispatchHeroFrame({
+    sim,
+    combat: run.combat,
+    hero: run.hero,
+    hoveredColor: null,
+    simDt: 0.016,
+    elapsed: 0.1,
+    isPaused: false,
+    activeCanvas: mockCanvas,
+  });
+  assert.ok(sim.leopoldJuiceSample !== null);
+  assert.equal(sample.frameIndex, sim.leopoldJuiceSample.frameIndex);
+
+  // 4. Cut-in frame resolution & saber landmark projection (facingSign = +1)
+  const windupFrame = resolveHeroCutInFrameIndex(
+    'leopold',
+    {
+      active: true,
+      role: 'attacker',
+      isMeleeClash: true,
+      clashSlideX: 80,
+      knockbackX: 0,
+      scaleX: 1,
+      scaleY: 1,
+      leanRad: 0,
+      drawPriority: 10,
+      poseOverride: 'attack_pose',
+      flashRgba: null,
+      tintRgba: [1, 1, 1, 1],
+    },
+    'windup',
+    0,
+    'dash_kick',
+  );
+  assert.equal(windupFrame, 11);
+
+  assert.ok(sample.frame.saberHiltRel && sample.frame.saberTipRel);
+  const hiltWorld = projectSpriteLandmarkToStage(sample.frame.saberHiltRel, {
+    frame: sample.frame,
+    worldX: 220,
+    worldY: 310,
+    drawScale: 0.523,
+    facingSign: 1,
+    nativeFacingSign: 1,
+  });
+  const tipWorld = projectSpriteLandmarkToStage(sample.frame.saberTipRel, {
+    frame: sample.frame,
+    worldX: 220,
+    worldY: 310,
+    drawScale: 0.523,
+    facingSign: 1,
+    nativeFacingSign: 1,
+  });
+  assert.ok(tipWorld.x > hiltWorld.x, 'projected saber tip should extend forward (+X) from hilt');
 });
 
 

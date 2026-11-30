@@ -148,6 +148,78 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       tacticalLoop:
         'Alternate Tile colors each Turn (e.g. TECH → Attack → Defense) so your primed Tri-Drone fires on every single action (+4 HP, +4 Pierce DMG, +6 Shield) while cycling +20% OD TECH Tiles into Solar Swarm Protocol.',
     },
+    bozena: {
+      roleTag: 'Control → Punish · Dual-Actor Tether',
+      playstyleLead:
+        'Strict Stellar-Solar Inquisitor Hero with 64 Max HP and 13 Memory, wielding her Telescopic Solar-Crozier and Chrome Holo-Leash Reel alongside her pampered pedigree Standard Poodle Baron in an external holo-battle harness. Builds Leash Tension through restraint and defense, then unleashes Baron in a devastating multi-hit maul.',
+      passivePowers: [
+        {
+          name: 'Tight Leash (Leash Tension)',
+          badge: 'DEF / TECH / Block → +1 Tension (Max 3)',
+          description:
+            'Resolving any Defense or TECH Turn—or absorbing incoming Mutant damage behind Shield—grants +1 Leash Tension (up to 3). Free 0 AP Push maneuvers do not grant Tension.',
+        },
+        {
+          name: 'Unleashed Maul (Attack Payoff)',
+          badge: '+5 DMG · -4 ARM · +4 Stagger / Tension',
+          description:
+            'Committing an Attack Turn with >0 Leash Tension consumes all stored Tension so Baron lunges across the sky-bridge, adding +5 DMG, -4 Armor shred, and +4 Stagger per Tension stack to crack Aegis Pips and punish Mutants.',
+        },
+        {
+          name: 'Tactical Shield & UpCharge',
+          badge: '64 HP · 13 MEM · +1 UC DEF',
+          description:
+            'Carries innate 6 DEF (+1 UpCharge) and Tactical Shield TECH (+6 Shield / +28% DMG Boost) alongside Impact Solver.AI and Sanctuary Mesh.AI to sustain Tension-building turns.',
+        },
+      ],
+      overdriveRule:
+        'Available at 100% Overdrive [Space]. Firing Grand Verdict is a Free Action (0 AP) where Božena unclips the Holo-Leash and Baron projects a colossal hard-light Spectral Lion-Poodle Avatar across all Mutants.',
+      overdriveBreakdown: [
+        'Deals 16 Pierce DMG and shreds -10 Armor across ALL living Mutants.',
+        'Grants +10 Shield to brace against retaliation.',
+        'Grants +2 Leash Tension (up to 3) so your immediate follow-up Attack triggers Unleashed Maul.',
+      ],
+      synergies:
+        'Aegis Capacitor (retains 50% Shield to keep blocking for Tension), Surge Resonator (3-Tile Defense/TECH Surges), Armor Crack.AI, and Heavy-Duty Plating.',
+      tacticalLoop:
+        'Build 2–3 Leash Tension with Defense, Tactical Shield TECH, and Shield blocks, drop Grand Verdict at 100% Overdrive to shred Armor and top off Tension, then commit Attack for a massive Unleashed Maul!',
+    },
+    leopold: {
+      roleTag: 'Parry → Counter · Acrobatic Duelist',
+      playstyleLead:
+        'Flamboyant Neo-Prague Guild Fencing Master Hero with 62 Max HP and 13 Memory, outfitted in a Mirror Chrome fencing plastron, collapsible Opera Top Hat, spring-loaded holographic smart-monocle, and plasma-rapier hilt. Punishes incoming strikes with Shield Ripostes and interrupts offensive telegraphs with Touché lunges.',
+      passivePowers: [
+        {
+          name: 'Riposte (Shield Counter-Parry)',
+          badge: 'Absorbed Behind Shield → 5 Pierce Counter',
+          description:
+            'Whenever a Mutant strike is absorbed behind Leopold’s Shield, he fires an immediate precision plasma-rapier counter-thrust for 5 Armor-piercing DMG that cracks Aegis Pips.',
+        },
+        {
+          name: 'Touché (Telegraph Punish)',
+          badge: 'Attack vs Offensive Intent → +5 DMG · +4 Stagger',
+          description:
+            'Committing an Attack Turn against a frontline Mutant telegraphing Attack, Heavy, or Charge strikes straight into its opening for +5 bonus precision DMG and +4 extra stagger pressure toward Broken Stance.',
+        },
+        {
+          name: 'En Garde Fencing Arsenal',
+          badge: '62 HP · 13 MEM · +10% OD / DEF Tile',
+          description:
+            'Carries innate 5 ATK, 4 ATK (+1 UpCharge), 8 DEF, 7 DEF, and Tactical Shield TECH (+7 Shield / +26% DMG Boost) alongside Impact Solver.AI and Sanctuary Mesh.AI.',
+        },
+      ],
+      overdriveRule:
+        'Available at 100% Overdrive [Space]. Launching Grand Fleche is a Free Action (0 AP) where Leopold vaults into a zigzagging light-saber blitz across all Mutants and lands En Garde.',
+      overdriveBreakdown: [
+        'Deals 15 Armor-piercing DMG across ALL living Mutants.',
+        'Grants +12 Shield immediately to prime Riposte against retaliation.',
+        'Does not end your Turn (0 AP), letting you follow straight into a Touché Attack.',
+      ],
+      synergies:
+        'Aegis Capacitor (retains 50% Shield for multi-turn Ripostes), Surge Resonator (3-Tile Defense/Attack Surges), Armor Crack.AI, and Phase-Blade Emitter.',
+      tacticalLoop:
+        'Raise Shield to bait Mutant attacks into 5-Pierce Ripostes, punish offensive frontline telegraphs with Touché Attacks for heavy stagger, and fire Grand Fleche at 100% Overdrive to blitz all Mutants behind a fresh +12 Shield!',
+    },
   },
   glossary: {
     armor: {

@@ -5,7 +5,15 @@ import {
   AURALINE_PORTRAIT_BUST_CROP,
   AURALINE_SHEET_FRAMES,
 } from '../utils/auralineSpriteSheet';
+import {
+  BOZENA_PORTRAIT_BUST_CROP,
+  BOZENA_SHEET_A_FRAMES,
+} from '../utils/bozenaSpriteSheet';
 import { KIRA_SHEET_A_FRAMES } from '../utils/kiraSpriteSheet';
+import {
+  LEOPOLD_PORTRAIT_BUST_CROP,
+  LEOPOLD_SHEET_A_FRAMES,
+} from '../utils/leopoldSpriteSheet';
 import { ZURI_SHEET_FRAMES } from '../utils/zuriSpriteSheet';
 
 export interface HeroPortraitCanvasProps {
@@ -71,8 +79,19 @@ export function HeroPortraitCanvas({
         ? AURALINE_SHEET_FRAMES[0]
         : characterId === 'zuri'
           ? ZURI_SHEET_FRAMES[8]
-          : KIRA_SHEET_A_FRAMES[0];
-    const crop = characterId === 'auraline' ? AURALINE_PORTRAIT_BUST_CROP : undefined;
+          : characterId === 'bozena'
+            ? BOZENA_SHEET_A_FRAMES[0]
+            : characterId === 'leopold'
+              ? LEOPOLD_SHEET_A_FRAMES[0]
+              : KIRA_SHEET_A_FRAMES[0];
+    const crop =
+      characterId === 'auraline'
+        ? AURALINE_PORTRAIT_BUST_CROP
+        : characterId === 'bozena'
+          ? BOZENA_PORTRAIT_BUST_CROP
+          : characterId === 'leopold'
+            ? LEOPOLD_PORTRAIT_BUST_CROP
+            : undefined;
     const pad = variant === 'codex' ? 4 : 6;
 
     const paint = (frame: HTMLCanvasElement) => {
@@ -99,13 +118,19 @@ export function HeroPortraitCanvas({
 
   const isAuraline = characterId === 'auraline';
   const isZuri = characterId === 'zuri';
+  const isBozena = characterId === 'bozena';
+  const isLeopold = characterId === 'leopold';
 
   if (variant === 'dossier') {
     const borderTone = isAuraline
       ? 'border-[#FFC700]/75 bg-gradient-to-b from-amber-950/45 via-slate-950/75 to-cyan-950/40'
       : isZuri
         ? 'border-[#10B981]/75 bg-gradient-to-b from-emerald-950/45 via-slate-950/75 to-slate-950/90'
-        : 'border-[#00F0FF]/75 bg-gradient-to-b from-cyan-950/45 via-slate-950/75 to-slate-950/90';
+        : isBozena
+          ? 'border-[#E879F9]/75 bg-gradient-to-b from-fuchsia-950/45 via-slate-950/75 to-amber-950/35'
+          : isLeopold
+            ? 'border-[#FB923C]/75 bg-gradient-to-b from-orange-950/45 via-slate-950/75 to-blue-950/40'
+            : 'border-[#00F0FF]/75 bg-gradient-to-b from-cyan-950/45 via-slate-950/75 to-slate-950/90';
 
     return (
       <canvas
@@ -130,9 +155,17 @@ export function HeroPortraitCanvas({
         ? active
           ? 'border-[#10B981]/80 bg-emerald-950/40'
           : 'border-white/15 bg-slate-950/60'
-        : active
-          ? 'border-[#00F0FF]/80 bg-cyan-950/40'
-          : 'border-white/15 bg-slate-950/60';
+        : isBozena
+          ? active
+            ? 'border-[#E879F9]/80 bg-fuchsia-950/40'
+            : 'border-white/15 bg-slate-950/60'
+          : isLeopold
+            ? active
+              ? 'border-[#FB923C]/80 bg-orange-950/40'
+              : 'border-white/15 bg-slate-950/60'
+            : active
+              ? 'border-[#00F0FF]/80 bg-cyan-950/40'
+              : 'border-white/15 bg-slate-950/60';
 
     return (
       <canvas
@@ -162,7 +195,11 @@ export function HeroPortraitCanvas({
             ? 'border-[#FFC700]/75 bg-amber-950/35'
             : isZuri
               ? 'border-[#10B981]/80 bg-emerald-950/35'
-              : 'border-[#00F0FF]/75 bg-cyan-950/35'
+              : isBozena
+                ? 'border-[#E879F9]/80 bg-fuchsia-950/35'
+                : isLeopold
+                  ? 'border-[#FB923C]/80 bg-orange-950/35'
+                  : 'border-[#00F0FF]/75 bg-cyan-950/35'
           : 'border-white/15 bg-slate-950/60'
       }`}
     />
