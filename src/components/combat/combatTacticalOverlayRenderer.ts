@@ -380,7 +380,6 @@ export function renderIntentVectorsAndSwapPass(params: {
 }): void {
   const {
     ctx,
-    combat,
     hero,
     enemies,
     slotCenters,
@@ -408,8 +407,7 @@ export function renderIntentVectorsAndSwapPass(params: {
         enemy.escaped ||
         enemy.propKind ||
         enemy.isLootRunner ||
-        enemy.staggered ||
-        (enemy.sleepCounter !== undefined && enemy.sleepCounter > 0)
+        enemy.staggered
       ) {
         continue;
       }
@@ -427,7 +425,6 @@ export function renderIntentVectorsAndSwapPass(params: {
       const effectiveVal = getEffectiveEnemyIntentValue(enemy, intent, {
         shieldAfterPlayer: precomputedThreat?.shieldAfterPlayer ?? hero.shield,
         colorPlayed: activePreview?.tileCount ? activePreview.color : null,
-        battlefieldRule: combat.battlefieldRule,
       });
       if (effectiveVal <= 0) continue;
       const isAcid = intent.kind === 'acid';
@@ -660,8 +657,6 @@ export function renderTacticalViewPlaquesPass(params: {
           ? '#BEF264'
           : '#FDE047';
     const intentVal = intent.value + (enemy.enrageAtkBonus ?? 0);
-    const corTag = intent.corrodeAmount ? ` +${intent.corrodeAmount}C` : '';
-    const armTag = intent.armorOnHit ? ` +${intent.armorOnHit}A` : '';
     const intentTxt =
       intent.kind === 'charge'
         ? `★ CHG (${intent.secondaryValue ?? 1}T→${intentVal})`
@@ -669,7 +664,7 @@ export function renderTacticalViewPlaquesPass(params: {
           ? intent.secondaryValue && intent.secondaryValue > 0
             ? `● +${intent.value}A +${intent.secondaryValue}HP`
             : `● +${intent.value} ARM`
-          : `◆ ${intentVal} DMG${corTag}${armTag}`;
+          : `◆ ${intentVal} DMG`;
     ctx.fillText(intentTxt, epx + ePlaqueW * 0.5, epy + 31);
   }
   ctx.restore();

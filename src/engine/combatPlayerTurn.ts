@@ -13,7 +13,6 @@ import {
   applyBioSiphonHeal,
   applyDamageToEnemy,
   applyMercyVictoryBonus,
-  applyTugOfWarProgress,
   clearDeadCasterHexes,
   collectLootRunnerBounties,
   countRewardedKills,
@@ -43,33 +42,18 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
   const combat = run.combat;
   const resolvedTiles = combat.board.filter((t) => t.type === color && !t.isJammed);
 
-  const contagionDiscardIdxSet = new Set<number>();
-  combat.board.forEach((tile, idx) => {
-    if (tile.type === color && !tile.isJammed && tile.isContagion) {
-      for (const adjIdx of [idx - 1, idx + 1]) {
-        const adj = combat.board[adjIdx];
-        if (adj && (adj.type !== color || adj.isJammed)) {
-          contagionDiscardIdxSet.add(adjIdx);
-        }
-      }
-    }
-  });
-  const contagionDiscardedTiles = combat.board.filter((_, idx) => contagionDiscardIdxSet.has(idx));
-
   let keptTiles: Tile[] = combat.board
-    .filter((t, idx) => (t.type !== color || t.isJammed) && !contagionDiscardIdxSet.has(idx))
+    .filter((t) => t.type !== color || t.isJammed)
     .map((t) => ({ ...t, isJammed: false }));
 
   const purgedBlightCount = resolvedTiles.filter((t) => t.isBlight).length;
-  const cleanResolvedAndDiscarded = [...resolvedTiles, ...contagionDiscardedTiles]
+  const cleanResolvedAndDiscarded = resolvedTiles
     .filter((t) => !t.isBlight)
     .map((t) => ({
       ...t,
       isHeldFromPrevTurn: false,
       isJammed: false,
       hexedByEnemyId: undefined,
-      isHotPotato: undefined,
-      isContagion: undefined,
       isTemptation: undefined,
       isTopDecked: undefined,
     }));
@@ -89,14 +73,6 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
   }
   const cues: AnimationCue[] = [];
 
-  if (contagionDiscardedTiles.length > 0) {
-    cues.push({
-      id: `cue_${combat.turn}_contagion_discard`,
-      kind: 'tile_hex',
-      value: contagionDiscardedTiles.length,
-      textLabel: `CONTAGION -${contagionDiscardedTiles.length} TILE`,
-    });
-  }
   if (temptationCount > 0) {
     cues.push({
       id: `cue_${combat.turn}_temptation_pact`,
@@ -255,14 +231,6 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
   );
 
   const lootBountyEarnedNow = collectLootRunnerBounties(combat.enemies, nextEnemies);
-  const tugRes = applyTugOfWarProgress({
-    combat,
-    hero: nextHero,
-    enemies: nextEnemies,
-    damageDealtDelta: enemySim.damageDealt,
-    cues,
-  });
-  nextEnemies = tugRes.enemies;
 
   const damageAdded = totalDamageDealt - combat.totalDamageDealt;
   const rewardedKills = countRewardedKills(combat.enemies, nextEnemies);
@@ -283,8 +251,6 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
         totalDamageDealt,
         totalTilesResolved: combat.totalTilesResolved + resolvedTiles.length,
         lastColorPlayed: color,
-        tugOfWarMeter: tugRes.tugOfWarMeter,
-        tugOfWarPurged: tugRes.tugOfWarPurged,
       },
       enemiesDefeated: run.enemiesDefeated + defeatedNow,
       score: run.score + damageAdded * 2 + rewardedKills * 50,
@@ -360,7 +326,6 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
     const heldBoard = keptTiles.map((t) => ({
       ...t,
       isHeldFromPrevTurn: true,
-      isHotPotato: undefined,
     }));
     const drawTarget = BOARD_CAPACITY + Math.max(0, nextHero.pendingUpcharge ?? 0);
     const priorDiscard = combat.discardPile.map((t) => ({ ...t }));
@@ -392,11 +357,9 @@ export function resolvePlayerColor(run: RunState, color: TileType): RunState {
     lastCues: cues,
     totalDamageDealt,
     totalTilesResolved: combat.totalTilesResolved + resolvedTiles.length,
-    rewardCredits: combat.rewardCredits + lootBountyEarnedNow + tugRes.crBonus + mercy.mercyCrBonus,
+    rewardCredits: combat.rewardCredits + lootBountyEarnedNow + mercy.mercyCrBonus,
     director: directorActionUpdate.director,
     lastColorPlayed: color,
-    tugOfWarMeter: tugRes.tugOfWarMeter,
-    tugOfWarPurged: tugRes.tugOfWarPurged,
     mercyBonusAwarded: mercy.mercyBonusAwarded,
     lootBountyAwarded: (combat.lootBountyAwarded ?? 0) + lootBountyEarnedNow,
     bloodlineResonanceActive: nextBloodlineResonance,
@@ -557,16 +520,7 @@ export function executeOverdrive(run: RunState): RunState {
   nextEnemies = evaluateReactiveEnemyShifts(combat.enemies, nextEnemies, combat.turn, cues);
   applyBioSiphonHeal(nextHero, defeatedNow);
 
-  const damageDelta = totalDamageDealt - combat.totalDamageDealt;
   const lootBountyEarnedNow = collectLootRunnerBounties(combat.enemies, nextEnemies);
-  const tugRes = applyTugOfWarProgress({
-    combat,
-    hero: nextHero,
-    enemies: nextEnemies,
-    damageDealtDelta: damageDelta,
-    cues,
-  });
-  nextEnemies = tugRes.enemies;
 
   const directorOdUpdate = updateDirectorAfterPlayerAction(
     combat.director,
@@ -587,8 +541,6 @@ export function executeOverdrive(run: RunState): RunState {
       ...t,
       isJammed: false,
       hexedByEnemyId: undefined,
-      isHotPotato: undefined,
-      isContagion: undefined,
     }));
 
   const nextLeashTension =
@@ -606,10 +558,8 @@ export function executeOverdrive(run: RunState): RunState {
     enemies: nextEnemies,
     lastCues: cues,
     totalDamageDealt,
-    rewardCredits: combat.rewardCredits + lootBountyEarnedNow + tugRes.crBonus + mercy.mercyCrBonus,
+    rewardCredits: combat.rewardCredits + lootBountyEarnedNow + mercy.mercyCrBonus,
     director: directorOdUpdate.director,
-    tugOfWarMeter: tugRes.tugOfWarMeter,
-    tugOfWarPurged: tugRes.tugOfWarPurged,
     mercyBonusAwarded: mercy.mercyBonusAwarded,
     lootBountyAwarded: (combat.lootBountyAwarded ?? 0) + lootBountyEarnedNow,
     leashTension: nextLeashTension,

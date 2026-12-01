@@ -201,8 +201,6 @@ export function stepEnemyAnimationSamples(
   const { baseX: enemyBaseX, stepX: enemyStepX } = getEnemyLaneMetrics(w, effectiveSlotCount);
   const baseEnemySize = computeBaseEnemySize(w, h, effectiveSlotCount);
   const frontLivingIdx = enemies.findIndex((e) => e.hp > 0);
-  const isAttackHoverNonSurge =
-    hoveredColor === 'attack' && !(activePreview?.surgeTriggered ?? false);
 
   const getActorJuice = (actorId: string): ActorJuiceSnapshot => {
     if (tacticalViewActive) return NEUTRAL_ACTOR_JUICE_SNAPSHOT;
@@ -251,14 +249,9 @@ export function stepEnemyAnimationSamples(
       const ambushPrimed =
         !isDead &&
         !enemy.staggered &&
-        !(enemy.sleepCounter && enemy.sleepCounter > 0) &&
         activeIntent?.condition === 'if_no_shield' &&
         projectedShield === 0;
-      const retaliateHover =
-        !isDead &&
-        isAttackHoverNonSurge &&
-        enemy.passive === 'spike_retaliate' &&
-        idx === frontLivingIdx;
+      const retaliateHover = false;
       const armoredGuard = !isDead && enemy.armor > 0;
       const stalkerCutIn = getActorJuice(enemy.id);
 
@@ -375,18 +368,8 @@ export function stepEnemyAnimationSamples(
       const blightPrimed =
         !isDead &&
         !enemy.staggered &&
-        !(enemy.sleepCounter && enemy.sleepCounter > 0) &&
         activeIntent?.kind === 'acid';
-      const hoverWillKill =
-        activePreview && isAttackHoverNonSurge && idx === frontLivingIdx
-          ? computeEnemyArmorPreview(enemy, idx, frontLivingIdx, activePreview, enemies).willDie
-          : false;
-      const pustuleHover =
-        !isDead &&
-        isAttackHoverNonSurge &&
-        !hoverWillKill &&
-        enemy.passive === 'acid_jam' &&
-        idx === frontLivingIdx;
+      const pustuleHover = false;
       const armoredGuard = !isDead && enemy.armor > 0;
 
       let juiceState = sim.spitterJuiceStates.get(enemy.id);
@@ -536,8 +519,7 @@ export function stepEnemyAnimationSamples(
       const isDead = enemy.hp <= 0;
       if (isDead && (!ea || !ea.dead || ea.koProgress >= 1)) continue;
       const activeIntent = enemy.intentCycle[enemy.currentIntentIndex];
-      const isAwakeAndUnstaggered =
-        !isDead && !enemy.staggered && !(enemy.sleepCounter && enemy.sleepCounter > 0);
+      const isAwakeAndUnstaggered = !isDead && !enemy.staggered;
       const armorPrimed = isAwakeAndUnstaggered && activeIntent?.kind === 'armor';
       const heavyPrimed = isAwakeAndUnstaggered && activeIntent?.kind === 'heavy';
       const pauseRecover = isAwakeAndUnstaggered && activeIntent?.kind === 'pause';
@@ -582,7 +564,7 @@ export function stepEnemyAnimationSamples(
           guardHover,
           staggerHover,
           staggeredStatus: Boolean(enemy.staggered),
-          weaponBroken: Boolean(enemy.weaponBroken),
+          weaponBroken: false,
           instanceIndex: idx,
         },
       );
@@ -694,7 +676,7 @@ export function stepEnemyAnimationSamples(
             spriteX,
             enemyGroundY - size * 0.46,
             enemyGroundY + 2,
-            enemy.weaponBroken ? 18 : 11,
+            11,
             'chitin',
             -juiceFacing,
           );
@@ -1034,7 +1016,7 @@ export function stepEnemyAnimationSamples(
       const isDead = enemy.hp <= 0;
       if (isDead && (!ea || !ea.dead || ea.koProgress >= 1)) continue;
       const activeIntent = enemy.intentCycle[enemy.currentIntentIndex];
-      const isAwake = !isDead && !enemy.staggered && !(enemy.sleepCounter && enemy.sleepCounter > 0);
+      const isAwake = !isDead && !enemy.staggered;
       const isCloaked = !isDead && (enemy.cloakedTurns ?? 0) > 0;
       const isPreparePrimed = isAwake && activeIntent?.kind === 'charge';
       const isPiercePrimed =
@@ -1293,7 +1275,6 @@ export function stepEnemyAnimationSamples(
       const heavyOrAcidPrimed =
         !isDead &&
         !enemy.staggered &&
-        !(enemy.sleepCounter && enemy.sleepCounter > 0) &&
         (activeIntent?.kind === 'heavy' ||
           activeIntent?.kind === 'acid' ||
           activeIntent?.kind === 'charge');

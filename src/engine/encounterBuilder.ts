@@ -9,7 +9,11 @@ import {
   isScalableDamageIntentKind,
   scaleEnemyIntentCycleForTier,
 } from './difficulty';
-import { MAX_ACTIVE_BRIDGE_ENEMIES, getEnemySlotSpan } from './directorBridgeIntents';
+import {
+  MAX_ACTIVE_BRIDGE_ENEMIES,
+  getEnemySlotSpan,
+  getOccupiedBridgeSlotCount,
+} from './directorBridgeIntents';
 import {
   ARCHETYPE_THREAT_RATING,
   MULTI_ENEMY_TAX,
@@ -24,6 +28,7 @@ import type {
   EnemyUnit,
   MapNodeType,
   NodeModifier,
+  VillainRouteId,
 } from './types';
 
 function mulberry32(seed: number): () => number {
@@ -150,16 +155,6 @@ export function createMercyDroneUnit(idSuffix: string): EnemyUnit {
   };
 }
 
-export function createSleepwalkerUnit(
-  idSuffix: string,
-  hpBonus = 0,
-  sleepCounter = 2,
-): EnemyUnit {
-  const unit = createEnemyFromArchetype('brute', idSuffix, hpBonus, 1);
-  unit.sleepCounter = sleepCounter;
-  return unit;
-}
-
 function createEnemyFromArchetype(
   archetype: EnemyArchetype,
   idSuffix: string,
@@ -174,12 +169,16 @@ function createEnemyFromArchetype(
     hp: tpl.maxHp + hpBonus,
     maxHp: tpl.maxHp + hpBonus,
     armor: tpl.startingArmor,
+    shield: tpl.startingShield ?? 0,
+    recurringShield: tpl.recurringShield,
     shieldPips: tpl.startingShieldPips,
     maxShieldPips: tpl.startingShieldPips,
     passive: tpl.passive,
     roleColor: tpl.roleColor,
     phaseGatePct: tpl.phaseGatePct,
     phaseGateTriggered: tpl.phaseGatePct ? false : undefined,
+    venusForm: archetype === 'venus_99' ? 1 : undefined,
+    bossPhase: archetype === 'lucian_boss' ? 1 : undefined,
     intentCycle: tpl.intentCycle.map((intent) => ({ ...intent })),
     currentIntentIndex: ((initialIntentIndex % cycleLen) + cycleLen) % cycleLen,
   };
@@ -199,18 +198,22 @@ export function buildEncounterSpec(
   lane = 0,
   difficultyTier: DifficultyTier = 3,
   isBreather = false,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): EncounterUnitSpec[] {
   const diff = getDifficultyProfile(difficultyTier);
   const mode = diff.boardComplexity;
+  const isLucian = villainRoute === 'lucian_kestrel';
 
   if (nodeType === 'BOSS') {
+    const bossArch: EnemyArchetype = isLucian ? 'lucian_boss' : 'boss';
+    const escortArch: EnemyArchetype = isLucian ? 'wirehead' : 'larva';
     if (mode === 'grandmaster') {
       return [
-        { archetype: 'boss', idSuffix: 'boss_1', hpBonus: 0 },
-        { archetype: 'larva', idSuffix: 'boss_escort_1', hpBonus: 0, initialIntentIndex: 0 },
+        { archetype: bossArch, idSuffix: 'boss_1', hpBonus: 0 },
+        { archetype: escortArch, idSuffix: 'boss_escort_1', hpBonus: 0, initialIntentIndex: 0 },
       ];
     }
-    return [{ archetype: 'boss', idSuffix: 'boss_1', hpBonus: 0 }];
+    return [{ archetype: bossArch, idSuffix: 'boss_1', hpBonus: 0 }];
   }
   if (
     nodeType === 'CYBER_CLINIC' ||
@@ -220,24 +223,33 @@ export function buildEncounterSpec(
   ) {
     return [];
   }
-  // Stage 01 (Layer 0): Turn-1 Breathing Room (front Spore Mite attacks; Stalker opens on Pause)
+  // Stage 01 (Layer 0): Turn-1 Breathing Room
   if (layer === 0) {
+    if (isLucian) {
+      return [
+        { archetype: 'wirehead', idSuffix: 'l0_1', hpBonus: 0, initialIntentIndex: 0 },
+        { archetype: 'headspace', idSuffix: 'l0_2', hpBonus: 0, initialIntentIndex: 0 },
+      ];
+    }
     return [
       { archetype: 'larva', idSuffix: 'l0_1', hpBonus: 0, initialIntentIndex: 0 },
       { archetype: 'stalker', idSuffix: 'l0_2', hpBonus: 0, initialIntentIndex: 0 },
     ];
   }
 
-  const budget = getEncounterBudgetForNode(nodeType, layer, difficultyTier, isBreather);
+  const budget = getEncounterBudgetForNode(nodeType, layer, difficultyTier, isBreather, villainRoute);
   const rng = mulberry32(seed + layer * 97 + lane * 31 + difficultyTier * 13);
-  const selected: Exclude<EnemyArchetype, 'boss'>[] = [];
-  const counts: Partial<Record<Exclude<EnemyArchetype, 'boss'>, number>> = {};
+  const selected: Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>[] = [];
+  const counts: Partial<Record<Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>, number>> = {};
   let usedSlots = 0;
 
-  if (nodeType === 'ELITE' && budget.allowedArchetypes.includes('brute')) {
-    selected.push('brute');
-    counts.brute = 1;
-    usedSlots += getEnemySlotSpan('brute');
+  if (nodeType === 'ELITE') {
+    const anchor = isLucian ? 'chad_frame' : 'brute';
+    if (budget.allowedArchetypes.includes(anchor)) {
+      selected.push(anchor);
+      counts[anchor] = 1;
+      usedSlots += getEnemySlotSpan(anchor);
+    }
   }
 
   for (let step = 0; step < 12 && selected.length < budget.maxUnits; step++) {
@@ -248,7 +260,13 @@ export function buildEncounterSpec(
 
     const candidates = budget.allowedArchetypes.filter((arch) => {
       const archMaxCopies =
-        layer < 8 && (arch === 'stalker' || arch === 'spitter' || arch === 'mutdog' || arch === 'feral_nurse')
+        layer < 8 &&
+        (arch === 'stalker' ||
+          arch === 'spitter' ||
+          arch === 'mutdog' ||
+          arch === 'feral_nurse' ||
+          arch === 'venus_99' ||
+          arch === 'cranium_bot')
           ? 1
           : budget.maxCopiesPerArchetype;
       if ((counts[arch] ?? 0) >= archMaxCopies) return false;
@@ -267,7 +285,11 @@ export function buildEncounterSpec(
   }
 
   if (selected.length === 0) {
-    selected.push('larva', 'stinger');
+    if (isLucian) {
+      selected.push('wirehead', 'headspace');
+    } else {
+      selected.push('larva', 'stinger');
+    }
   }
 
   return selected.map((archetype, idx) => ({
@@ -286,8 +308,17 @@ export function buildEnemiesForNode(
   modifier?: NodeModifier,
   difficultyTier: DifficultyTier = 3,
   isBreather = false,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): EnemyUnit[] {
-  return buildEncounterSpec(nodeType, layer, seed, lane, difficultyTier, isBreather).map((spec) => {
+  const units = buildEncounterSpec(
+    nodeType,
+    layer,
+    seed,
+    lane,
+    difficultyTier,
+    isBreather,
+    villainRoute,
+  ).map((spec) => {
     const isOvercharged = modifier === 'overcharged_hazard';
     const tpl = ENEMY_TEMPLATES[spec.archetype];
     const scaledHp = computeSmartScaledEnemyHp(
@@ -316,6 +347,53 @@ export function buildEnemiesForNode(
     }
     return baseUnit;
   });
+
+  if (units.length === 0 || layer === 0 || isBreather) {
+    return units;
+  }
+
+  const rng = mulberry32(seed + layer * 151 + lane * 43 + 7);
+  let usedSlots = getOccupiedBridgeSlotCount(units);
+  const tag = `l${layer}_${lane}`;
+
+  if (
+    nodeType === 'COMBAT' &&
+    (modifier === 'golden_bounty' || modifier === 'double_credits') &&
+    usedSlots < MAX_ACTIVE_BRIDGE_ENEMIES
+  ) {
+    units.push(createLootRunnerUnit(tag));
+    usedSlots++;
+  } else if (
+    nodeType === 'COMBAT' &&
+    layer >= 2 &&
+    layer <= 8 &&
+    usedSlots < MAX_ACTIVE_BRIDGE_ENEMIES &&
+    rng() < 0.25
+  ) {
+    units.push(createMercyDroneUnit(tag));
+    usedSlots++;
+  }
+
+  if (
+    nodeType === 'COMBAT' &&
+    layer >= 3 &&
+    usedSlots < MAX_ACTIVE_BRIDGE_ENEMIES &&
+    rng() < 0.35
+  ) {
+    units.push(createPropUnit('plasma_barrel', tag));
+    usedSlots++;
+  }
+
+  if (
+    nodeType === 'ELITE' &&
+    layer >= 6 &&
+    usedSlots < MAX_ACTIVE_BRIDGE_ENEMIES &&
+    rng() < 0.35
+  ) {
+    units.unshift(createPropUnit('decoy_totem', tag));
+  }
+
+  return units;
 }
 
 export function pickSkillChipChoices(

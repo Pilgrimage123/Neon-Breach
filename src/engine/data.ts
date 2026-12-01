@@ -10,6 +10,13 @@ import type {
   TileSpec,
 } from './types';
 
+export const HERO_IDS = ['kira', 'auraline', 'zuri', 'bozena', 'leopold'] as const satisfies readonly CharacterId[];
+
+/** Runtime type guard for persisted or external Hero identifiers. */
+export function isCharacterId(value: unknown): value is CharacterId {
+  return typeof value === 'string' && (HERO_IDS as readonly string[]).includes(value);
+}
+
 export const BOARD_CAPACITY = 6;
 export const MAX_UPCHARGE_BOARD_CAPACITY = 9;
 export const MAX_IMPLANTS = 4;
@@ -588,12 +595,35 @@ export interface EnemyTemplate {
   archetype: EnemyArchetype;
   maxHp: number;
   startingArmor: number;
+  startingShield?: number;
+  recurringShield?: number;
   startingShieldPips: number;
   passive: EnemyPassiveKind;
   roleColor: EnemyRoleColor;
   phaseGatePct?: number;
   intentCycle: EnemyIntent[];
 }
+
+export function getVenusIntentCycle(form: 1 | 2 | 3): EnemyIntent[] {
+  if (form === 2) {
+    return [{ kind: 'attack', value: 5 }];
+  }
+  if (form === 3) {
+    return [{ kind: 'attack', value: 4 }];
+  }
+  return [
+    { kind: 'attack', value: 6, pierceShield: true },
+    { kind: 'pause', value: 0 },
+  ];
+}
+
+export const LUCIAN_PHASE_2_INTENT_CYCLE: EnemyIntent[] = [
+  { kind: 'attack', value: 10, pierceShield: true, jamTile: true },
+  { kind: 'charge', value: 14, secondaryValue: 1 },
+  { kind: 'armor', value: 6, secondaryValue: 14 },
+  { kind: 'heavy', value: 11, overwhelmMultiplier: 2 },
+  { kind: 'pause', value: 0 },
+];
 
 export const ENEMY_TEMPLATES: Record<EnemyArchetype, EnemyTemplate> = {
   larva: {
@@ -713,6 +743,95 @@ export const ENEMY_TEMPLATES: Record<EnemyArchetype, EnemyTemplate> = {
       { kind: 'attack', value: 12 },
       { kind: 'acid', value: 8, secondaryValue: 2, topDeckBlight: true },
       { kind: 'heavy', value: 16 },
+    ],
+  },
+  wirehead: {
+    archetype: 'wirehead',
+    maxHp: 12,
+    startingArmor: 0,
+    startingShieldPips: 0,
+    passive: 'none',
+    roleColor: 'lime',
+    intentCycle: [
+      { kind: 'pause', value: 0 },
+      { kind: 'attack', value: 4 },
+      { kind: 'bolster', value: 3 },
+    ],
+  },
+  headspace: {
+    archetype: 'headspace',
+    maxHp: 15,
+    startingArmor: 0,
+    startingShieldPips: 0,
+    passive: 'none',
+    roleColor: 'blue',
+    intentCycle: [
+      { kind: 'pause', value: 0 },
+      { kind: 'leech', value: 4, secondaryValue: 4 },
+      {
+        kind: 'attack',
+        value: 5,
+        pierceShield: true,
+        condition: 'if_no_shield',
+        conditionBonus: 3,
+      },
+    ],
+  },
+  venus_99: {
+    archetype: 'venus_99',
+    maxHp: 24,
+    startingArmor: 0,
+    startingShieldPips: 1,
+    passive: 'none',
+    roleColor: 'crimson',
+    intentCycle: getVenusIntentCycle(1),
+  },
+  cranium_bot: {
+    archetype: 'cranium_bot',
+    maxHp: 22,
+    startingArmor: 0,
+    startingShield: 10,
+    recurringShield: 10,
+    startingShieldPips: 0,
+    passive: 'none',
+    roleColor: 'violet',
+    intentCycle: [
+      { kind: 'attack', value: 6 },
+      { kind: 'heavy', value: 7, overwhelmMultiplier: 2 },
+    ],
+  },
+  chad_frame: {
+    archetype: 'chad_frame',
+    maxHp: 38,
+    startingArmor: 6,
+    startingShieldPips: 1,
+    passive: 'none',
+    roleColor: 'gold',
+    intentCycle: [
+      { kind: 'armor', value: 6 },
+      { kind: 'heavy', value: 7, overwhelmMultiplier: 2 },
+      { kind: 'pause', value: 0 },
+    ],
+  },
+  lucian_boss: {
+    archetype: 'lucian_boss',
+    maxHp: 108,
+    startingArmor: 6,
+    startingShieldPips: 1,
+    passive: 'phase_gate',
+    roleColor: 'apex',
+    phaseGatePct: 50,
+    intentCycle: [
+      {
+        kind: 'attack',
+        value: 9,
+        pierceShield: true,
+        condition: 'if_play_attack',
+        conditionBonus: 4,
+      },
+      { kind: 'armor', value: 8, secondaryValue: 6 },
+      { kind: 'charge', value: 10, secondaryValue: 1, overwhelmMultiplier: 2 },
+      { kind: 'heavy', value: 10, overwhelmMultiplier: 2 },
     ],
   },
 };

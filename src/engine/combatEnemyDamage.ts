@@ -1,4 +1,5 @@
 import type { AnimationCue, EnemyUnit } from './types';
+import { LUCIAN_PHASE_2_INTENT_CYCLE, getVenusIntentCycle } from './data';
 import {
   PHASE_GATE_ARMOR_BONUS,
   PLASMA_BARREL_BURST_DAMAGE,
@@ -44,13 +45,32 @@ export function applyDamageToEnemy(
     };
   }
 
+  const shieldBefore = enemy.shield ?? 0;
+  const shieldAbsorbed = shieldBefore > 0 ? Math.min(shieldBefore, damage) : 0;
+  const nextShield = shieldBefore - shieldAbsorbed;
+  const remainingAfterShield = damage - shieldAbsorbed;
+
+  if (remainingAfterShield <= 0) {
+    return {
+      enemy: {
+        ...enemy,
+        shield: nextShield,
+      },
+      hpDamageDealt: 0,
+      effectiveDamageDealt: shieldAbsorbed,
+      defeated: false,
+      pipCracked: false,
+      phaseGateHit: false,
+    };
+  }
+
   const armorBefore = enemy.armor;
   let nextArmor = breakArmorFirst ? 0 : enemy.armor;
   let nextHp = enemy.hp;
 
   const effectivePierceRatio = breakArmorFirst ? 0 : Math.max(0.1, pierceRatio);
-  const piercingDmg = Math.floor(damage * effectivePierceRatio);
-  const regularDmg = damage - piercingDmg;
+  const piercingDmg = Math.floor(remainingAfterShield * effectivePierceRatio);
+  const regularDmg = remainingAfterShield - piercingDmg;
 
   const absorbed = Math.min(nextArmor, regularDmg);
   nextArmor -= absorbed;
@@ -74,16 +94,42 @@ export function applyDamageToEnemy(
     }
   }
 
+  let nextVenusForm = enemy.venusForm;
+  let nextBossPhase = enemy.bossPhase;
+  let nextIntentCycle = enemy.intentCycle;
+  let nextIntentIndex = enemy.currentIntentIndex;
+
+  if (enemy.archetype === 'venus_99' && nextHp > 0) {
+    const hpRatio = nextHp / Math.max(1, enemy.maxHp);
+    const computedForm: 1 | 2 | 3 = hpRatio > 2 / 3 ? 1 : hpRatio > 1 / 3 ? 2 : 3;
+    if (computedForm > (enemy.venusForm ?? 1)) {
+      nextVenusForm = computedForm;
+      nextIntentCycle = getVenusIntentCycle(computedForm);
+      nextIntentIndex = 0;
+    }
+  }
+
+  if (phaseGateHit && enemy.archetype === 'lucian_boss') {
+    nextBossPhase = 2;
+    nextIntentCycle = LUCIAN_PHASE_2_INTENT_CYCLE.map((intent) => ({ ...intent }));
+    nextIntentIndex = 0;
+  }
+
   const armorRemoved = breakArmorFirst ? armorBefore : absorbed;
-  const effectiveDamageDealt = armorRemoved + totalHpLoss;
+  const effectiveDamageDealt = shieldAbsorbed + armorRemoved + totalHpLoss;
 
   return {
     enemy: {
       ...enemy,
+      shield: nextShield,
       armor: nextArmor,
       hp: nextHp,
       shieldPips: nextShieldPips,
       phaseGateTriggered: nextPhaseGateTriggered,
+      ...(nextVenusForm !== undefined ? { venusForm: nextVenusForm } : {}),
+      ...(nextBossPhase !== undefined ? { bossPhase: nextBossPhase } : {}),
+      intentCycle: nextIntentCycle,
+      currentIntentIndex: nextIntentIndex,
     },
     hpDamageDealt: totalHpLoss,
     effectiveDamageDealt,
@@ -194,6 +240,97 @@ export function evaluateReactiveEnemyShifts(
       ...after,
       turnDamageTaken: nextTurnDmg,
     };
+
+    if (
+      after.archetype === 'cranium_bot' &&
+      before &&
+      before.hp - after.hp > 0
+    ) {
+      const newlyProne = !nextEnemy.isProne;
+      nextEnemy = {
+        ...nextEnemy,
+        staggered: true,
+        isProne: true,
+      };
+      if (newlyProne) {
+        cues?.push({
+          id: `cue_${turn}_prone_${nextEnemy.id}`,
+          kind: 'enemy_stagger',
+          targetId: nextEnemy.id,
+          value: before.hp - after.hp,
+          textLabel: 'PRONE · GETTING UP!',
+        });
+      }
+    }
+
+    if (
+      after.archetype === 'venus_99' &&
+      before &&
+      (after.venusForm ?? 1) > (before.venusForm ?? 1)
+    ) {
+      cues?.push({
+        id: `cue_${turn}_venus_form_${nextEnemy.id}`,
+        kind: 'enemy_phase_gate',
+        targetId: nextEnemy.id,
+        value: after.venusForm ?? 2,
+        textLabel: after.venusForm === 2 ? 'TORSO & LEGS!' : 'ONLY THE LEGS!',
+      });
+    }
+
+    if (
+      after.archetype === 'lucian_boss' &&
+      before &&
+      after.bossPhase === 2 &&
+      before.bossPhase !== 2
+    ) {
+      cues?.push({
+        id: `cue_${turn}_lucian_phase2_${nextEnemy.id}`,
+        kind: 'enemy_phase_gate',
+        targetId: nextEnemy.id,
+        value: 2,
+        textLabel: 'OUROBOROS BRAIN RISES!',
+      });
+    }
+
+    if (
+      after.archetype === 'chad_frame' &&
+      before &&
+      before.hp - after.hp > 0
+    ) {
+      const nextBonus = Math.min(6, (nextEnemy.enrageAtkBonus ?? 0) + 2);
+      if (nextBonus > (nextEnemy.enrageAtkBonus ?? 0)) {
+        nextEnemy = {
+          ...nextEnemy,
+          enrageAtkBonus: nextBonus,
+        };
+        cues?.push({
+          id: `cue_${turn}_chad_overclock_${nextEnemy.id}`,
+          kind: 'enemy_charge',
+          targetId: nextEnemy.id,
+          value: nextBonus,
+          textLabel: 'OVERCLOCK +2 ATK!',
+        });
+      }
+    }
+
+    if (
+      after.archetype === 'mutdog' &&
+      before &&
+      after.hp < after.maxHp * 0.5 &&
+      (nextEnemy.enrageAtkBonus ?? 0) < 3
+    ) {
+      nextEnemy = {
+        ...nextEnemy,
+        enrageAtkBonus: Math.max(nextEnemy.enrageAtkBonus ?? 0, 3),
+      };
+      cues?.push({
+        id: `cue_${turn}_mutdog_frenzy_${nextEnemy.id}`,
+        kind: 'enemy_charge',
+        targetId: nextEnemy.id,
+        value: 3,
+        textLabel: 'BLOOD FRENZY +3 ATK!',
+      });
+    }
 
     if (
       intent &&

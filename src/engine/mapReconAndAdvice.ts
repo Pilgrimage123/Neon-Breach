@@ -16,6 +16,7 @@ import type {
   EnemyPassiveKind,
   MapNode,
   RunState,
+  VillainRouteId,
 } from './types';
 
 export function getNodeEncounterIntel(
@@ -23,6 +24,7 @@ export function getNodeEncounterIntel(
   seed: number,
   lang: Language = 'en',
   difficultyTier: DifficultyTier = 3,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): NodeEncounterIntel {
   const isCs = lang === 'cs';
   const laneSuffix =
@@ -94,6 +96,7 @@ export function getNodeEncounterIntel(
     node.modifier,
     difficultyTier,
     Boolean(node.isBreatherNode),
+    villainRoute,
   );
   const passivesSet = new Set<EnemyPassiveKind>();
 
@@ -220,6 +223,7 @@ export function getReconPreviewForNode(
     node.modifier,
     run.difficultyTier ?? 3,
     Boolean(node.isBreatherNode),
+    run.villainRoute ?? 'dr_lindqvist',
   );
   return {
     kind: 'combat',

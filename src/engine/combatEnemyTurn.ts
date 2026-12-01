@@ -43,7 +43,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
   let nextBoard = combat.board.map((t) => ({ ...t }));
   const nextDrawPile = combat.drawPile.map((t) => ({ ...t }));
   const nextDiscardPile = combat.discardPile.map((t) => ({ ...t }));
-  let nextTugOfWarMeter = combat.tugOfWarMeter;
   let nextCradleObjective = combat.cradleObjective ? { ...combat.cradleObjective } : undefined;
   let nextBlitzCooldown = combat.blitzReflexCooldown ?? 0;
   let nextEvasiveDodgeTriggered = combat.evasiveDodgeTriggeredThisRound ?? false;
@@ -52,19 +51,25 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
 
   const { intent, safeIndex } = getSafeEnemyIntent(enemy);
   const cycleLen = Math.max(1, enemy.intentCycle.length);
-  const isSleeping = enemy.sleepCounter !== undefined && enemy.sleepCounter > 0;
   const isPassiveProp = enemy.propKind === 'plasma_barrel' || enemy.propKind === 'bio_husk';
-  const nextIndexOnStagger =
-    intent?.kind === 'charge' ? 0 : (safeIndex + 1) % cycleLen;
+  const isLucianRecompileStagger =
+    enemy.archetype === 'lucian_boss' && enemy.staggered && intent?.kind === 'charge';
+  const nextIndexOnStagger = isLucianRecompileStagger
+    ? (safeIndex + 2) % cycleLen
+    : intent?.kind === 'charge'
+      ? 0
+      : (safeIndex + 1) % cycleLen;
   const updatedEnemy: EnemyUnit = {
     ...enemy,
+    shield: 0,
     currentIntentIndex:
-      isSleeping || isPassiveProp || !intent
+      isPassiveProp || !intent
         ? safeIndex
         : enemy.staggered
           ? nextIndexOnStagger
           : (safeIndex + 1) % cycleLen,
     staggered: false,
+    isProne: false,
     cloakedTurns: Math.max(0, (enemy.cloakedTurns ?? 0) - 1),
     turnDamageTaken: 0,
   };
@@ -72,15 +77,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
   let reflectedDamage = 0;
   let bolsterAllAmount = 0;
 
-  if (isSleeping) {
-    cues.push({
-      id: `cue_e_${combat.turn}_${enemy.id}_sleeping`,
-      kind: 'enemy_stagger',
-      targetId: enemy.id,
-      value: 0,
-      textLabel: `SLEEPING (${enemy.sleepCounter})`,
-    });
-  } else if (isPassiveProp || !intent) {
+  if (isPassiveProp || !intent) {
     // Passive battlefield props or empty-intent units do not act
   } else if (enemy.staggered) {
     cues.push({
@@ -88,12 +85,14 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       kind: 'enemy_stagger',
       targetId: enemy.id,
       value: 0,
-      textLabel: 'STAGGERED · 0 DMG',
+      textLabel: enemy.isProne
+        ? 'GETTING UP · 0 DMG'
+        : isLucianRecompileStagger
+          ? 'RECOMPILE INTERRUPTED!'
+          : 'STAGGERED · 0 DMG',
     });
   } else if (intent.kind === 'armor') {
-    const armorGain = getEffectiveEnemyIntentValue(enemy, intent, {
-      battlefieldRule: combat.battlefieldRule,
-    });
+    const armorGain = getEffectiveEnemyIntentValue(enemy, intent);
     updatedEnemy.armor += armorGain;
     const secondaryHealRaw = intent.secondaryValue ?? 0;
     const healGain =
@@ -111,9 +110,7 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       ...(healGain > 0 ? { secondaryHeal: healGain } : {}),
     });
   } else if (intent.kind === 'bolster') {
-    bolsterAllAmount = getEffectiveEnemyIntentValue(enemy, intent, {
-      battlefieldRule: combat.battlefieldRule,
-    });
+    bolsterAllAmount = getEffectiveEnemyIntentValue(enemy, intent);
     cues.push({
       id: `cue_e_${combat.turn}_${enemy.id}_bolster`,
       kind: 'enemy_bolster',
@@ -145,7 +142,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
     const incoming = getEffectiveEnemyIntentValue(enemy, intent, {
       shieldAfterPlayer: nextHero.shield,
       colorPlayed: combat.lastColorPlayed ?? null,
-      battlefieldRule: combat.battlefieldRule,
     });
     const abs = absorbHeroDamage(nextHero.shield, nextHero.armor ?? 0, incoming, {
       pierceShield: intent.pierceShield,
@@ -176,10 +172,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       );
     }
 
-    if (hpDamage > 0 && nextTugOfWarMeter !== undefined) {
-      nextTugOfWarMeter = Math.max(0, nextTugOfWarMeter - hpDamage * 3);
-    }
-
     if (hpDamage > 0 && nextCradleObjective && nextCradleObjective.hp > 0) {
       const cradleLoss = Math.min(4, Math.ceil(hpDamage * 0.5));
       nextCradleObjective.hp = Math.max(0, nextCradleObjective.hp - cradleLoss);
@@ -190,9 +182,16 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       const riposteRes = applyDamageToEnemy(updatedEnemy, riposteDmg, 1.0, false);
       reflectedDamage += riposteRes.effectiveDamageDealt;
       updatedEnemy.hp = riposteRes.enemy.hp;
+      updatedEnemy.shield = riposteRes.enemy.shield;
       updatedEnemy.armor = riposteRes.enemy.armor;
       updatedEnemy.shieldPips = riposteRes.enemy.shieldPips;
       updatedEnemy.phaseGateTriggered = riposteRes.enemy.phaseGateTriggered;
+      updatedEnemy.venusForm = riposteRes.enemy.venusForm;
+      updatedEnemy.bossPhase = riposteRes.enemy.bossPhase;
+      updatedEnemy.intentCycle = riposteRes.enemy.intentCycle;
+      if ((riposteRes.enemy.venusForm ?? 1) > (enemy.venusForm ?? 1) || riposteRes.phaseGateHit) {
+        updatedEnemy.currentIntentIndex = riposteRes.enemy.currentIntentIndex;
+      }
       cues.push({
         id: `cue_e_${combat.turn}_${enemy.id}_riposte`,
         kind: 'hero_slash',
@@ -223,9 +222,16 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       const refRes = applyDamageToEnemy(updatedEnemy, 3, 0, false);
       reflectedDamage += refRes.effectiveDamageDealt;
       updatedEnemy.hp = refRes.enemy.hp;
+      updatedEnemy.shield = refRes.enemy.shield;
       updatedEnemy.armor = refRes.enemy.armor;
       updatedEnemy.shieldPips = refRes.enemy.shieldPips;
       updatedEnemy.phaseGateTriggered = refRes.enemy.phaseGateTriggered;
+      updatedEnemy.venusForm = refRes.enemy.venusForm;
+      updatedEnemy.bossPhase = refRes.enemy.bossPhase;
+      updatedEnemy.intentCycle = refRes.enemy.intentCycle;
+      if ((refRes.enemy.venusForm ?? 1) > (enemy.venusForm ?? 1) || refRes.phaseGateHit) {
+        updatedEnemy.currentIntentIndex = refRes.enemy.currentIntentIndex;
+      }
       if (refRes.phaseGateHit) {
         cues.push({
           id: `cue_e_${combat.turn}_${enemy.id}_refphase`,
@@ -295,22 +301,20 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
         textLabel: jammedTile ? 'TILE JAMMED' : undefined,
       });
     } else {
-      if (intent.corrodeAmount && intent.corrodeAmount > 0) {
-        nextHero.corrode += intent.corrodeAmount;
-      }
-      const gainedArmorOnHit =
-        intent.armorOnHit && intent.armorOnHit > 0 && hpDamage > 0 && updatedEnemy.hp > 0
-          ? intent.armorOnHit
-          : 0;
-      if (gainedArmorOnHit > 0) {
-        updatedEnemy.armor += gainedArmorOnHit;
-      }
       let leechHealAmt = 0;
       if (intent.kind === 'leech' && hpDamage > 0 && updatedEnemy.hp > 0) {
         const healAmt = intent.secondaryValue ?? 4;
         const prevHp = updatedEnemy.hp;
         updatedEnemy.hp = Math.min(updatedEnemy.maxHp, updatedEnemy.hp + healAmt);
         leechHealAmt = updatedEnemy.hp - prevHp;
+      }
+      let jammedBySynapse = false;
+      if (intent.jamTile && hpDamage > 0) {
+        const jamIdx = nextBoard.findIndex((t) => !t.isJammed);
+        if (jamIdx !== -1) {
+          nextBoard[jamIdx] = { ...nextBoard[jamIdx], isJammed: true };
+          jammedBySynapse = true;
+        }
       }
       cues.push({
         id: `cue_e_${combat.turn}_${enemy.id}_atk`,
@@ -325,9 +329,18 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
         heavySmash: intent.kind === 'heavy',
         leechStrike: intent.kind === 'leech',
         ...(leechHealAmt > 0 ? { secondaryHeal: leechHealAmt } : {}),
-        textLabel: gainedArmorOnHit > 0 ? `+${gainedArmorOnHit} ARM` : undefined,
+        textLabel: jammedBySynapse ? 'SYNAPSE JAM' : undefined,
       });
     }
+  }
+
+  if (
+    !isPassiveProp &&
+    !enemy.staggered &&
+    updatedEnemy.hp > 0 &&
+    (updatedEnemy.recurringShield ?? 0) > 0
+  ) {
+    updatedEnemy.shield = updatedEnemy.recurringShield;
   }
 
   let nextEnemies = combat.enemies.map((e, idx) => {
@@ -373,7 +386,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
         enemies: nextEnemies,
         lastCues: cues,
         totalDamageDealt,
-        tugOfWarMeter: nextTugOfWarMeter,
         cradleObjective: nextCradleObjective,
         leashTension: nextLeashTension,
       },
@@ -404,7 +416,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       mercyBonusAwarded: mercy.mercyBonusAwarded,
       lootBountyAwarded: (combat.lootBountyAwarded ?? 0) + lootBountyEarnedNow,
       director: directorReflectUpdate.director,
-      tugOfWarMeter: nextTugOfWarMeter,
       cradleObjective: nextCradleObjective,
     };
     const transition = finalizeCombatVictory(run, victoryCombat, nextHero);
@@ -436,7 +447,6 @@ export function executeSingleEnemyAction(run: RunState, enemyIndex: number): Run
       rewardCredits: combat.rewardCredits + lootBountyEarnedNow,
       lootBountyAwarded: (combat.lootBountyAwarded ?? 0) + lootBountyEarnedNow,
       director: directorReflectUpdate.director,
-      tugOfWarMeter: nextTugOfWarMeter,
       cradleObjective: nextCradleObjective,
       blitzReflexCooldown: nextBlitzCooldown,
       evasiveDodgeTriggeredThisRound: nextEvasiveDodgeTriggered,

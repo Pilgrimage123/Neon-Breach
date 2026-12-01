@@ -53,9 +53,9 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
         },
         {
           name: 'Evasive Dodge',
-          badge: 'Full Shield Block → -1 CD',
+          badge: 'Full Shield Block → -1 CD (1×/Turn)',
           description:
-            'Completely blocking an incoming Mutant attack with Shield (0 HP damage taken) triggers an acrobatic vault dodge that reduces Blitz Reflex cooldown by -1 Turn.',
+            'Completely blocking an incoming Mutant attack with Shield (0 HP damage taken) triggers an acrobatic vault dodge that reduces Blitz Reflex cooldown by -1 Turn (at most once per Turn).',
         },
         {
           name: 'Held Tile Momentum',
@@ -199,7 +199,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
           name: 'Touché (Telegraph Punish)',
           badge: 'Attack vs Offensive Intent → +5 DMG · +4 Stagger',
           description:
-            'Committing an Attack Turn against a frontline Mutant telegraphing Attack, Heavy, or Charge strikes straight into its opening for +5 bonus precision DMG and +4 extra stagger pressure toward Broken Stance.',
+            'Committing an Attack Turn against a frontline Mutant telegraphing Attack, Heavy, Charge, Acid, or Leech strikes straight into its opening for +5 bonus precision DMG and +4 extra stagger pressure toward Broken Stance.',
         },
         {
           name: 'En Garde Fencing Arsenal',
@@ -211,7 +211,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Available at 100% Overdrive [Space]. Launching Grand Fleche is a Free Action (0 AP) where Leopold vaults into a zigzagging light-saber blitz across all Mutants and lands En Garde.',
       overdriveBreakdown: [
-        'Deals 15 Armor-piercing DMG across ALL living Mutants.',
+        'Deals 15 Armor-piercing DMG and +4 extra stagger pressure across ALL living Mutants.',
         'Grants +12 Shield immediately to prime Riposte against retaliation.',
         'Does not end your Turn (0 AP), letting you follow straight into a Touché Attack.',
       ],
@@ -315,7 +315,7 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
     tile_pool: {
       term: 'Master Tile Pool & Memory',
       shortTag: 'Pool & Memory',
-      summary: 'Your Hero’s persistent pool of Innate Tiles plus Tiles injected by equipped AI Skill Chips up to her Memory limit.',
+      summary: 'Your Hero’s persistent pool of Innate Tiles plus Tiles injected by equipped AI Skill Chips up to his Memory limit.',
       mechanics:
         'Each AI Skill Chip uses a Memory cost and adds 1–3 Tiles to your Master Tile Pool. You can install, uninstall, or scrap chips outside of combat via Chips & Pool (storing spares in the Chip Vault). During combat, 6 Tiles sit on the Board (expandable up to 9 via UpCharge).',
       tacticalTip:
@@ -481,6 +481,26 @@ export const EN_CODEX_TRANSLATIONS: CodexTranslationPack = {
       tacticalTip:
         'Use Push [R] to bring a charging or attacking Mutant into the front slot so every Attack stack triggers Touché.',
       keywords: ['touche', 'touché', 'leopold', 'stagger', 'duelist'],
+    },
+    lucian_kestrel: {
+      term: 'Lucian Kestrel',
+      shortTag: 'Aevum Spire Boss',
+      summary: 'CEO of Aevum Labs preaching frictionless perfection until his hollow mannequin shatters at 50% HP to reveal The Ouroboros Brain.',
+      mechanics:
+        'Phase 1 alternates Pierce beams, Protocol Booster heals, and ESCAPE VELOCITY! Heavy punches. At 50% HP, the mannequin shatters into The Ouroboros Brain (+8 Armor, +1 Aegis Pip) with Synapse Storm tile jams and Self-Recompile.',
+      tacticalTip:
+        'Hold burst Attack stacks or Overdrive across the 50% Phase Gate so you can Stagger Self-Recompile immediately in Phase 2.',
+      keywords: ['lucian', 'kestrel', 'aevum', 'ouroboros', 'transhuman'],
+    },
+    self_recompile: {
+      term: 'Self-Recompile',
+      shortTag: 'Ouroboros Heal Loop',
+      summary: 'The Ouroboros Brain’s Phase 2 Charge telegraph that restores 14 HP and +6 Armor unless interrupted by Stagger.',
+      mechanics:
+        'Telegraphs as a 1-Turn Charge before healing 14 HP and adding +6 Armor. Dealing 16+ single-Turn damage triggers Broken Stance and skips the heal entirely.',
+      tacticalTip:
+        'Save a 4+ Attack Stack Surge or Overdrive when The Ouroboros Brain begins charging Self-Recompile.',
+      keywords: ['self-recompile', 'recompile', 'ouroboros', 'stagger', 'heal'],
     },
   },
 };

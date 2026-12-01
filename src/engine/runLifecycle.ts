@@ -40,6 +40,7 @@ import type {
   HeroState,
   MapNode,
   RunState,
+  VillainRouteId,
 } from './types';
 
 export function startNodeEncounter(run: RunState, nodeId: string): RunState {
@@ -108,6 +109,8 @@ export function startNodeEncounter(run: RunState, nodeId: string): RunState {
       node,
       run.seed + node.layer * 23 + node.lane * 7,
       workingHero,
+      'en',
+      run.villainRoute ?? 'dr_lindqvist',
     );
     return {
       ...run,
@@ -149,6 +152,16 @@ export function startNodeEncounter(run: RunState, nodeId: string): RunState {
           ownedDefIds,
         );
 
+  const villainRoute = run.villainRoute ?? 'dr_lindqvist';
+  if (
+    villainRoute === 'lucian_kestrel' &&
+    (node.type === 'ELITE' || node.type === 'BOSS')
+  ) {
+    const temptIdx = drawn.board.findIndex((t) => t.type === 'attack' && !t.isDud);
+    if (temptIdx !== -1) {
+      drawn.board[temptIdx] = { ...drawn.board[temptIdx], isTemptation: true };
+    }
+  }
   const enemies = buildEnemiesForNode(
     node.type,
     node.layer,
@@ -157,6 +170,7 @@ export function startNodeEncounter(run: RunState, nodeId: string): RunState {
     node.modifier,
     difficultyTier,
     Boolean(node.isBreatherNode),
+    villainRoute,
   );
 
   const combat: CombatState = {
@@ -173,7 +187,13 @@ export function startNodeEncounter(run: RunState, nodeId: string): RunState {
     totalTilesResolved: 0,
     rewardCredits,
     rewardChipChoices,
-    director: createCombatDirector(node.type, node.layer, workingHero, difficultyTier),
+    director: createCombatDirector(
+      node.type,
+      node.layer,
+      workingHero,
+      difficultyTier,
+      villainRoute,
+    ),
     startingHeroHp: workingHero.hp,
     committedUndosUsed: 0,
     battleResetsUsed: 0,
@@ -444,6 +464,7 @@ export function createInitialRun(
   difficultyTier: DifficultyTier = 3,
   inheritHeirloom = false,
   mapOptions: Omit<SectorMapOptions, 'difficultyTier'> = {},
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): RunState {
   const diff = getDifficultyProfile(difficultyTier);
   const mapNodes = generateSectorMap(seed, { ...mapOptions, difficultyTier });
@@ -502,6 +523,7 @@ export function createInitialRun(
   const baseRun: RunState = {
     runId: `run_${seed}_${Date.now()}`,
     seed,
+    villainRoute,
     difficultyTier,
     runResetsUsed: 0,
     screen: 'combat',

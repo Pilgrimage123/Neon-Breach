@@ -183,16 +183,24 @@ export const GLOSSARY_TERMS: readonly GlossaryTermMeta[] = [
     accent: 'cyan',
     relatedTerms: ['stagger', 'riposte', 'armor_pierce'],
   },
+  {
+    id: 'lucian_kestrel',
+    category: 'status',
+    accent: 'cyan',
+    relatedTerms: ['phase_lock', 'self_recompile', 'shield'],
+  },
+  {
+    id: 'self_recompile',
+    category: 'status',
+    accent: 'gold',
+    relatedTerms: ['stagger', 'thermal_charge', 'lucian_kestrel'],
+  },
 ];
 
 export const PASSIVE_TO_GLOSSARY_TERM: Record<EnemyPassiveKind, GlossaryTermId> = {
   none: 'aegis_pip',
   volatile_burst: 'volatile_burst',
   anchor_aegis: 'aegis_pip',
-  time_bomb: 'thermal_charge',
-  spike_retaliate: 'spike_retaliate',
-  acid_jam: 'jammed_tile',
-  threshold_pip: 'aegis_pip',
   phase_gate: 'phase_lock',
 };
 

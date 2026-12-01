@@ -396,7 +396,7 @@ export function formatEnemyStreamlinedRule(
 } {
   const baseKeywords: CoreMechanicKeywordId[] = [];
   if (enemy.armor > 0) baseKeywords.push('armor');
-  if (enemy.shieldPips > 0 && enemy.passive !== 'anchor_aegis' && enemy.passive !== 'threshold_pip') {
+  if (enemy.shieldPips > 0 && enemy.passive !== 'anchor_aegis') {
     baseKeywords.push('pip');
   }
   const withUnique = (extra: CoreMechanicKeywordId[]): CoreMechanicKeywordId[] =>
@@ -515,45 +515,6 @@ export function formatEnemyStreamlinedRule(
             : `**1 Aegis Pip.** Grants +4 **Armor** all.`,
         counterMath: lang === 'cs' ? `◆ Praskni **Pip**, pak **Přetížení**.` : `◆ Crack **Pip**, then **Surge**.`,
         keywords: withUnique(['pip', 'armor', 'surge']),
-      };
-    case 'time_bomb':
-      return {
-        shortRule:
-          lang === 'cs'
-            ? `**Nabíjí 2 tahy.** 16+ **Omráčení** zruší výboj.`
-            : `**Charge 2 turns.** 16+ **Stagger** cancels blast.`,
-        counterMath: lang === 'cs' ? `⚡ Zasaď 16+ DMG nebo **Prohoď**.` : `⚡ Deal 16+ DMG or **Push**.`,
-        keywords: withUnique(['stagger', 'push']),
-      };
-    case 'spike_retaliate':
-      return {
-        shortRule:
-          lang === 'cs'
-            ? `**Odveta trnů:** 3 DMG, +4 bez **Štítu**.`
-            : `**Spike Retaliation:** 3 DMG, +4 at 0 **Shield**.`,
-        counterMath: lang === 'cs' ? `★ Spusť **Přetížení** 4+ a **Štít**.` : `★ Use **Surge** 4+ and **Shield**.`,
-        keywords: withUnique(['retaliate', 'shield', 'surge']),
-      };
-    case 'acid_jam':
-      return {
-        shortRule:
-          lang === 'cs'
-            ? `**Pustuly:** +2 **Koroze**; **Kyselina** **Blok**, **Struska**, **Kletba**.`
-            : `**Pustules:** +2 **Corrode**; **Acid** **Jams**, **Slag**, **Hex**.`,
-        counterMath:
-          lang === 'cs'
-            ? `★ Spusť **Přetížení** / KO; kryj **Kyselinu** **Štítem**.`
-            : `★ Use **Surge** or KO; **Shield** blocks **Acid**.`,
-        keywords: withUnique(['corrode', 'blight', 'hex', 'surge']),
-      };
-    case 'threshold_pip':
-      return {
-        shortRule:
-          lang === 'cs'
-            ? `**1 Pip**, **Brnění**/+3HP; 16+ **Omráčení** ruší těžký.`
-            : `**1 Pip**, **Armor**/+3HP; 16+ **Stagger** stops Heavy.`,
-        counterMath: lang === 'cs' ? `◆ Praskni **Pip** před **Přetížením**.` : `◆ Crack **Pip** before **Surge**.`,
-        keywords: withUnique(['pip', 'armor', 'stagger']),
       };
     case 'phase_gate':
     default:

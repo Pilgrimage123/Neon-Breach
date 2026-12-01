@@ -294,6 +294,12 @@ export const ARCHETYPE_BIOLOGY_MAP: Record<EnemyArchetype, BloodBiologyId> = {
   feral_nurse: 'chitinous_ichor_magenta',
   brute: 'chitinous_ichor_orange',
   boss: 'chitinous_ichor_apex',
+  wirehead: 'hemocyanin',
+  headspace: 'hemocyanin',
+  venus_99: 'chitinous_ichor_magenta',
+  cranium_bot: 'sulfur_violet',
+  chad_frame: 'chitinous_ichor_orange',
+  lucian_boss: 'chitinous_ichor_apex',
 };
 
 export function getBloodBiologyProfile(owner: BloodOwnerKind): BloodBiologyProfile {

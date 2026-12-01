@@ -101,10 +101,6 @@ test('every EnemyPassiveKind maps to a valid GlossaryTermMeta', () => {
   const passives: EnemyPassiveKind[] = [
     'volatile_burst',
     'anchor_aegis',
-    'time_bomb',
-    'spike_retaliate',
-    'acid_jam',
-    'threshold_pip',
     'phase_gate',
   ];
   for (const p of passives) {

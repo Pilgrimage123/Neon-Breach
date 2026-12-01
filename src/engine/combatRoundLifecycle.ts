@@ -4,7 +4,6 @@ import { createPropUnit } from './encounterBuilder';
 import { rebuildMasterPool } from './poolBuilder';
 import {
   BLIGHT_HOLD_CHIP_DAMAGE,
-  HOT_POTATO_SELF_DAMAGE,
   absorbHeroDamage,
   applyMercyVictoryBonus,
   clearDeadCasterHexes,
@@ -58,37 +57,6 @@ export function advanceRoundAfterEnemies(run: RunState): RunState {
     }
   }
 
-  const lingeringHotPotatoCount = combat.board.filter((t) => Boolean(t.isHotPotato)).length;
-  if (lingeringHotPotatoCount > 0) {
-    const potatoDmg = lingeringHotPotatoCount * HOT_POTATO_SELF_DAMAGE;
-    const absPotato = absorbHeroDamage(nextHero.shield, nextHero.armor ?? 0, potatoDmg);
-    nextHero.shield = absPotato.nextShield;
-    nextHero.armor = absPotato.nextArmor;
-    const blockedPotato = absPotato.blockedByShield + absPotato.blockedByArmor;
-    const hpPotato = absPotato.hpDamage;
-    nextHero.hp = Math.max(0, nextHero.hp - hpPotato);
-    roundEndCues.push({
-      id: `cue_${combat.turn}_hot_potato_boom`,
-      kind: 'tile_blight',
-      value: potatoDmg,
-      blocked: blockedPotato,
-      hpDamage: hpPotato,
-      textLabel: `-${potatoDmg} TIME-BOMB!`,
-    });
-    if (nextHero.hp <= 0) {
-      return {
-        ...run,
-        screen: 'gameover',
-        hero: nextHero,
-        combat: {
-          ...combat,
-          phase: 'DEFEAT',
-          lastCues: roundEndCues,
-        },
-      };
-    }
-  }
-
   const aegisRetained = hasImplant(implants, 'aegis_capacitor')
     ? Math.floor(nextHero.shield * 0.5)
     : 0;
@@ -121,7 +89,6 @@ export function advanceRoundAfterEnemies(run: RunState): RunState {
   const heldBoard = combat.board.map((t) => ({
     ...t,
     isHeldFromPrevTurn: true,
-    isHotPotato: undefined,
   }));
   const drawTarget = BOARD_CAPACITY + Math.max(0, nextHero.pendingUpcharge ?? 0);
   const drawn = drawToSix(

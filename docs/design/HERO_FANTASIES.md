@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Kira (`KIRA-09`) — *Agile Tempo Striker*
+## 1. Kira (`KIRA-09`) — *Plasma Striker*
 * **Core Fantasy:** A high-speed cyber-acrobat who seizes the initiative with chained attack turns, weaves evasive vault dodges out of full-Shield blocks, and builds explosive momentum on held tiles.
 * **Conceptual Pillars:**
   * **Blitz Reflex (Attack Tempo Chain):** Committing to an Attack turn grants an immediate bonus turn on a short cooldown, letting Kira burst a priority target and follow up with a defensive guard or tech setup before Mutants can respond.
@@ -42,7 +42,7 @@
   * **Tight Leash & Leash Tension:** Resolving non-Attack turns (Defense or TECH) and absorbing incoming Mutant strikes behind Shield tighten Božena's **Holo-Leash**, stacking **Leash Tension** as her companion swells with crackling hard-light energy and strains forward.
   * **Unleashed Maul:** Committing an Attack turn slips the leash, consuming all stored **Leash Tension** so **Baron** lunges across the sky-bridge for a multi-hit maul that scales with Tension, cracks Aegis Pips, shreds Armor, and pressures Broken Stance on the frontline Mutant.
   * **External-Tool Pedigree Companion (`Baron`):** A pampered continental lion-cut Standard Poodle wearing an external chrome-and-holo battle harness that projects oversized hard-light exo-jaws, lion-mane armor, and pom-pom boosters without altering his natural canine form.
-  * **Overdrive (`Grand Verdict`):** Božena blows her silver inquisitor whistle and unclips the **Holo-Leash**, unleashing a colossal hard-light Spectral Lion-Poodle stampede across all Mutants with Armor shred and heavy stagger pressure while she projects a defensive Shield and snaps Baron back onto a primed leash.
+  * **Overdrive (`Grand Verdict`):** Božena blows her silver inquisitor whistle and unclips the **Holo-Leash**, unleashing a colossal hard-light Spectral Lion-Poodle stampede across all Mutants with Armor shred while she projects a defensive Shield and snaps Baron back onto a primed leash.
 
 ---
 
@@ -93,3 +93,12 @@
   * **Impulse Buy & Return Policy (VIP Swipe & Stagger Counter):** `TECH` Turns swipe her **Platinum VIP Card** (`+1 Luxury Bag`, `+1 UpCharge`, and Armor-shredding **Haute-Parfum Mist**), while incoming Mutant strikes absorbed by `Shield` trigger **`Return Policy`**—consuming `1 Luxury Bag` to hurl a scuffed designer box back for heavy stagger pressure toward `Broken Stance` and bonus Overdrive.
   * **External Boutique Gear & Arcade Gags:** 100% external luxury tools—armored shopping bags, heart-frame smart-sunglasses, 18cm chrome platform stilettos, and a Platinum VIP Card—with a wobbling heel & popped bubblegum gag on `Hit`, a spiraling *"APPROVED!"* receipt selfie in `TECH`, a **Buried Under Her Own Haul** pile on `Defeat`, and a *"SOLD OUT!"* catwalk pose on `Victory`.
   * **Overdrive (`Black Friday Stampede!`):** Swipes her Platinum VIP Card (*"UNLIMITED CREDIT!"*) to unleash a colossal avalanche of hard-light luxury gift boxes, flying chrome stilettos, and exploding perfume bottles across all Mutants while shredding Armor, cracking Aegis Pips, and maxing out her `Luxury Bags` behind a fresh `Shield`.
+
+---
+
+## 10. Maxmilián (`MAXMILIAN-10`, CS: *Velkomecenáš Maxmilián*) — *Sun-King Civic Patron*
+* **Core Fantasy:** A booming, theatrical Neo-Prague Baroque civic philanthropist-magnate who rejects austere dark tuxedos and billionaire hoodies, wading onto the sky-bridge as a walking monument to Neo-Prague's weaver guilds, Murano-heritage glassworks, horologists, and orbital solar-habitats. *(Combat mechanics deferred; qualitative fantasy & visual identity locked.)*
+* **Conceptual Pillars:**
+  * **Sun-King Neo-Ruff & Orbital Regalia:** Projects radiant hard-light sun-rays from a scalloped Venetian needle-lace collar paired with towering Platinum-Chrome filigree pauldrons and an Imperial Saffron-Gold kinetic-jacquard mantle.
+  * **External Guild Masterworks:** 100% external wearable/handheld tools—his **Orbital-Orrery Scepter** wielded like a grand conductor's baton, an **Articulated Platinum & Lapis Clockwork Gauntlet** with an exposed **Chronometer-Astrolabe**, and a **Murano Glass Pomander-Diffuser** lapel pin.
+  * **Arcade Comedy Gags:** Recoils over crooked Venetian lace on `Hit` (*"My Venetian Lace!"*), projects glowing civic blueprints on `TECH` (*"Civic Endowment!"*), faints onto his golden mantle beneath a floating *"INTERMISSION"* plaque on `Defeat` (*"The Opera Curtain Falls!"*), and takes a grand Baroque curtain-call bow on `Victory` (*"A Gift to the City!"*).

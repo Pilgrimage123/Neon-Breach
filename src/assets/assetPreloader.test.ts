@@ -87,4 +87,6 @@ test('buildBackgroundTaskOrder prioritizes selected character combat assets ahea
     'Expected Leopold frames before Kira',
   );
   assert.ok(leopoldOrder.includes('nurse'), 'Expected nurse preload task for Bio-Med Bay');
+  assert.ok(bozenaOrder.includes('char:kira_emote') && bozenaOrder.includes('char:zuri_emote'), 'Expected emote parity for Bozena');
+  assert.ok(leopoldOrder.includes('char:kira_emote') && leopoldOrder.includes('char:zuri_emote'), 'Expected emote parity for Leopold');
 });

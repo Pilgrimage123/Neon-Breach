@@ -1,3 +1,4 @@
+import { HERO_IDS } from '../engine/data';
 import type { CharacterId, EnemyArchetype } from '../engine/types';
 import {
   AURALINE_SHEET_A_FRAMES,
@@ -490,11 +491,7 @@ export function preloadForTitleScreen(selectedChar: CharacterId): void {
     loadTitleBg(),
     loadTitleLogo(),
     loadTitleLockup(),
-    loadPortraitFrame('kira'),
-    loadPortraitFrame('auraline'),
-    loadPortraitFrame('zuri'),
-    loadPortraitFrame('bozena'),
-    loadPortraitFrame('leopold'),
+    ...HERO_IDS.map((id) => loadPortraitFrame(id)),
   ]);
 
   void titleCritical.then(async () => {

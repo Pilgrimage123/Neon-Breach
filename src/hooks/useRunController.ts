@@ -12,15 +12,18 @@ import {
   loadActiveRun,
   loadBestRecord,
   loadEncounterSnapshot,
+  loadPreferredCharacter,
   recordRunCompletion,
   saveActiveRun,
   saveEncounterSnapshot,
+  savePreferredCharacter,
 } from '../engine/persistence';
 import type {
   BestRunRecord,
   CharacterId,
   DifficultyTier,
   RunState,
+  VillainRouteId,
 } from '../engine/types';
 import type { Language } from '../i18n/translations';
 import {
@@ -110,11 +113,18 @@ export function useRunController({
 
   const [savedRunSnapshot, setSavedRunSnapshot] = useState<RunState | null>(initialState.saved);
   const [run, setRun] = useState<RunState>(initialState.active);
-  const [selectedCharacter, setSelectedCharacter] = useState<CharacterId>(
-    () => initialState.saved?.hero.characterId ?? 'kira',
+  const [selectedCharacter, setSelectedCharacterState] = useState<CharacterId>(
+    () => initialState.saved?.hero.characterId ?? loadPreferredCharacter() ?? 'kira',
   );
+  const setSelectedCharacter = useCallback((charId: CharacterId) => {
+    setSelectedCharacterState(charId);
+    savePreferredCharacter(charId);
+  }, []);
   const [selectedDifficultyTier, setSelectedDifficultyTier] = useState<DifficultyTier>(
     () => initialState.saved?.difficultyTier ?? DEFAULT_DIFFICULTY_TIER,
+  );
+  const [selectedVillainRoute, setSelectedVillainRoute] = useState<VillainRouteId>(
+    () => initialState.saved?.villainRoute ?? 'dr_lindqvist',
   );
   const [readyOutcomeKey, setReadyOutcomeKey] = useState<string | null>(null);
   const [completedCueBatchKey, setCompletedCueBatchKey] = useState<string>('');
@@ -469,6 +479,8 @@ export function useRunController({
         charId,
         selectedDifficultyTier,
         true,
+        undefined,
+        selectedVillainRoute,
       );
       if (fresh.screen === 'combat' && fresh.combat) {
         void ensureCombatAssetsReady(
@@ -514,6 +526,7 @@ export function useRunController({
           savedRunSnapshot.combat.enemies.map((e) => e.archetype),
         );
       }
+      setSelectedCharacter(savedRunSnapshot.hero.characterId ?? 'kira');
       setSelectedDifficultyTier(savedRunSnapshot.difficultyTier ?? DEFAULT_DIFFICULTY_TIER);
       setRun(savedRunSnapshot);
       const isIronmanSaved =
@@ -546,6 +559,7 @@ export function useRunController({
     setHoveredColor,
     setPaused,
     setPoolModalOpen,
+    setSelectedCharacter,
     setSelectedColor,
     setShowTitle,
   ]);
@@ -584,6 +598,8 @@ export function useRunController({
     setSelectedCharacter,
     selectedDifficultyTier,
     setSelectedDifficultyTier,
+    selectedVillainRoute,
+    setSelectedVillainRoute,
     diffProfile,
     postCombatOverlayReady,
     handleSkipPostCombatAnimation,

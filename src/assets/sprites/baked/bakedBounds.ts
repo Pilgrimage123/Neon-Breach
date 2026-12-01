@@ -65,7 +65,13 @@ export const BAKED_ENEMY_CUTOUT_BOUNDS: Record<EnemyArchetype, SpriteBounds> = {
     "leftRatio": 0.003418803418803419,
     "rightRatio": 0.9982905982905983,
     "centerXRatio": 0.5
-  }
+  },
+  "wirehead": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "headspace": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "venus_99": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "cranium_bot": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "chad_frame": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "lucian_boss": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 }
 };
 
 export const BAKED_ENEMY_PORTRAIT_BOUNDS: Record<EnemyArchetype, SpriteBounds> = {
@@ -131,5 +137,11 @@ export const BAKED_ENEMY_PORTRAIT_BOUNDS: Record<EnemyArchetype, SpriteBounds> =
     "leftRatio": 0.002136752136752137,
     "rightRatio": 0.9978632478632479,
     "centerXRatio": 0.49893162393162394
-  }
+  },
+  "wirehead": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "headspace": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "venus_99": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "cranium_bot": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "chad_frame": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
+  "lucian_boss": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 }
 };

@@ -5,7 +5,7 @@ import {
   preloadForTitleScreen,
 } from '../assets/assetPreloader';
 import { GAME_ASSETS } from '../assets/gameAssets';
-import type { CharacterId, DifficultyTier } from '../engine/types';
+import type { CharacterId, DifficultyTier, VillainRouteId } from '../engine/types';
 import { CODEX_TRANSLATIONS } from '../i18n/codexTranslations';
 import { TRANSLATIONS, type Language } from '../i18n/translations';
 import type { CodexTab } from './CodexModal';
@@ -17,12 +17,15 @@ interface TitleScreenProps {
   lang: Language;
   onToggleLang: () => void;
   hasSavedRun: boolean;
+  savedRunCharacterId?: CharacterId | null;
   bestScore: number;
   stagesCleared: number;
   selectedCharacter: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
   selectedDifficultyTier: DifficultyTier;
   onSelectDifficultyTier: (tier: DifficultyTier) => void;
+  selectedVillainRoute?: VillainRouteId;
+  onSelectVillainRoute?: (route: VillainRouteId) => void;
   onStartNewRun: () => void;
   onContinueRun: () => void;
   isCompactLandscape?: boolean;
@@ -41,12 +44,15 @@ export function TitleScreen({
   lang,
   onToggleLang,
   hasSavedRun,
+  savedRunCharacterId = null,
   bestScore,
   stagesCleared,
   selectedCharacter,
   onSelectCharacter,
   selectedDifficultyTier,
   onSelectDifficultyTier,
+  selectedVillainRoute = 'dr_lindqvist',
+  onSelectVillainRoute,
   onStartNewRun,
   onContinueRun,
   isCompactLandscape = false,
@@ -234,6 +240,8 @@ export function TitleScreen({
     </button>
   );
 
+  const savedHeroName = savedRunCharacterId ? t.characters[savedRunCharacterId].name : null;
+
   const renderPrimaryActions = (compactBtn: boolean) => (
     <div className={`${compactBtn ? 'mt-2.5' : 'mt-3.5 sm:mt-4'} flex flex-wrap items-center gap-2.5`}>
       {hasSavedRun ? (
@@ -246,7 +254,7 @@ export function TitleScreen({
               compactBtn ? 'px-4 py-1.5 text-xs' : 'px-5 py-2 sm:px-6 sm:py-2.5 text-sm'
             } font-bold tracking-wide transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-white whitespace-nowrap shrink-0 cursor-pointer`}
           >
-            {t.continueRun}
+            {savedHeroName ? `${t.continueRun} · ${savedHeroName}` : t.continueRun}
           </button>
           <button
             type="button"
@@ -442,9 +450,43 @@ export function TitleScreen({
               <TitleHeroSelector
                 lang={lang}
                 selectedCharacter={selectedCharacter}
+                selectedDifficultyTier={selectedDifficultyTier}
                 compactCards={true}
                 onSelectCharacter={onSelectCharacter}
               />
+              {onSelectVillainRoute && (
+                <div className="flex items-center gap-1.5" role="group" aria-label={t.villainRouteLabel}>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mr-1">
+                    {t.villainRouteLabel}:
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="villain-route-lindqvist"
+                    aria-pressed={selectedVillainRoute === 'dr_lindqvist'}
+                    onClick={() => onSelectVillainRoute('dr_lindqvist')}
+                    className={`chrome-pill rounded-md px-2 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                      selectedVillainRoute === 'dr_lindqvist'
+                        ? 'border-emerald-400 text-emerald-200 bg-emerald-950/60'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {t.villainRouteLindqvist}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="villain-route-lucian"
+                    aria-pressed={selectedVillainRoute === 'lucian_kestrel'}
+                    onClick={() => onSelectVillainRoute('lucian_kestrel')}
+                    className={`chrome-pill rounded-md px-2 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                      selectedVillainRoute === 'lucian_kestrel'
+                        ? 'border-sky-400 text-sky-200 bg-sky-950/60'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {t.villainRouteLucian}
+                  </button>
+                </div>
+              )}
               <TitleDifficultySelector
                 lang={lang}
                 selectedDifficultyTier={selectedDifficultyTier}
@@ -526,11 +568,48 @@ export function TitleScreen({
                     <TitleHeroSelector
                       lang={lang}
                       selectedCharacter={selectedCharacter}
+                      selectedDifficultyTier={selectedDifficultyTier}
                       compactCards={false}
                       onSelectCharacter={onSelectCharacter}
                     />
                   </div>
                 </div>
+
+                {onSelectVillainRoute && (
+                  <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.villainRouteLabel}>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      {t.villainRouteLabel}:
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="villain-route-lindqvist"
+                      aria-pressed={selectedVillainRoute === 'dr_lindqvist'}
+                      onClick={() => onSelectVillainRoute('dr_lindqvist')}
+                      title={t.villainRouteLindqvistTag}
+                      className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                        selectedVillainRoute === 'dr_lindqvist'
+                          ? 'border-emerald-400 text-emerald-200 bg-emerald-950/60'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {t.villainRouteLindqvist}
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="villain-route-lucian"
+                      aria-pressed={selectedVillainRoute === 'lucian_kestrel'}
+                      onClick={() => onSelectVillainRoute('lucian_kestrel')}
+                      title={t.villainRouteLucianTag}
+                      className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                        selectedVillainRoute === 'lucian_kestrel'
+                          ? 'border-sky-400 text-sky-200 bg-sky-950/60'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {t.villainRouteLucian}
+                    </button>
+                  </div>
+                )}
 
                 <TitleDifficultySelector
                   lang={lang}

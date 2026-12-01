@@ -327,12 +327,33 @@ export default function App() {
           lang={lang}
           onToggleLang={handleToggleLang}
           hasSavedRun={Boolean(controller.savedRunSnapshot)}
+          savedRunCharacterId={controller.savedRunSnapshot?.hero.characterId ?? null}
           bestScore={controller.bestRecord.bestScore}
           stagesCleared={controller.bestRecord.stagesCleared}
           selectedCharacter={controller.selectedCharacter}
-          onSelectCharacter={controller.setSelectedCharacter}
+          onSelectCharacter={(charId) => {
+            if (charId !== controller.selectedCharacter) {
+              soundEngine.playClick();
+              soundEngine.triggerHaptic('select');
+              controller.setSelectedCharacter(charId);
+            }
+          }}
           selectedDifficultyTier={controller.selectedDifficultyTier}
-          onSelectDifficultyTier={controller.setSelectedDifficultyTier}
+          onSelectDifficultyTier={(tier) => {
+            if (tier !== controller.selectedDifficultyTier) {
+              soundEngine.playClick();
+              soundEngine.triggerHaptic('select');
+              controller.setSelectedDifficultyTier(tier);
+            }
+          }}
+          selectedVillainRoute={controller.selectedVillainRoute}
+          onSelectVillainRoute={(route) => {
+            if (route !== controller.selectedVillainRoute) {
+              soundEngine.playClick();
+              soundEngine.triggerHaptic('select');
+              controller.setSelectedVillainRoute(route);
+            }
+          }}
           onStartNewRun={() => controller.handleStartNewRun(controller.selectedCharacter)}
           onContinueRun={controller.handleContinueRun}
           isCompactLandscape={viewport.isCompactLandscape}
@@ -456,7 +477,6 @@ export default function App() {
           <>
             <div className="relative flex flex-1 min-h-0 flex-col">
               {(combat.cradleObjective ||
-                combat.battlefieldRule ||
                 run.hero.bloodlineCrest ||
                 run.hero.nannyBotInstalled ||
                 run.hero.activeTempoRule) && (
@@ -475,14 +495,6 @@ export default function App() {
                     >
                       🍼 {lang === 'cs' ? 'Bio-kolébka' : 'Bio-Cradle'}: {combat.cradleObjective.hp}
                       /{combat.cradleObjective.maxHp} HP
-                    </span>
-                  )}
-                  {combat.battlefieldRule && (
-                    <span
-                      data-testid="battlefield-rule-hud-pill"
-                      className="rounded-md border border-orange-300/60 bg-orange-950/75 px-2 py-0.5 font-mono-tabular text-[10px] font-bold text-orange-100 shadow-md backdrop-blur-sm"
-                    >
-                      ⚠ {combat.battlefieldRule.toUpperCase()}
                     </span>
                   )}
                   {run.hero.bloodlineCrest && (

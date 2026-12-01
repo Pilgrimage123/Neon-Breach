@@ -566,8 +566,6 @@ export function formatEnemyIntent(
     case 'heavy': {
       const extraParts: string[] = [];
       if (intent.pierceShield) extraParts.push('PIERCE');
-      if (intent.corrodeAmount) extraParts.push(`+${intent.corrodeAmount} ${t.corrodeShort}`);
-      if (intent.armorOnHit) extraParts.push(`+${intent.armorOnHit} ${t.armorShort}`);
       return extraParts.length > 0
         ? `${val}${condTag} DMG · ${extraParts.join(' ')}`
         : `${val}${condTag} DMG`;

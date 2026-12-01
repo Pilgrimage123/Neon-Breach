@@ -3,6 +3,7 @@ import { getHeroCodexProfile } from '../../engine/codexData';
 import type { CharacterId, TileSpec } from '../../engine/types';
 import { CODEX_TRANSLATIONS } from '../../i18n/codexTranslations';
 import { TRANSLATIONS, type Language } from '../../i18n/translations';
+import { HERO_THEME } from '../../utils/heroTheme';
 import { formatTileDetailText, formatTileShortLabel } from '../../utils/tileDisplay';
 import { FormattedText } from '../FormattedText';
 import { HeroPortraitCanvas } from '../HeroPortraitCanvas';
@@ -53,27 +54,9 @@ export function CodexHeroTab({ selectedHero, lang }: CodexHeroTabProps) {
   const heroMeta = t.characters[selectedHero];
   const heroCodex = codexT.heroes[selectedHero];
 
-  const heroAccentText =
-    selectedHero === 'auraline'
-      ? 'text-[#FFC700]'
-      : selectedHero === 'zuri'
-        ? 'text-[#34D399]'
-        : selectedHero === 'bozena'
-          ? 'text-[#E879F9]'
-          : selectedHero === 'leopold'
-            ? 'text-[#FB923C]'
-            : 'text-[#00F0FF]';
-
-  const heroAccentBorder =
-    selectedHero === 'auraline'
-      ? 'border-[#FFC700]/65'
-      : selectedHero === 'zuri'
-        ? 'border-[#10B981]/65'
-        : selectedHero === 'bozena'
-          ? 'border-[#E879F9]/65'
-          : selectedHero === 'leopold'
-            ? 'border-[#FB923C]/65'
-            : 'border-[#00F0FF]/65';
+  const heroTheme = HERO_THEME[selectedHero];
+  const heroAccentText = heroTheme.codexAccentTextClass;
+  const heroAccentBorder = heroTheme.codexAccentBorderClass;
 
   return (
     <div

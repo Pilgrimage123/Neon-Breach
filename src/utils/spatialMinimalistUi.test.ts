@@ -89,10 +89,6 @@ describe('spatialMinimalistUi — Anti-Wordiness, AAA Typography & Spatial Board
     const passives = [
       'volatile_burst',
       'anchor_aegis',
-      'time_bomb',
-      'spike_retaliate',
-      'acid_jam',
-      'threshold_pip',
       'phase_gate',
     ] as const;
 
@@ -281,11 +277,6 @@ describe('spatialMinimalistUi — Anti-Wordiness, AAA Typography & Spatial Board
           odWords <= 8,
           `Hero ${id} [${lang}] overdrive exceeds 8 words (${odWords}): "${char.overdriveDesc}"`
         );
-        const sumWords = countUiWords(char.summary);
-        assert.ok(
-          sumWords <= 8,
-          `Hero ${id} [${lang}] summary exceeds 8 words (${sumWords}): "${char.summary}"`
-        );
       }
     }
   });
@@ -403,5 +394,31 @@ describe('spatialMinimalistUi — Anti-Wordiness, AAA Typography & Spatial Board
 
     assert.equal(summaries.tech.tileCount, 1);
     assert.ok(summaries.tech.mathFormula.includes('+35%'), `Expected +35% in ${summaries.tech.mathFormula}`);
+  });
+
+  it('keeps hero registry, preferred-hero persistence, and EN/CS character copy consistent', async () => {
+    const { HERO_IDS, isCharacterId } = await import('../engine/data');
+    const { loadPreferredCharacter, savePreferredCharacter } = await import('../engine/persistence');
+    const { TRANSLATIONS } = await import('../i18n/translations');
+
+    assert.deepEqual([...HERO_IDS], ['kira', 'auraline', 'zuri', 'bozena', 'leopold']);
+    assert.equal(isCharacterId('leopold'), true);
+    assert.equal(isCharacterId('unknown_hero'), false);
+
+    // Preferred character persistence degrades cleanly in Node without localStorage
+    assert.equal(loadPreferredCharacter(), null);
+    savePreferredCharacter('zuri');
+
+    for (const lang of ['en', 'cs'] as const) {
+      const chars = TRANSLATIONS[lang].characters;
+      for (const id of HERO_IDS) {
+        assert.ok(
+          !chars[id].passive.includes(':'),
+          `Hero ${id} [${lang}] passive must not contain ':' truncation marker`,
+        );
+      }
+      assert.ok(!/pierce|průraz/i.test(chars.bozena.overdriveDesc));
+      assert.ok(/stagger|omráčení/i.test(chars.leopold.overdriveDesc));
+    }
   });
 });

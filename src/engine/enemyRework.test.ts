@@ -13,7 +13,6 @@ import {
   createLootRunnerUnit,
   createMercyDroneUnit,
   createPropUnit,
-  createSleepwalkerUnit,
 } from './encounterBuilder';
 import { createSlagTile } from './poolBuilder';
 import {
@@ -22,8 +21,6 @@ import {
   executeEnemyTurn,
   executeOverdrive,
   executeSingleEnemyAction,
-  HOT_POTATO_PASS_DAMAGE,
-  HOT_POTATO_SELF_DAMAGE,
   previewColorResolution,
   previewHeroThreat,
   resolvePlayerColor,
@@ -70,7 +67,7 @@ test('conditional intents (if_no_shield & if_play_attack) match identically betw
   const stalkerBeat2 = makeEnemy({
     id: 'e_stalker',
     archetype: 'stalker',
-    passive: 'spike_retaliate',
+    passive: 'none',
     hp: 40,
     maxHp: 40,
     intentCycle: [
@@ -163,7 +160,7 @@ test('Broken Stance (Stagger) cancels Charge/Heavy on 16+ single-turn damage and
   const chargingStinger = makeEnemy({
     id: 'e_stinger',
     archetype: 'stinger',
-    passive: 'time_bomb',
+    passive: 'none',
     roleColor: 'orange',
     hp: 28,
     maxHp: 28,
@@ -213,64 +210,6 @@ test('Broken Stance (Stagger) cancels Charge/Heavy on 16+ single-turn damage and
   assert.ok(afterEnemy.combat);
   assert.equal(afterEnemy.combat.enemies[0].staggered, false);
   assert.equal(afterEnemy.combat.enemies[0].currentIntentIndex, 0);
-});
-
-test('Enrage on Alone triggers when Cobalt Skitter loses its final ally, switching Bolster to Attack +2, and does not trigger in solo starts', () => {
-  const baseRun = createInitialRun(303);
-  assert.ok(baseRun.combat);
-
-  const larva = makeEnemy({
-    id: 'e_larva',
-    archetype: 'larva',
-    passive: 'volatile_burst',
-    roleColor: 'lime',
-    hp: 6,
-    maxHp: 12,
-  });
-  const skitter = makeEnemy({
-    id: 'e_skitter',
-    archetype: 'skitter',
-    passive: 'anchor_aegis',
-    roleColor: 'blue',
-    hp: 20,
-    maxHp: 20,
-    intentCycle: [
-      { kind: 'bolster', value: 4 },
-      { kind: 'attack', value: 5 },
-    ],
-    currentIntentIndex: 0,
-  });
-
-  const duoRun = {
-    ...baseRun,
-    combat: {
-      ...baseRun.combat,
-      phase: 'PLAYER_IDLE' as const,
-      enemies: [larva, skitter],
-      board: [makeTile('a1', 'attack', 8), makeTile('d1', 'defense', 6)],
-    },
-  };
-
-  const afterKill = resolvePlayerColor(duoRun, 'attack');
-  assert.ok(afterKill.combat);
-  const survivingSkitter = afterKill.combat.enemies[1];
-  assert.equal(Boolean(survivingSkitter.enragedAlone), false);
-  assert.equal(survivingSkitter.enrageAtkBonus ?? 0, 0);
-  assert.equal(survivingSkitter.intentCycle[survivingSkitter.currentIntentIndex].kind, 'bolster');
-
-  // Solo 1v1 Skitter start should NOT trigger enragedAlone
-  const soloRun = {
-    ...baseRun,
-    combat: {
-      ...baseRun.combat,
-      phase: 'PLAYER_IDLE' as const,
-      enemies: [skitter],
-      board: [makeTile('a1', 'attack', 5), makeTile('d1', 'defense', 6)],
-    },
-  };
-  const afterSoloHit = resolvePlayerColor(soloRun, 'attack');
-  assert.ok(afterSoloHit.combat);
-  assert.equal(Boolean(afterSoloHit.combat.enemies[0].enragedAlone), false);
 });
 
 test('Targeted Tile Hex marks a board tile on Turn 2+ for Boss, heals living caster on resolution, and clears when caster dies or Overdrive fires', () => {
@@ -338,7 +277,7 @@ test('Caustic Slag pollutes discard on unblocked Acid (max 2), burns 2 HP if kep
   const spitter = makeEnemy({
     id: 'e_spitter',
     archetype: 'spitter',
-    passive: 'acid_jam',
+    passive: 'none',
     roleColor: 'violet',
     hp: 25,
     maxHp: 25,
@@ -413,12 +352,11 @@ test('Caustic Slag pollutes discard on unblocked Acid (max 2), burns 2 HP if kep
   assert.equal(afterPurge.combat.board.some((t) => t.isBlight), false);
   assert.equal(afterPurge.combat.discardPile.some((t) => t.isBlight), false);
 
-  // Persistence round-trip preserves staggered / enragedAlone / isBlight / hexedByEnemyId
+  // Persistence round-trip preserves staggered / isBlight / hexedByEnemyId
   const savedJson = JSON.stringify(afterKillPersistenceFixture(purgeRun));
   const restored = parseAndValidateRun(savedJson);
   assert.ok(restored?.combat);
   assert.equal(restored.combat.enemies[0].staggered, true);
-  assert.equal(restored.combat.enemies[0].enragedAlone, true);
   assert.equal(restored.combat.board[0].isBlight, true);
 });
 
@@ -430,7 +368,6 @@ function afterKillPersistenceFixture(run: ReturnType<typeof createInitialRun>) {
       enemies: run.combat!.enemies.map((e) => ({
         ...e,
         staggered: true,
-        enragedAlone: true,
       })),
     },
   };
@@ -443,7 +380,7 @@ test('computeOptimalTurnHint recommends Push [R] when pushing a backline chargin
   const armoredBrute = makeEnemy({
     id: 'e_brute',
     archetype: 'brute',
-    passive: 'threshold_pip',
+    passive: 'none',
     roleColor: 'gold',
     hp: 40,
     maxHp: 40,
@@ -455,7 +392,7 @@ test('computeOptimalTurnHint recommends Push [R] when pushing a backline chargin
   const lowHpChargingStinger = makeEnemy({
     id: 'e_stinger',
     archetype: 'stinger',
-    passive: 'time_bomb',
+    passive: 'none',
     roleColor: 'orange',
     hp: 10,
     maxHp: 22,
@@ -490,7 +427,7 @@ test('Up to 6 simultaneous enemies supported on the sky-bridge with non-overlapp
     makeEnemy({
       id: `e_six_${i}`,
       archetype: i % 2 === 0 ? 'larva' : 'stalker',
-      passive: i % 2 === 0 ? 'volatile_burst' : 'spike_retaliate',
+      passive: i % 2 === 0 ? 'volatile_burst' : 'none',
     }),
   );
 
@@ -513,14 +450,14 @@ test('Up to 6 simultaneous enemies supported on the sky-bridge with non-overlapp
   assert.notEqual(droppedBrute.intentCycle[droppedBrute.currentIntentIndex].kind, 'heavy');
 });
 
-test('Pillar 1: Hot Potato passes 8 Pierce DMG when resolved or deals 6 self-DMG if kept; Contagion discards adjacent tiles; Temptation deals +14 cleave and adds 2 Blight; Top-Deck places Blight at drawPile[0]', () => {
+test('Pillar 1: Temptation deals +14 cleave and adds 2 Blight; Top-Deck places Blight at drawPile[0]', () => {
   const baseRun = createInitialRun(707);
   assert.ok(baseRun.combat);
 
   const frontEnemy = makeEnemy({
     id: 'e_front',
     archetype: 'brute',
-    passive: 'threshold_pip',
+    passive: 'none',
     hp: 40,
     maxHp: 40,
     armor: 10,
@@ -528,13 +465,11 @@ test('Pillar 1: Hot Potato passes 8 Pierce DMG when resolved or deals 6 self-DMG
   const backEnemy = makeEnemy({
     id: 'e_back',
     archetype: 'stalker',
-    passive: 'spike_retaliate',
+    passive: 'none',
     hp: 30,
     maxHp: 30,
   });
 
-  // 1. Hot Potato resolved -> passes 8 Pierce DMG directly to front enemy HP (ignoring armor)
-  const hotPotatoTile: Tile = { ...makeTile('hp1', 'defense', 5), isHotPotato: true };
   const hpRun = {
     ...baseRun,
     hero: { ...baseRun.hero, hp: 50, shield: 0 },
@@ -542,53 +477,13 @@ test('Pillar 1: Hot Potato passes 8 Pierce DMG when resolved or deals 6 self-DMG
       ...baseRun.combat,
       phase: 'PLAYER_IDLE' as const,
       enemies: [frontEnemy, backEnemy],
-      board: [hotPotatoTile, makeTile('a1', 'attack', 5)],
+      board: [makeTile('a1', 'attack', 5)],
       drawPile: [makeTile('d1', 'attack', 4), makeTile('d2', 'defense', 4)],
       discardPile: [],
     },
   };
 
-  const defPreview = previewColorResolution(hpRun, 'defense');
-  assert.equal(defPreview.hotPotatoPassedDamage, HOT_POTATO_PASS_DAMAGE);
-  const afterPass = resolvePlayerColor(hpRun, 'defense');
-  assert.ok(afterPass.combat);
-  assert.equal(afterPass.combat.enemies[0].hp, 40 - HOT_POTATO_PASS_DAMAGE);
-  assert.equal(afterPass.combat.enemies[0].armor, 10);
-
-  // If Hot Potato is left unresolved on the board, previewHeroThreat and advanceRoundAfterEnemies apply 6 self-DMG
-  const atkPreview = previewColorResolution(hpRun, 'attack');
-  const threatWithUnresolvedBomb = previewHeroThreat(hpRun.combat, hpRun.hero, atkPreview);
-  assert.equal(threatWithUnresolvedBomb.hotPotatoSelfDamage, HOT_POTATO_SELF_DAMAGE);
-
-  const afterLeftOnBoard = advanceRoundAfterEnemies({
-    ...hpRun,
-    combat: { ...hpRun.combat, phase: 'ENEMY_ACTING' as const },
-  });
-  assert.equal(afterLeftOnBoard.hero.hp, 50 - HOT_POTATO_SELF_DAMAGE);
-
-  // 2. Contagion tile discards adjacent non-matching board tiles when resolved
-  const contagionTile: Tile = { ...makeTile('c_mid', 'attack', 6), isContagion: true };
-  const contagionRun = {
-    ...hpRun,
-    combat: {
-      ...hpRun.combat,
-      board: [
-        makeTile('adj_left', 'defense', 5),
-        contagionTile,
-        makeTile('adj_right', 'tech', 0, { kind: 'heal', amount: 3 }),
-        makeTile('far_right', 'defense', 5),
-      ],
-    },
-  };
-  const contagionPreview = previewColorResolution(contagionRun, 'attack');
-  assert.equal(contagionPreview.contagionDiscardedCount, 2);
-  const afterContagion = resolvePlayerColor(contagionRun, 'attack');
-  assert.ok(afterContagion.combat);
-  // Only far_right remains from the original non-attack tiles before refill
-  assert.equal(afterContagion.combat.board.some((t) => t.id === 'adj_left' || t.id === 'adj_right'), false);
-  assert.equal(afterContagion.combat.board.some((t) => t.id === 'far_right'), true);
-
-  // 3. Temptation tile deals +14 cleave damage (50% pierce) to all enemies and adds 2 Caustic Slag curses to discard
+  // Temptation tile deals +14 cleave damage (50% pierce) to all enemies and adds 2 Caustic Slag curses to discard
   const temptationTile: Tile = { ...makeTile('temp1', 'tech', 0, { kind: 'heal', amount: 2 }), isTemptation: true };
   const temptationRun = {
     ...hpRun,
@@ -613,7 +508,7 @@ test('Pillar 1: Hot Potato passes 8 Pierce DMG when resolved or deals 6 self-DMG
   const topDeckSpitter = makeEnemy({
     id: 'e_top_spitter',
     archetype: 'spitter',
-    passive: 'acid_jam',
+    passive: 'none',
     intentCycle: [{ kind: 'acid', value: 6, secondaryValue: 1, topDeckBlight: true }],
     currentIntentIndex: 0,
   });
@@ -643,7 +538,7 @@ test('Pillar 2: Dynamic Win Conditions (Loot Runner +25 CR vs escape, Mercy Targ
   const hostileGuard = makeEnemy({
     id: 'e_guard',
     archetype: 'stalker',
-    passive: 'spike_retaliate',
+    passive: 'none',
     hp: 30,
     maxHp: 30,
   });
@@ -685,50 +580,6 @@ test('Pillar 2: Dynamic Win Conditions (Loot Runner +25 CR vs escape, Mercy Targ
   assert.equal(afterMercyWin.combat?.mercyBonusAwarded, true);
   assert.equal(afterMercyWin.hero.hp, 36);
   assert.ok((afterMercyWin.combat?.rewardCredits ?? 0) >= 15);
-
-  // 3. Tug-of-War Neural Meter reaching 100% triggers Neural Purge (staggers all hostiles +25% OD +10 CR)
-  const tugEnemy = makeEnemy({
-    id: 'e_tug',
-    archetype: 'brute',
-    passive: 'threshold_pip',
-    hp: 40,
-    maxHp: 40,
-  });
-  const tugRun = {
-    ...baseRun,
-    hero: { ...baseRun.hero, overdrive: 10 },
-    combat: {
-      ...baseRun.combat,
-      rewardCredits: 0,
-      phase: 'PLAYER_IDLE' as const,
-      tugOfWarMeter: 92,
-      enemies: [tugEnemy],
-      board: [makeTile('a1', 'attack', 6)],
-    },
-  };
-  const afterTugPurge = resolvePlayerColor(tugRun, 'attack');
-  assert.equal(afterTugPurge.combat?.tugOfWarMeter, 100);
-  assert.equal(afterTugPurge.combat?.tugOfWarPurged, true);
-  assert.equal(afterTugPurge.combat?.enemies[0].staggered, true);
-  assert.equal(afterTugPurge.combat?.rewardCredits, 10);
-
-  // 4. Sleepwalker ignores Defense/TECH and decrements sleepCounter on Attack
-  const sleeper = createSleepwalkerUnit('sl_1', 0, 2);
-  assert.equal(sleeper.sleepCounter, 2);
-  const sleepRun = {
-    ...baseRun,
-    combat: {
-      ...baseRun.combat,
-      phase: 'PLAYER_IDLE' as const,
-      enemies: [sleeper],
-      board: [makeTile('d1', 'defense', 6), makeTile('a1', 'attack', 6)],
-    },
-  };
-  const afterDefOnSleeper = resolvePlayerColor(sleepRun, 'defense');
-  assert.equal(afterDefOnSleeper.combat?.enemies[0].sleepCounter, 2);
-
-  const afterAtkOnSleeper = resolvePlayerColor(sleepRun, 'attack');
-  assert.equal(afterAtkOnSleeper.combat?.enemies[0].sleepCounter, 1);
 });
 
 test('Pillar 3, 4 & 5: Overkill Weapon-Break (22+ DMG), Desperation Telegraph (<=20% HP), Plasma Barrel chain explosion, Bio-Husk revival, and Reactive Hover Barks', () => {
@@ -794,14 +645,13 @@ test('Pillar 3, 4 & 5: Overkill Weapon-Break (22+ DMG), Desperation Telegraph (<
   const afterDesp = resolvePlayerColor(despRun, 'attack');
   const enragedBrute = afterDesp.combat!.enemies[0];
   assert.equal(enragedBrute.hp, 6);
-  assert.equal(enragedBrute.desperationEnraged, undefined);
 
   // 3. Explosive Plasma Barrel deals 10 Pierce DMG to all living enemies + 20% Overdrive when destroyed
   const barrel = { ...createPropUnit('plasma_barrel', 'pb_1'), hp: 6 };
   const bystander = makeEnemy({
     id: 'e_bystander',
     archetype: 'stalker',
-    passive: 'spike_retaliate',
+    passive: 'none',
     hp: 25,
     maxHp: 25,
     armor: 8,
@@ -826,7 +676,7 @@ test('Pillar 3, 4 & 5: Overkill Weapon-Break (22+ DMG), Desperation Telegraph (<
   const fallenStalker = makeEnemy({
     id: 'e_fallen',
     archetype: 'stalker',
-    passive: 'spike_retaliate',
+    passive: 'none',
     hp: 5,
     maxHp: 24,
   });
@@ -945,12 +795,12 @@ test('Carapace Brute rework: occupies 2 bridge spots, Armor +6, Overwhelm 6 (x2)
   assert.equal(getEnemySlotSpan('brute'), 2);
   assert.equal(getEnemySlotSpan('spitter'), 1);
 
-  const bruteA = makeEnemy({ id: 'b1', archetype: 'brute', passive: 'threshold_pip' });
-  const spitterB = makeEnemy({ id: 's1', archetype: 'spitter', passive: 'acid_jam' });
+  const bruteA = makeEnemy({ id: 'b1', archetype: 'brute', passive: 'none' });
+  const spitterB = makeEnemy({ id: 's1', archetype: 'spitter', passive: 'none' });
   const threeBrutes = [
     bruteA,
-    makeEnemy({ id: 'b2', archetype: 'brute', passive: 'threshold_pip' }),
-    makeEnemy({ id: 'b3', archetype: 'brute', passive: 'threshold_pip' }),
+    makeEnemy({ id: 'b2', archetype: 'brute', passive: 'none' }),
+    makeEnemy({ id: 'b3', archetype: 'brute', passive: 'none' }),
   ];
   assert.equal(getOccupiedBridgeSlotCount(threeBrutes, []), 6);
   assert.equal(findOpenBridgeSlot(threeBrutes, []), null);
@@ -958,7 +808,7 @@ test('Carapace Brute rework: occupies 2 bridge spots, Armor +6, Overwhelm 6 (x2)
   // 5 occupied slots leaves 1 free slot: a 1-slot unit fits at slot 5, a 2-slot Brute does NOT
   const fiveSlots = [
     bruteA,
-    makeEnemy({ id: 'b2', archetype: 'brute', passive: 'threshold_pip' }),
+    makeEnemy({ id: 'b2', archetype: 'brute', passive: 'none' }),
     spitterB,
   ];
   assert.equal(getOccupiedBridgeSlotCount(fiveSlots, []), 5);
@@ -976,7 +826,7 @@ test('Carapace Brute rework: occupies 2 bridge spots, Armor +6, Overwhelm 6 (x2)
   const damagedBrute = makeEnemy({
     id: 'b_brace',
     archetype: 'brute',
-    passive: 'threshold_pip',
+    passive: 'none',
     hp: 38,
     maxHp: 40,
     armor: 2,

@@ -248,7 +248,10 @@ export function computeSmartScaledEnemyHp(
     return raw;
   }
   const mult =
-    archetype === 'boss' || archetype === 'brute'
+    archetype === 'boss' ||
+    archetype === 'brute' ||
+    archetype === 'chad_frame' ||
+    archetype === 'lucian_boss'
       ? diff.heavyBossHpMultiplier
       : diff.enemyHpMultiplier;
   return Math.max(4, Math.round(raw * mult));

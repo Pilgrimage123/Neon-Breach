@@ -29,6 +29,17 @@ export const KIRA_CELL_SIZE = 256;
 export const KIRA_CANONICAL_HEIGHT = 214;
 export const KIRA_DODGE_DURATION = 0.96;
 
+/**
+ * Tight bust-focused portrait crop rectangle on Kira's F0 cell (`256 × 256`, ~4:5 ratio)
+ * framing her cyber-visor, crimson hair, and upper armored jacket above the waist.
+ */
+export const KIRA_PORTRAIT_BUST_CROP = {
+  x: 56,
+  y: 10,
+  w: 116,
+  h: 136,
+} as const;
+
 export const KIRA_SHEET_OPTIONS: SpriteCutoutOptions = {
   removeInteriorWhite: true,
   minPocketArea: 14,

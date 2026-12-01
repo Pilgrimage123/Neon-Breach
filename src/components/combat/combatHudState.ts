@@ -66,13 +66,11 @@ export function computeSequentialEnemyHudState(
     const conditionActive = isIntentConditionMet(intent, {
       shieldAfterPlayer: shieldBeforeThisEnemy,
       colorPlayed,
-      battlefieldRule: combat.battlefieldRule,
     });
 
     if (
       !isDeadOrDying &&
       !enemy.staggered &&
-      !(enemy.sleepCounter && enemy.sleepCounter > 0) &&
       (intent.kind === 'attack' ||
         intent.kind === 'heavy' ||
         intent.kind === 'acid' ||
@@ -81,7 +79,6 @@ export function computeSequentialEnemyHudState(
       const incoming = getEffectiveEnemyIntentValue(enemy, intent, {
         shieldAfterPlayer: shieldBeforeThisEnemy,
         colorPlayed,
-        battlefieldRule: combat.battlefieldRule,
       });
       if (incoming > 0) {
         runningShield = Math.max(0, runningShield - incoming);

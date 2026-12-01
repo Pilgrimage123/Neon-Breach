@@ -34,8 +34,6 @@ export interface Tile {
   isBlight?: boolean;
   isTopDecked?: boolean;
   hexedByEnemyId?: string;
-  isHotPotato?: boolean;
-  isContagion?: boolean;
   isTemptation?: boolean;
   pierceBoost?: boolean;
   shieldAuraBonus?: number;
@@ -58,6 +56,8 @@ export interface OwnedSkillChip {
   defId: string;
 }
 
+export type VillainRouteId = 'dr_lindqvist' | 'lucian_kestrel';
+
 export type EnemyArchetype =
   | 'larva'
   | 'skitter'
@@ -67,7 +67,13 @@ export type EnemyArchetype =
   | 'mutdog'
   | 'feral_nurse'
   | 'brute'
-  | 'boss';
+  | 'boss'
+  | 'wirehead'
+  | 'headspace'
+  | 'venus_99'
+  | 'cranium_bot'
+  | 'chad_frame'
+  | 'lucian_boss';
 
 export type IntentKind =
   | 'attack'
@@ -84,10 +90,6 @@ export type EnemyPassiveKind =
   | 'none'
   | 'volatile_burst'
   | 'anchor_aegis'
-  | 'time_bomb'
-  | 'spike_retaliate'
-  | 'acid_jam'
-  | 'threshold_pip'
   | 'phase_gate';
 
 export type EnemyRoleColor = 'lime' | 'blue' | 'orange' | 'crimson' | 'violet' | 'gold' | 'apex';
@@ -95,8 +97,6 @@ export type EnemyRoleColor = 'lime' | 'blue' | 'orange' | 'crimson' | 'violet' |
 export type IntentConditionKind = 'if_no_shield' | 'if_play_attack' | 'if_play_tech';
 
 export type EnemyPropKind = 'plasma_barrel' | 'decoy_totem' | 'bio_husk';
-
-export type BattlefieldRuleKind = 'volatile_atmosphere' | 'magnetic_surge';
 
 export interface EnemyIntent {
   kind: IntentKind;
@@ -107,9 +107,8 @@ export interface EnemyIntent {
   condition?: IntentConditionKind;
   conditionBonus?: number;
   topDeckBlight?: boolean;
-  corrodeAmount?: number;
-  armorOnHit?: number;
   clawRend?: boolean;
+  jamTile?: boolean;
 }
 
 export interface EnemyUnit {
@@ -118,21 +117,22 @@ export interface EnemyUnit {
   hp: number;
   maxHp: number;
   armor: number;
+  shield?: number;
+  recurringShield?: number;
   shieldPips: number;
   maxShieldPips: number;
   passive: EnemyPassiveKind;
   roleColor: EnemyRoleColor;
   phaseGatePct?: number;
   phaseGateTriggered?: boolean;
+  venusForm?: 1 | 2 | 3;
+  bossPhase?: 1 | 2;
+  isProne?: boolean;
   intentCycle: EnemyIntent[];
   currentIntentIndex: number;
   enrageAtkBonus?: number;
-  enragedAlone?: boolean;
   staggered?: boolean;
   cloakedTurns?: number;
-  weaponBroken?: boolean;
-  desperationEnraged?: boolean;
-  sleepCounter?: number;
   isLootRunner?: boolean;
   escapeTurnsLeft?: number;
   bountyCredits?: number;
@@ -481,6 +481,7 @@ export interface ParCacheState {
 
 export interface CombatDirectorState {
   playerMetaPower: number;
+  villainRoute?: VillainRouteId;
   threatPool: number;
   threatRatePerTurn: number;
   heatStage: HeatStage;
@@ -539,12 +540,8 @@ export interface CombatState {
   failedAttempts?: number;
   mandateBreachPenaltyHp?: number;
   mandateBreachLootConfiscated?: boolean;
-  battlefieldRule?: BattlefieldRuleKind;
-  tugOfWarMeter?: number;
-  tugOfWarPurged?: boolean;
   mercyBonusAwarded?: boolean;
   lootBountyAwarded?: number;
-  edgeLockActive?: boolean;
   cradleObjective?: CradleObjectiveState;
   bloodlineResonanceActive?: TileType | null;
   blitzReflexCooldown?: number;
@@ -559,6 +556,7 @@ export type ScreenPhase = 'title' | 'map' | 'combat' | 'clinic' | 'chip_dealer' 
 export interface RunState {
   runId: string;
   seed: number;
+  villainRoute?: VillainRouteId;
   difficultyTier?: DifficultyTier;
   runResetsUsed?: number;
   screen: ScreenPhase;

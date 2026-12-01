@@ -3,9 +3,11 @@ import {
   ENEMY_TEMPLATES,
   MAX_HEIRLOOM_STACKS,
   SKILL_CHIPS_BY_ID,
+  isCharacterId,
 } from './data';
 import type {
   BestRunRecord,
+  CharacterId,
   CombatPhase,
   CyberImplantId,
   HeroState,
@@ -16,6 +18,7 @@ import type {
 const ACTIVE_RUN_KEY = 'neon_breach_active_run_v3';
 const ENCOUNTER_SNAPSHOT_KEY = 'neon_breach_encounter_start_v2';
 const BEST_RECORD_KEY = 'neon_breach_best_record_v2';
+const PREFERRED_HERO_KEY = 'neon_breach_preferred_hero_v1';
 
 const VALID_IMPLANT_SET = new Set<string>(CYBER_IMPLANT_IDS);
 const VALID_SCREEN_SET = new Set<ScreenPhase>([
@@ -152,14 +155,7 @@ export function parseAndValidateRun(raw: string | null): RunState | null {
       return null;
     }
 
-    if (
-      hero.characterId !== undefined &&
-      hero.characterId !== 'kira' &&
-      hero.characterId !== 'auraline' &&
-      hero.characterId !== 'zuri' &&
-      hero.characterId !== 'bozena' &&
-      hero.characterId !== 'leopold'
-    ) {
+    if (hero.characterId !== undefined && !isCharacterId(hero.characterId)) {
       return null;
     }
 
@@ -194,6 +190,13 @@ export function parseAndValidateRun(raw: string | null): RunState | null {
     hero.corrode = Math.max(0, hero.corrode);
     hero.credits = Math.max(0, hero.credits);
     hero.damageBoostPct = Math.max(0, hero.damageBoostPct);
+
+    if (
+      parsed.villainRoute !== 'dr_lindqvist' &&
+      parsed.villainRoute !== 'lucian_kestrel'
+    ) {
+      parsed.villainRoute = 'dr_lindqvist';
+    }
 
     if (
       parsed.difficultyTier !== undefined &&
@@ -299,9 +302,6 @@ export function parseAndValidateRun(raw: string | null): RunState | null {
         if (!enemy.roleColor) enemy.roleColor = tpl.roleColor;
         if (enemy.phaseGatePct === undefined) enemy.phaseGatePct = tpl.phaseGatePct;
         if (typeof enemy.staggered !== 'boolean') enemy.staggered = false;
-        if (typeof enemy.enragedAlone !== 'boolean') enemy.enragedAlone = false;
-        if (typeof enemy.weaponBroken !== 'boolean') enemy.weaponBroken = false;
-        if (typeof enemy.desperationEnraged !== 'boolean') enemy.desperationEnraged = false;
         if (!isFiniteNumber(enemy.turnDamageTaken)) enemy.turnDamageTaken = 0;
       }
       if (c.director && !Array.isArray(c.director.pendingReinforcements)) {
@@ -424,4 +424,15 @@ export function recordRunCompletion(
   };
   setStorageItem(BEST_RECORD_KEY, JSON.stringify(next));
   return next;
+}
+
+/** Loads the player's last-selected Hero ID from localStorage, if valid. */
+export function loadPreferredCharacter(): CharacterId | null {
+  const raw = getStorageItem(PREFERRED_HERO_KEY);
+  return isCharacterId(raw) ? raw : null;
+}
+
+/** Persists the player's selected Hero ID across sessions. */
+export function savePreferredCharacter(characterId: CharacterId): void {
+  setStorageItem(PREFERRED_HERO_KEY, characterId);
 }

@@ -1,3 +1,4 @@
+import { HERO_IDS } from '../../engine/data';
 import type { CharacterId } from '../../engine/types';
 import {
   type AuralineJuiceConfig,
@@ -34,13 +35,13 @@ export interface CombatHeroLabPanelProps {
   onChangeLeopoldConfig?: (next: LeopoldJuiceConfig) => void;
 }
 
-const HERO_IDS: readonly { id: CharacterId; label: string }[] = [
-  { id: 'kira', label: 'Kira' },
-  { id: 'auraline', label: 'Auraline' },
-  { id: 'zuri', label: 'Zuri' },
-  { id: 'bozena', label: 'Božena' },
-  { id: 'leopold', label: 'Leopold' },
-];
+const HERO_LAB_LABELS: Record<CharacterId, string> = {
+  kira: 'Kira',
+  auraline: 'Auraline',
+  zuri: 'Zuri',
+  bozena: 'Božena',
+  leopold: 'Leopold',
+};
 
 const HERO_CLIPS: readonly { mode: HeroAnimMode; keyHint?: string; label: string }[] = [
   { mode: 'idle', keyHint: '1', label: 'Idle' },
@@ -117,18 +118,18 @@ export function CombatHeroLabPanel({
 
       {onSwitchHero && (
         <div className="mb-2.5 flex items-center gap-1.5">
-          {HERO_IDS.map((hero) => (
+          {HERO_IDS.map((heroId) => (
             <button
-              key={hero.id}
+              key={heroId}
               type="button"
-              onClick={() => onSwitchHero(hero.id)}
+              onClick={() => onSwitchHero(heroId)}
               className={`flex-1 rounded px-2 py-1 text-[11px] font-bold uppercase cursor-pointer transition-colors ${
-                activeHeroId === hero.id
+                activeHeroId === heroId
                   ? 'bg-cyan-400 text-slate-950'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              {hero.label}
+              {HERO_LAB_LABELS[heroId]}
             </button>
           ))}
         </div>

@@ -22,6 +22,7 @@ import type {
   ParCacheState,
   PendingReinforcement,
   ReinforcementReason,
+  VillainRouteId,
 } from './types';
 
 export function createCombatDirector(
@@ -29,6 +30,7 @@ export function createCombatDirector(
   layer: number,
   hero: HeroState,
   difficultyTier: DifficultyTier = 3,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): CombatDirectorState {
   const diff = getDifficultyProfile(difficultyTier);
   const playerMetaPower = computePlayerMetaPower(hero);
@@ -110,6 +112,7 @@ export function createCombatDirector(
 
   return {
     playerMetaPower,
+    villainRoute,
     threatPool: startingThreat,
     threatRatePerTurn,
     heatStage: 'low',
@@ -146,8 +149,12 @@ export function createReinforcementUnit(
   isZeroReward = false,
   difficultyTier: DifficultyTier = 3,
 ): EnemyUnit {
-  const safeArchetype: Exclude<EnemyArchetype, 'boss'> =
-    archetype === 'boss' ? 'skitter' : archetype;
+  const safeArchetype: Exclude<EnemyArchetype, 'boss' | 'lucian_boss'> =
+    archetype === 'boss'
+      ? 'skitter'
+      : archetype === 'lucian_boss'
+        ? 'headspace'
+        : archetype;
   const tpl = ENEMY_TEMPLATES[safeArchetype];
   const scaledHp = computeSmartScaledEnemyHp(safeArchetype, tpl.maxHp, hpBonus, difficultyTier);
   const intentCycle = scaleEnemyIntentCycleForTier(tpl.intentCycle, difficultyTier);
@@ -161,10 +168,13 @@ export function createReinforcementUnit(
     hp: scaledHp,
     maxHp: scaledHp,
     armor: tpl.startingArmor + armorBonus,
+    shield: tpl.startingShield ?? 0,
+    recurringShield: tpl.recurringShield,
     shieldPips: tpl.startingShieldPips,
     maxShieldPips: tpl.startingShieldPips,
     passive: tpl.passive,
     roleColor: tpl.roleColor,
+    venusForm: safeArchetype === 'venus_99' ? 1 : undefined,
     intentCycle,
     currentIntentIndex: graceStartIdx,
     enrageAtkBonus: 0,
@@ -250,9 +260,17 @@ export function pickReinforcementArchetype(
   turn: number,
   budget: number,
   freeSlotCount = MAX_ACTIVE_BRIDGE_ENEMIES,
-): { archetype: Exclude<EnemyArchetype, 'boss'>; reason: ReinforcementReason } {
-  const rawPool: Array<Exclude<EnemyArchetype, 'boss'>> =
-    layer === 0
+): { archetype: Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>; reason: ReinforcementReason } {
+  const isLucian = director.villainRoute === 'lucian_kestrel';
+  const rawPool: Array<Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>> = isLucian
+    ? layer === 0
+      ? ['wirehead', 'headspace']
+      : nodeType === 'BOSS'
+        ? ['wirehead', 'headspace', 'venus_99', 'cranium_bot']
+        : layer === 1
+          ? ['wirehead', 'headspace', 'venus_99']
+          : ['wirehead', 'headspace', 'venus_99', 'cranium_bot', 'chad_frame']
+    : layer === 0
       ? ['larva', 'skitter']
       : nodeType === 'BOSS'
         ? ['larva', 'skitter', 'stinger', 'stalker', 'mutdog', 'feral_nurse']
@@ -265,30 +283,45 @@ export function pickReinforcementArchetype(
 
   const roll = deterministicHash(seed + turn * 131 + director.totalSpawnSequence * 37) % 100;
   const { attack, defense, tech, surges } = director.compositionCounts;
-  const canAdaptive = (arch: Exclude<EnemyArchetype, 'boss'>) =>
+  const canAdaptive = (arch: Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>) =>
     allowedSet.has(arch) && budget >= ARCHETYPE_THREAT_COST[arch];
 
   if (roll < 28) {
-    if (defense >= attack + 1 && canAdaptive('spitter')) {
-      return { archetype: 'spitter', reason: 'adaptive' };
-    }
-    if (defense >= attack + 1 && canAdaptive('stinger')) {
-      return { archetype: 'stinger', reason: 'adaptive' };
-    }
-    if (attack >= 1 && defense >= attack + 1 && canAdaptive('feral_nurse')) {
-      return { archetype: 'feral_nurse', reason: 'adaptive' };
-    }
-    if (attack > defense + 1 && canAdaptive('mutdog')) {
-      return { archetype: 'mutdog', reason: 'adaptive' };
-    }
-    if (attack > defense && surges === 0 && canAdaptive('skitter')) {
-      return { archetype: 'skitter', reason: 'adaptive' };
-    }
-    if (surges >= 1 && canAdaptive('stalker')) {
-      return { archetype: 'stalker', reason: 'adaptive' };
-    }
-    if (tech >= 2 && canAdaptive('stinger')) {
-      return { archetype: 'stinger', reason: 'adaptive' };
+    if (isLucian) {
+      if (defense >= attack + 1 && canAdaptive('venus_99')) {
+        return { archetype: 'venus_99', reason: 'adaptive' };
+      }
+      if (attack > defense + 1 && canAdaptive('cranium_bot')) {
+        return { archetype: 'cranium_bot', reason: 'adaptive' };
+      }
+      if (attack > defense && surges === 0 && canAdaptive('wirehead')) {
+        return { archetype: 'wirehead', reason: 'adaptive' };
+      }
+      if (surges >= 1 && canAdaptive('headspace')) {
+        return { archetype: 'headspace', reason: 'adaptive' };
+      }
+    } else {
+      if (defense >= attack + 1 && canAdaptive('spitter')) {
+        return { archetype: 'spitter', reason: 'adaptive' };
+      }
+      if (defense >= attack + 1 && canAdaptive('stinger')) {
+        return { archetype: 'stinger', reason: 'adaptive' };
+      }
+      if (attack >= 1 && defense >= attack + 1 && canAdaptive('feral_nurse')) {
+        return { archetype: 'feral_nurse', reason: 'adaptive' };
+      }
+      if (attack > defense + 1 && canAdaptive('mutdog')) {
+        return { archetype: 'mutdog', reason: 'adaptive' };
+      }
+      if (attack > defense && surges === 0 && canAdaptive('skitter')) {
+        return { archetype: 'skitter', reason: 'adaptive' };
+      }
+      if (surges >= 1 && canAdaptive('stalker')) {
+        return { archetype: 'stalker', reason: 'adaptive' };
+      }
+      if (tech >= 2 && canAdaptive('stinger')) {
+        return { archetype: 'stinger', reason: 'adaptive' };
+      }
     }
   }
 
@@ -298,7 +331,9 @@ export function pickReinforcementArchetype(
       ? affordable
       : allowedPool.length > 0
         ? [allowedPool[0]]
-        : (['larva'] as const);
+        : isLucian
+          ? (['wirehead'] as const)
+          : (['larva'] as const);
   const pickIdx =
     deterministicHash(seed + turn * 53 + director.totalSpawnSequence * 19) % candidates.length;
   return {

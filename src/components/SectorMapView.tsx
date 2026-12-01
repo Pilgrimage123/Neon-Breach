@@ -114,8 +114,8 @@ export function SectorMapView({
     [run.mapNodes, run.hero, lang, difficultyTier],
   );
   const bossTelegraph = useMemo(
-    () => getBossTelegraphIntel(lang, difficultyTier),
-    [lang, difficultyTier],
+    () => getBossTelegraphIntel(lang, difficultyTier, run.villainRoute ?? 'dr_lindqvist'),
+    [lang, difficultyTier, run.villainRoute],
   );
   const hasRecon =
     run.hero.implants.includes('synapse_overclock') ||
@@ -201,7 +201,13 @@ export function SectorMapView({
       new Map(
         run.mapNodes.map((n) => [
           n.id,
-          getNodeEncounterIntel(n, run.seed, lang, difficultyTier),
+          getNodeEncounterIntel(
+            n,
+            run.seed,
+            lang,
+            difficultyTier,
+            run.villainRoute ?? 'dr_lindqvist',
+          ),
         ]),
       ),
     [run.mapNodes, run.seed, lang, difficultyTier],
@@ -238,8 +244,8 @@ export function SectorMapView({
   const didDragRef = useRef(false);
 
   const metropolisDistricts = useMemo(
-    () => getMetropolisDistricts(totalCols, lang),
-    [totalCols, lang],
+    () => getMetropolisDistricts(totalCols, lang, run.villainRoute ?? 'dr_lindqvist'),
+    [totalCols, lang, run.villainRoute],
   );
   const currentLayer = useMemo(() => {
     const cur = run.mapNodes.find((n) => n.id === run.currentNodeId);

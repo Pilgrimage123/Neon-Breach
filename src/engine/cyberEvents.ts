@@ -1,5 +1,5 @@
 import type { Language } from '../i18n/translations';
-import type { CyberEvent, HeroState, MapNode } from './types';
+import type { CyberEvent, HeroState, MapNode, VillainRouteId } from './types';
 
 export const CYBER_EVENT_TEMPLATES: CyberEvent[] = [
   {
@@ -402,6 +402,109 @@ export const DYNASTY_EVENT_TEMPLATES: CyberEvent[] = [
   },
 ];
 
+export const AEVUM_EVENT_TEMPLATES: CyberEvent[] = [
+  {
+    id: 'aevum_longevity_kiosk',
+    title: 'Aevum Longevity Pop-Up Kiosk',
+    subtitle: 'Frictionless Perfection Booth · "Patch Out Aging Today!"',
+    story: 'A sleek white kiosk promises zero grief and eternal youth—for a price.',
+    choices: [
+      {
+        id: 'aevum_protocol_shot',
+        label: 'Accept Protocol Booster',
+        description: '💔 -6 HP · ⚔ +20% DMG · ⚡ +25% Overdrive',
+        hpCost: 6,
+        rewardDamageBoostPct: 20,
+        rewardOverdrive: 25,
+      },
+      {
+        id: 'aevum_comfort_neighbor',
+        label: 'Walk a Grieving Neighbor Home',
+        description: '💚 +14 HP · 🪙 +15 CR',
+        rewardHp: 14,
+        rewardCredits: 15,
+      },
+      {
+        id: 'aevum_scrap_kiosk',
+        label: 'Dismantle Kiosk Telemetry',
+        description: '💎 +2 Nanites · 🪙 +15 CR',
+        rewardNanites: 2,
+        rewardCredits: 15,
+      },
+    ],
+  },
+  {
+    id: 'wirehead_bliss_lounge',
+    title: 'Wirehead Bliss Lounge',
+    subtitle: '"Zero Negative Valence, Brother!"',
+    story: 'Smiling bio-hackers sit in dopamine halos, blind to the sky-bridge.',
+    choices: [
+      {
+        id: 'wirehead_overclock',
+        label: 'Tap the Dopamine Relay',
+        description: '💔 -5 HP · ⚡ Fill Overdrive to 100%',
+        hpCost: 5,
+        rewardOverdrive: 100,
+      },
+      {
+        id: 'wirehead_unplug',
+        label: 'Unplug Halos & Wake Neighbors',
+        description: '💚 +12 HP · 🪙 +25 CR',
+        rewardHp: 12,
+        rewardCredits: 25,
+      },
+      {
+        id: 'wirehead_salvage',
+        label: 'Salvage Halo Capacitors',
+        description: '🪙 +35 CR · 💎 +1 Nanite',
+        rewardCredits: 35,
+        rewardNanites: 1,
+      },
+    ],
+  },
+];
+
+const AEVUM_EVENT_CS: Record<string, CyberEventTextCopy> = {
+  aevum_longevity_kiosk: {
+    title: 'Pop-up stánek dlouhověkosti Aevum',
+    subtitle: 'Kiosek bezchybného života · „Opravte stárnutí ještě dnes!“',
+    story: 'Bílý kiosek slibuje svět bez žalu a smrti — za cenu lidské přirozenosti.',
+    choices: {
+      aevum_protocol_shot: {
+        label: 'Přijmout Protokolový booster',
+        description: '💔 -6 HP · ⚔ +20% DMG · ⚡ +25% Overdrive',
+      },
+      aevum_comfort_neighbor: {
+        label: 'Doprovodit truchlícího souseda',
+        description: '💚 +14 HP · 🪙 +15 CR',
+      },
+      aevum_scrap_kiosk: {
+        label: 'Rozebrat telemetrii stánku',
+        description: '💎 +2 Nanity · 🪙 +15 CR',
+      },
+    },
+  },
+  wirehead_bliss_lounge: {
+    title: 'Wirehead salónek blaženosti',
+    subtitle: '„Nulová negativní valence, bratře!“',
+    story: 'Usmívající se bio-hackeři sedí v dopaminových svatozářích, odtržení od reality.',
+    choices: {
+      wirehead_overclock: {
+        label: 'Napojit se na dopaminové relé',
+        description: '💔 -5 HP · ⚡ Plný Overdrive 100 %',
+      },
+      wirehead_unplug: {
+        label: 'Odpojit svatozáře a probudit sousedy',
+        description: '💚 +12 HP · 🪙 +25 CR',
+      },
+      wirehead_salvage: {
+        label: 'Vymontovat kondenzátory svatozáří',
+        description: '🪙 +35 CR · 💎 +1 Nanit',
+      },
+    },
+  },
+};
+
 export function localizeCyberEvent(event: CyberEvent, lang: Language = 'en'): CyberEvent {
   if (lang !== 'cs') {
     return {
@@ -409,7 +512,7 @@ export function localizeCyberEvent(event: CyberEvent, lang: Language = 'en'): Cy
       choices: event.choices.map((c) => ({ ...c })),
     };
   }
-  const cs = CYBER_EVENT_CS[event.id];
+  const cs = CYBER_EVENT_CS[event.id] ?? AEVUM_EVENT_CS[event.id];
   if (!cs) {
     return {
       ...event,
@@ -435,16 +538,25 @@ const ALL_EVENT_TEMPLATES: readonly CyberEvent[] = [
   ...DYNASTY_EVENT_TEMPLATES,
 ];
 
+const LUCIAN_EVENT_TEMPLATES: readonly CyberEvent[] = [
+  ...AEVUM_EVENT_TEMPLATES,
+  CYBER_EVENT_TEMPLATES[1],
+  CYBER_EVENT_TEMPLATES[2],
+  ...DYNASTY_EVENT_TEMPLATES,
+];
+
 export function getCyberEventForNode(
   node: MapNode,
   seed: number,
   _hero: HeroState,
   lang: Language = 'en',
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): CyberEvent {
   const badgeTemplate = node.districtBadge
     ? DYNASTY_EVENT_TEMPLATES.find((tpl) => tpl.id === node.districtBadge)
     : undefined;
   const hash = Math.abs(seed * 31 + node.layer * 13 + node.lane * 7);
-  const template = badgeTemplate ?? ALL_EVENT_TEMPLATES[hash % ALL_EVENT_TEMPLATES.length];
+  const pool = villainRoute === 'lucian_kestrel' ? LUCIAN_EVENT_TEMPLATES : ALL_EVENT_TEMPLATES;
+  const template = badgeTemplate ?? pool[hash % pool.length];
   return localizeCyberEvent(template, lang);
 }

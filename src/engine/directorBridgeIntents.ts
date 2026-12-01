@@ -12,7 +12,7 @@ import type {
 
 export const MAX_ACTIVE_BRIDGE_ENEMIES = 6;
 
-export const ARCHETYPE_THREAT_COST: Record<Exclude<EnemyArchetype, 'boss'>, number> = {
+export const ARCHETYPE_THREAT_COST: Record<Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>, number> = {
   larva: ARCHETYPE_THREAT_RATING.larva,
   skitter: ARCHETYPE_THREAT_RATING.skitter,
   stinger: ARCHETYPE_THREAT_RATING.stinger,
@@ -21,6 +21,11 @@ export const ARCHETYPE_THREAT_COST: Record<Exclude<EnemyArchetype, 'boss'>, numb
   mutdog: ARCHETYPE_THREAT_RATING.mutdog,
   feral_nurse: ARCHETYPE_THREAT_RATING.feral_nurse,
   brute: ARCHETYPE_THREAT_RATING.brute,
+  wirehead: ARCHETYPE_THREAT_RATING.wirehead,
+  headspace: ARCHETYPE_THREAT_RATING.headspace,
+  venus_99: ARCHETYPE_THREAT_RATING.venus_99,
+  cranium_bot: ARCHETYPE_THREAT_RATING.cranium_bot,
+  chad_frame: ARCHETYPE_THREAT_RATING.chad_frame,
 };
 
 export function deterministicHash(seed: number): number {
@@ -32,7 +37,7 @@ export function deterministicHash(seed: number): number {
 }
 
 export function getEnemySlotSpan(archetype: EnemyArchetype): number {
-  return archetype === 'brute' ? 2 : 1;
+  return archetype === 'brute' || archetype === 'chad_frame' ? 2 : 1;
 }
 
 export function getOccupiedBridgeSlotCount(
@@ -71,7 +76,6 @@ export function computePlayerMetaPower(hero: HeroState): number {
 export interface EnemyIntentContext {
   shieldAfterPlayer?: number;
   colorPlayed?: 'attack' | 'defense' | 'tech' | null;
-  battlefieldRule?: 'volatile_atmosphere' | 'magnetic_surge';
 }
 
 export function isIntentConditionMet(
@@ -97,9 +101,6 @@ export function getEffectiveEnemyIntentValue(
     EnemyUnit,
     | 'staggered'
     | 'enrageAtkBonus'
-    | 'weaponBroken'
-    | 'desperationEnraged'
-    | 'sleepCounter'
     | 'propKind'
     | 'isLootRunner'
     | 'escaped'
@@ -109,7 +110,6 @@ export function getEffectiveEnemyIntentValue(
 ): number {
   if (
     enemy.staggered ||
-    (enemy.sleepCounter !== undefined && enemy.sleepCounter > 0) ||
     Boolean(enemy.propKind) ||
     Boolean(enemy.isLootRunner) ||
     Boolean(enemy.escaped)
@@ -136,21 +136,10 @@ export function getEffectiveEnemyIntentValue(
     intent.kind === 'leech' ||
     intent.kind === 'charge'
   ) {
-    const raw = Math.max(
+    return Math.max(
       intent.value > 0 ? 1 : 0,
       intent.value + bonus + condBonus,
     );
-    if (ctx?.battlefieldRule === 'volatile_atmosphere' && raw > 0) {
-      return Math.round(raw * 1.25);
-    }
-    return raw;
-  }
-  if (
-    (intent.kind === 'armor' || intent.kind === 'bolster') &&
-    ctx?.battlefieldRule === 'magnetic_surge' &&
-    intent.value > 0
-  ) {
-    return intent.value + 2;
   }
   return intent.value;
 }

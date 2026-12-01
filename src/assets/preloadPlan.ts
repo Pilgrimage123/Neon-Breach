@@ -84,6 +84,8 @@ export function buildBackgroundTaskOrder(selectedChar: CharacterId): string[] {
       'char:auraline',
       'char:zuri',
       'char:zuri_drones',
+      'char:kira_emote',
+      'char:zuri_emote',
       'char:bozena',
       'char:baron',
     ];
@@ -107,6 +109,8 @@ export function buildBackgroundTaskOrder(selectedChar: CharacterId): string[] {
       'char:auraline',
       'char:zuri',
       'char:zuri_drones',
+      'char:kira_emote',
+      'char:zuri_emote',
       'char:leopold',
     ];
   }

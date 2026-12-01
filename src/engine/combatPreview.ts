@@ -4,12 +4,8 @@ import {
   BLIGHT_HOLD_CHIP_DAMAGE,
   HEX_ARMOR_AMOUNT,
   HEX_HEAL_AMOUNT,
-  HOT_POTATO_PASS_DAMAGE,
-  HOT_POTATO_SELF_DAMAGE,
-  PUSTULE_RUPTURE_CORRODE,
   TEMPTATION_CLEAVE_BONUS,
   absorbHeroDamage,
-  applyDamageToEnemy,
   getSurgeThreshold,
   hasHostileLivingEnemies,
   hasImplant,
@@ -120,24 +116,10 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
   const cleanMatching = matching.filter((t) => !t.isBlight);
   const blightPurgeCount = color === 'tech' ? matching.filter((t) => t.isBlight).length : 0;
 
-  const contagionDiscardIdxSet = new Set<number>();
-  combat.board.forEach((tile, idx) => {
-    if (tile.type === color && !tile.isJammed && tile.isContagion) {
-      for (const adjIdx of [idx - 1, idx + 1]) {
-        const adj = combat.board[adjIdx];
-        if (adj && (adj.type !== color || adj.isJammed)) {
-          contagionDiscardIdxSet.add(adjIdx);
-        }
-      }
-    }
-  });
-  const contagionDiscardedCount = contagionDiscardIdxSet.size;
-  const hotPotatoPassedDamage =
-    matching.filter((t) => Boolean(t.isHotPotato)).length * HOT_POTATO_PASS_DAMAGE;
   const temptationCleaveBonus =
     matching.filter((t) => Boolean(t.isTemptation)).length * TEMPTATION_CLEAVE_BONUS;
 
-  const stayCount = Math.max(0, combat.board.length - matching.length - contagionDiscardedCount);
+  const stayCount = Math.max(0, combat.board.length - matching.length);
   const surgeTriggered = cleanMatching.length >= surgeThreshold;
   const dudCount = cleanMatching.filter((t) => isReactorCoreTile(t)).length;
   const armorGained = dudCount * (heroSpec.dudArmorPerTile ?? 0);
@@ -210,8 +192,8 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
   const withSurvivingHexBonuses = (preview: TurnPreview): TurnPreview => {
     const enriched: TurnPreview = {
       ...preview,
-      hotPotatoPassedDamage,
-      contagionDiscardedCount,
+      hotPotatoPassedDamage: 0,
+      contagionDiscardedCount: 0,
       temptationCleaveBonus,
     };
     if (activeHexCasterIds.size === 0) {
@@ -251,10 +233,7 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
       baseDamage += 2;
     }
     const rawTotal = Math.floor(baseDamage * (1 + damageBoostPct / 100));
-    const baseTotal =
-      combat.battlefieldRule === 'volatile_atmosphere' && rawTotal > 0
-        ? Math.round(rawTotal * 1.25)
-        : rawTotal;
+    const baseTotal = rawTotal;
     const frontEnemy = combat.enemies.find((e) => e.hp > 0 && !e.escaped);
     const frontIntent = frontEnemy ? getSafeEnemyIntent(frontEnemy).intent : undefined;
     const toucheTriggered = Boolean(
@@ -271,20 +250,8 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
     const totalDamage = baseTotal + toucheBonusDamage;
     const cleaveDamage = surgeTriggered ? Math.floor(totalDamage * 0.5) : 0;
     const armorPiercing = hasImplant(implants, 'piercing_katana') || storkPierceBoost;
-    const retaliateDamage = (() => {
-      if (surgeTriggered) return 0;
-      const front = combat.enemies.find((e) => e.hp > 0 && !e.escaped);
-      if (!front || front.passive !== 'spike_retaliate') return 0;
-      const simHit = applyDamageToEnemy(front, totalDamage, armorPiercing ? 0.4 : 0, false);
-      return simHit.defeated ? 0 : 3;
-    })();
-    const pustuleRuptureCorrode = (() => {
-      if (surgeTriggered || totalDamage <= 0) return 0;
-      const front = combat.enemies.find((e) => e.hp > 0 && !e.escaped);
-      if (!front || front.passive !== 'acid_jam' || front.propKind) return 0;
-      const simHit = applyDamageToEnemy(front, totalDamage, armorPiercing ? 0.4 : 0, false);
-      return simHit.defeated ? 0 : PUSTULE_RUPTURE_CORRODE;
-    })();
+    const retaliateDamage = 0;
+    const pustuleRuptureCorrode = 0;
     const unleashedMaulHits =
       heroSpec.tightLeash && currentLeashTension > 0 && cleanMatching.length > 0
         ? currentLeashTension
@@ -350,10 +317,8 @@ export function previewColorResolution(run: RunState, color: TileType): TurnPrev
     if (run.hero.scionAlliedHouse === 'house_valkyr' && cleanMatching.length > 0) {
       rawShield += 3;
     }
-    const magneticBonus =
-      combat.battlefieldRule === 'magnetic_surge' && cleanMatching.length > 0 ? 2 : 0;
     const shieldGained =
-      Math.max(0, rawShield - run.hero.corrode) + magneticBonus + storkShieldBonus + droneShieldBonus;
+      Math.max(0, rawShield - run.hero.corrode) + storkShieldBonus + droneShieldBonus;
     const surgeReflect = surgeTriggered ? 8 : 0;
     return withSurvivingHexBonuses({
       color,
@@ -493,9 +458,7 @@ export function previewHeroThreat(
     if (enemy.hp <= 0 || enemy.escaped) continue;
     const { intent } = getSafeEnemyIntent(enemy);
     if (intent && isDamagingIntent(intent)) {
-      baselineIncoming += getEffectiveEnemyIntentValue(enemy, intent, {
-        battlefieldRule: combat.battlefieldRule,
-      });
+      baselineIncoming += getEffectiveEnemyIntentValue(enemy, intent);
     }
   }
 
@@ -580,7 +543,6 @@ export function previewHeroThreat(
       const intentCtx = {
         shieldAfterPlayer: simShield,
         colorPlayed,
-        battlefieldRule: combat.battlefieldRule,
       };
       const incoming = getEffectiveEnemyIntentValue(enemy, intent, intentCtx);
       if (!isDamagingIntent(intent) || enemy.staggered || incoming <= 0) continue;
@@ -608,8 +570,6 @@ export function previewHeroThreat(
         if (unblockedAcidHit && enemy.archetype === 'boss') {
           willJamTile = true;
         }
-      } else if (intent.corrodeAmount && intent.corrodeAmount > 0) {
-        corrodeGained += intent.corrodeAmount;
       }
     }
   }
@@ -630,29 +590,13 @@ export function previewHeroThreat(
     nonRetHpDamage += absBlight.hpDamage;
   }
 
-  const unresolvedHotPotatoCount =
-    hpBeforeEnemies > 0 && hostilesRemain
-      ? combat.board.filter((t) => t.isHotPotato && (t.type !== colorPlayed || t.isJammed)).length
-      : 0;
-  const hotPotatoSelfDamage = unresolvedHotPotatoCount * HOT_POTATO_SELF_DAMAGE;
-  if (hotPotatoSelfDamage > 0) {
-    rawIncomingDamage += hotPotatoSelfDamage;
-    const absPotato = absorbHeroDamage(simShield, simArmor, hotPotatoSelfDamage);
-    simShield = absPotato.nextShield;
-    simArmor = absPotato.nextArmor;
-    blockedDamage += absPotato.blockedByShield + absPotato.blockedByArmor;
-    armorAbsorbed += absPotato.blockedByArmor;
-    hpDamageTaken += absPotato.hpDamage;
-    nonRetHpDamage += absPotato.hpDamage;
-  }
-
   const projectedHp =
     hpBeforeEnemies <= 0 ? 0 : Math.max(0, hpBeforeEnemies - nonRetHpDamage);
   const hpLossOnBar = Math.max(0, hero.hp - projectedHp);
   const preventedDamageByKills = Math.max(
     0,
     baselineIncoming -
-      (rawIncomingDamage - retaliateDamage - blightChipDamage - hotPotatoSelfDamage),
+      (rawIncomingDamage - retaliateDamage - blightChipDamage),
   );
   const willDie = hero.hp > 0 && hpDamageTaken > 0 && projectedHp <= 0;
 
@@ -677,7 +621,7 @@ export function previewHeroThreat(
     willJamTile,
     conditionalBonusDamage,
     blightChipDamage,
-    hotPotatoSelfDamage,
+    hotPotatoSelfDamage: 0,
     hexHealTriggered,
   };
 }

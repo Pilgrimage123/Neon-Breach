@@ -52,9 +52,9 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
         },
         {
           name: 'Úhybný skok',
-          badge: 'Plné krytí Štítem → -1 CD',
+          badge: 'Plné krytí Štítem → -1 CD (1×/tah)',
           description:
-            'Plné vykrytí útoku mutanta pomocí Štítu (0 ztráty Zdraví) spustí akrobatický úhyb, který zkrátí přebíjení Bleskového reflexu o -1 tah.',
+            'Plné vykrytí útoku mutanta pomocí Štítu (0 ztráty Zdraví) spustí akrobatický úhyb, který zkrátí přebíjení Bleskového reflexu o -1 tah (max 1× za tah).',
         },
         {
           name: 'Hybnost držených dílků',
@@ -198,7 +198,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
           name: 'Touché (Trestání záměru)',
           badge: 'Útok proti útočnému záměru → +5 DMG · +4 Omráčení',
           description:
-            'Provedení Útoku proti přednímu mutantovi, který signalizuje Útok, Silný úder nebo Výpad, zasáhne přímo jeho odkrytí za +5 bonusového DMG a +4 tlaku na Prolomení postoje.',
+            'Provedení Útoku proti přednímu mutantovi, který signalizuje Útok, Silný úder, Výpad, Kyselinu nebo Vysátí, zasáhne přímo jeho odkrytí za +5 bonusového DMG a +4 tlaku na Prolomení postoje.',
         },
         {
           name: 'Šermířský arzenál En Garde',
@@ -210,7 +210,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       overdriveRule:
         'Dostupné při 100 % Overdrive [Mezerník]. Velká flèche je volná akce (0 AP), při které Leopold v akrobatickém výskoku zasáhne všechny mutanty světelným kordem a dopadne do střehu En Garde.',
       overdriveBreakdown: [
-        'Udělí 15 průrazného DMG VŠEM živým mutantům.',
+        'Udělí 15 průrazného DMG a +4 tlaku na Prolomení postoje VŠEM živým mutantům.',
         'Okamžitě přidá +12 Štítu pro vyvolání Riposty při odvetě.',
         'Neukončí tah (0 AP), takže můžeš ihned navázat Útokem Touché.',
       ],
@@ -228,7 +228,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       mechanics:
         'Běžný Útok a protiúder z Přetížení Obrany nejprve ubírají Brnění — to pohltí 90 % poškození, dokud neklesne na 0 (10 % projde do Zdraví). Brnění zůstává mezi tahy. Volitelné Kvantizované měřítko zobrazuje Zdraví a Brnění v přehledných krocích po 5 bodech.',
       tacticalTip:
-        'Brnění mutantů prolomíš Přetížením Útoku (4+ dílky zničí celé přední Brnění), TECH Drcením (-8 nebo -10 BRN všem), Fázovým emitorem čepele (40 % průraz) nebo Leopoldovým Overdrivem Velká fleš (100 % průraz).',
+        'Brnění mutantů prolomíš Přetížením Útoku (4+ dílky zničí celé přední Brnění), TECH Drcením (-8 nebo -10 BRN všem), Fázovým emitorem čepele (40 % průraz) nebo Leopoldovým Overdrivem Velká flèche (100 % průraz).',
       keywords: ['brnění', 'brn', 'armor', 'aegis', 'kvantizované měřítko'],
     },
     shield: {
@@ -276,7 +276,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: 'Zásah přímo do HP',
       summary: 'Poškození, které obchází Brnění mutantů a míří přímo do Zdraví.',
       mechanics:
-        'Leopoldův Overdrive Velká fleš, Odplata, Bio-exploze, Zuriin Solární jestřáb i průrazné TECH pulzy obcházejí Brnění ze 100 %. Fázový emitor čepele propustí skrz Brnění 40 % poškození každého Útoku. Aktivní Aegis Pip (◆) však stále pohltí celý zásah.',
+        'Leopoldův Overdrive Velká flèche, Riposta, Bio-exploze, Zuriin Solární jestřáb i průrazné TECH pulzy obcházejí Brnění ze 100 %. Fázový emitor čepele propustí skrz Brnění 40 % poškození každého Útoku. Aktivní Aegis Pip (◆) však stále pohltí celý zásah.',
       tacticalTip:
         'Skvělé proti Krunýřovým kolosům nebo skupinám posíleným Aegis projekcí (+4 Brnění všem).',
       keywords: ['průraz', 'pierce', 'brnění', 'čepel', 'emitor'],
@@ -302,19 +302,19 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       keywords: ['rozmach', 'cleave', 'plošné', 'přetížení'],
     },
     riposte: {
-      term: 'Odplata, Protiúder a Odraz',
+      term: 'Riposta, Protiúder a Odraz',
       shortTag: 'Obranný protiúder',
-      summary: 'Poškození vrácené mutantovi přes Leopoldovu Odplatu, Přetížení Obrany nebo Kinetický reflektor.',
+      summary: 'Poškození vrácené mutantovi přes Leopoldovu Ripostu, Přetížení Obrany nebo Kinetický reflektor.',
       mechanics:
-        'Leopoldova Odplata vyšle okamžitý průrazný výpad za 5 DMG pokaždé, když mutant zaútočí do jeho Štítu. Přetížení Obrany udělí 8 protiúderného DMG přednímu mutantovi a Kinetický reflektor vrátí 3 DMG útočníkovi zachycenému Štítem či Brněním.',
+        'Leopoldova Riposta vyšle okamžitý průrazný výpad za 5 DMG pokaždé, když mutant zaútočí do jeho Štítu. Přetížení Obrany udělí 8 protiúderného DMG přednímu mutantovi a Kinetický reflektor vrátí 3 DMG útočníkovi zachycenému Štítem či Brněním.',
       tacticalTip:
-        'Spoj Leopoldovu Odplatu se silnými tahy Obrany pro bezplatné praskání Aegis Pipů.',
-      keywords: ['odveta', 'odplata', 'odraz', 'riposte', 'obrana', 'reflektor', 'leopold'],
+        'Spoj Leopoldovu Ripostu se silnými tahy Obrany pro bezplatné praskání Aegis Pipů.',
+      keywords: ['odveta', 'odplata', 'odraz', 'riposte', 'riposta', 'obrana', 'reflektor', 'leopold'],
     },
     tile_pool: {
       term: 'Hlavní zásobník dílků a Paměť',
       shortTag: 'Zásobník a RAM',
-      summary: 'Trvalý zásobník vrozených dílků hrdinky doplněný o dílky z aktivních AI čipů dovedností do limitu Paměti (RAM).',
+      summary: 'Trvalý zásobník vrozených dílků hrdiny doplněný o dílky z aktivních AI čipů dovedností do limitu Paměti (RAM).',
       mechanics:
         'Každý AI čip dovednosti zabírá určitou Paměť (RAM) a přidává 1–3 dílky do Hlavního zásobníku dílků. Mimo boj můžeš čipy instalovat, ukládat do Trezoru čipů či rozebrat v okně Čipy a Pool. V boji leží na desce 6 dílků (až 9 s Nabitím).',
       tacticalTip:
@@ -338,7 +338,7 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       mechanics:
         'Přetížení Útoku: Zničí celé Brnění předního cíle + 50 % rozmach všem ostatním. Přetížení Obrany: Udělí 8 DMG přednímu mutantovi. Přetížení TECH: Přidá +15 % Overdrive a +6 Štítu.',
       tacticalTip:
-        'Sleduj pruh Příští dílky, abys věděla, kdy ti další dobírání doplní 4 dílky stejné barvy.',
+        'Sleduj pruh Příští dílky, abys věděl, kdy ti další dobírání doplní 4 dílky stejné barvy.',
       keywords: ['přetížení', 'surge', 'rezonátor', 'rozmach', 'dílky', 'dlaždice'],
     },
     overdrive: {
@@ -346,10 +346,10 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       shortTag: '0 AP manévr',
       summary: '100% nabitý speciální manévr hrdiny (0 AP, neukončí tah), který udělí plošné poškození a unikátní efekt.',
       mechanics:
-        'Nabíjení za dílek: Kira +10 % ATK / +4 % DEF / +12 % TECH; Auraline +15 % Jádro reaktoru či TECH / +5 % ATK/DEF; Zuri +20 % TECH / +4 % ATK/DEF; Božena +6 % ATK / +10 % DEF / +10 % TECH; Leopold +8 % ATK / +10 % DEF / +8 % TECH. Spuštění Overdrive vynuluje OD, zasáhne VŠECHNY mutanty (Leopoldova Velká fleš má 100% průraz), očistí desku od Bloku/Kletby/Strusky a NEUKONČÍ tah.',
+        'Nabíjení za dílek: Kira +10 % ATK / +4 % DEF / +12 % TECH; Auraline +15 % Jádro reaktoru či TECH / +5 % ATK/DEF; Zuri +20 % TECH / +4 % ATK/DEF; Božena +6 % ATK / +10 % DEF / +10 % TECH; Leopold +8 % ATK / +10 % DEF / +8 % TECH. Spuštění Overdrive vynuluje OD, zasáhne VŠECHNY mutanty (Leopoldova Velká flèche má 100% průraz), očistí desku od Bloku/Kletby/Strusky a NEUKONČÍ tah.',
       tacticalTip:
         'Spusť Energetický dropkick Kiry (12 vpřed + odkop + 10 plošně + 8 Štít) nebo Protokol Solární roj Zuri (-12 BRN všem) PŘED aktivací Útoku ve stejném tahu!',
-      keywords: ['overdrive', 'od', 'mezerník', 'dropkick', 'salva', 'roj', 'verdikt', 'fleš'],
+      keywords: ['overdrive', 'od', 'mezerník', 'dropkick', 'salva', 'roj', 'verdikt', 'flèche', 'fleš'],
     },
     corrode: {
       term: 'Koroze (KOR)',
@@ -480,6 +480,26 @@ export const CS_CODEX_TRANSLATIONS: CodexTranslationPack = {
       tacticalTip:
         'Pomocí Prohozu [R] přitáhni útočícího či nabíjejícího mutanta dopředu, aby každý Útok spustil Touché.',
       keywords: ['touche', 'touché', 'leopold', 'omráčení', 'duelista'],
+    },
+    lucian_kestrel: {
+      term: 'Lucian Kestrel',
+      shortTag: 'Boss Věže Aevum',
+      summary: 'CEO Aevum Labs kážící dokonalost bez bolesti, dokud jeho prázdná figurína při 50 % HP nepraskne a neodhalí Mozek Ouroboros.',
+      mechanics:
+        'V 1. fázi střídá průrazné paprsky, léčení Protokolovým boosterem a těžké údery ÚNIKOVÉ RYCHLOSTI. Při 50 % HP se rozpadne v Mozek Ouroboros (+8 Brnění, +1 Aegis Pip) se Synaptickou bouří a Rekompilací.',
+      tacticalTip:
+        'Šetři si útočné sady nebo Overdrive přes 50% hranici, abys mohl ve 2. fázi okamžitě přerušit Rekompilaci.',
+      keywords: ['lucian', 'kestrel', 'aevum', 'ouroboros', 'transhuman'],
+    },
+    self_recompile: {
+      term: 'Sebe-rekompilace',
+      shortTag: 'Léčivá smyčka Ourobora',
+      summary: 'Nabíjecí signalizace 2. fáze Mozku Ouroboros, která obnoví 14 HP a +6 Brnění, pokud ji nepřeruší Omráčení.',
+      mechanics:
+        'Signalizuje 1 tah nabíjení před vyléčením 14 HP a přidáním +6 Brnění. Zásah za 16+ DMG v jednom tahu spustí Prolomení postoje a léčení zruší.',
+      tacticalTip:
+        'Když Mozek Ouroboros začne nabíjet Sebe-rekompilaci, udeř 4+ Útokem nebo Overdrivem.',
+      keywords: ['rekompilace', 'ouroboros', 'omráčení', 'léčení'],
     },
   },
 };

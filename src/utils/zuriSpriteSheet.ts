@@ -30,6 +30,17 @@ export const ZURI_CANONICAL_HEIGHT = 214;
 export const ZURI_DRONES_SHEET_WIDTH = 2172;
 export const ZURI_DRONES_SHEET_HEIGHT = 724;
 
+/**
+ * Tight bust-focused portrait crop rectangle on Zuri's F8 idle cell (`216 × 237`, ~4:5 ratio)
+ * framing her face, visor, sculpted locs, and solar-command pauldrons above the hover-rig.
+ */
+export const ZURI_PORTRAIT_BUST_CROP = {
+  x: 34,
+  y: 8,
+  w: 120,
+  h: 140,
+} as const;
+
 export const ZURI_SHEET_OPTIONS: SpriteCutoutOptions = {
   removeDarkBackground: true,
   saturationScale: 0.8,

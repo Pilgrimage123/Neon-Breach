@@ -28,6 +28,12 @@ test('all 9 enemy archetypes map to biologically grounded blood profiles', () =>
     feral_nurse: { id: 'chitinous_ichor_magenta', veins: true, minIri: 0.2 },
     brute: { id: 'chitinous_ichor_orange', veins: true, minIri: 0.2 },
     boss: { id: 'chitinous_ichor_apex', veins: true, minIri: 0.5 },
+    wirehead: { id: 'hemocyanin', veins: false, minIri: 0 },
+    headspace: { id: 'hemocyanin', veins: false, minIri: 0 },
+    venus_99: { id: 'chitinous_ichor_magenta', veins: true, minIri: 0.2 },
+    cranium_bot: { id: 'sulfur_violet', veins: false, minIri: 0.9 },
+    chad_frame: { id: 'chitinous_ichor_orange', veins: true, minIri: 0.2 },
+    lucian_boss: { id: 'chitinous_ichor_apex', veins: true, minIri: 0.5 },
   };
 
   for (const [arch, rule] of Object.entries(expected) as Array<

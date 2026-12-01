@@ -28,7 +28,9 @@ export type GlossaryTermId =
   | 'optical_cloak'
   | 'blitz_reflex'
   | 'tight_leash'
-  | 'touche';
+  | 'touche'
+  | 'lucian_kestrel'
+  | 'self_recompile';
 
 export interface GlossaryEntryText {
   term: string;

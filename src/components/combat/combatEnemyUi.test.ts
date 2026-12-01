@@ -20,7 +20,7 @@ function makeEnemy(overrides: Partial<EnemyUnit> = {}): EnemyUnit {
     armor: 8,
     shieldPips: 0,
     maxShieldPips: 0,
-    passive: 'threshold_pip',
+    passive: 'none',
     roleColor: 'crimson',
     intentCycle: [
       { kind: 'heavy', value: 13 },
@@ -197,7 +197,7 @@ test('computeEnemyArmorPreview handles partial absorb, full absorb, armor break,
     hp: 18,
     maxHp: 22,
     armor: 6,
-    passive: 'spike_retaliate',
+    passive: 'none',
     roleColor: 'crimson',
   });
   const backBurstPrev = computeEnemyArmorPreview(
@@ -231,7 +231,7 @@ test('intent formatters never expose enemy attack names in EN or CS', () => {
 
   const intents: EnemyIntent[] = [
     { kind: 'attack', value: 7 },
-    { kind: 'attack', value: 7, corrodeAmount: 2, armorOnHit: 3, clawRend: true },
+    { kind: 'attack', value: 7, clawRend: true },
     { kind: 'heavy', value: 13 },
     { kind: 'acid', value: 5, secondaryValue: 2 },
     { kind: 'armor', value: 8 },

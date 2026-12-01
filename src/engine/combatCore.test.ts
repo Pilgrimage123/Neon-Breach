@@ -402,61 +402,6 @@ test('all 10 cybernetic implants function deterministically in combat preview & 
   const afterKill = resolvePlayerColor(siphonRun, 'attack');
   assert.equal(afterKill.hero.hp, 44);
 
-  // Regression: lethal Spike Retaliation + chain burst kill must NOT resurrect hero at 4 HP via Bio-Siphon
-  const lethalRetaliateRun: RunState = {
-    ...base,
-    hero: { ...base.hero, hp: 3, maxHp: 60, shield: 0, armor: 0, implants: ['bio_siphon'] },
-    combat: {
-      ...base.combat,
-      board: [
-        { ...makeTile('a_hp', 'attack', 5), isHotPotato: true },
-        makeTile('a_reg', 'attack', 5),
-      ],
-      enemies: [
-        {
-          ...base.combat.enemies[0],
-          id: 'stalker_front',
-          archetype: 'stalker',
-          passive: 'spike_retaliate',
-          hp: 25,
-          maxHp: 25,
-          armor: 0,
-        },
-        {
-          ...base.combat.enemies[0],
-          id: 'larva_back',
-          archetype: 'larva',
-          passive: 'volatile_burst',
-          hp: 9,
-          maxHp: 9,
-          armor: 0,
-        },
-      ],
-    },
-  };
-  const potatoKillRun: RunState = {
-    ...lethalRetaliateRun,
-    combat: {
-      ...lethalRetaliateRun.combat!,
-      board: [
-        makeTile('a1', 'attack', 5),
-        { ...makeTile('a2', 'attack', 5), isTemptation: true },
-      ],
-      enemies: [
-        lethalRetaliateRun.combat!.enemies[0],
-        { ...lethalRetaliateRun.combat!.enemies[1], hp: 10 },
-      ],
-    },
-  };
-  const previewDead = previewHeroThreat(
-    potatoKillRun.combat,
-    potatoKillRun.hero,
-    previewColorResolution(potatoKillRun, 'attack'),
-  );
-  const resolvedDead = resolvePlayerColor(potatoKillRun, 'attack');
-  assert.equal(resolvedDead.hero.hp, 0);
-  assert.equal(resolvedDead.screen, 'gameover');
-  assert.equal(previewDead.willDie, true);
 });
 
 test('multi-enemy cleave and armor break trigger on 4+ attack stack surge', () => {
@@ -646,7 +591,7 @@ test('previewHeroThreat accurately models incoming damage, kills, shields, and h
           armor: 0,
           shieldPips: 0,
           maxShieldPips: 0,
-          passive: 'spike_retaliate' as const,
+          passive: 'none' as const,
           roleColor: 'crimson' as const,
           intentCycle: [{ kind: 'attack' as const, value: 9 }],
           currentIntentIndex: 0,
@@ -659,7 +604,7 @@ test('previewHeroThreat accurately models incoming damage, kills, shields, and h
           armor: 0,
           shieldPips: 0,
           maxShieldPips: 0,
-          passive: 'acid_jam' as const,
+          passive: 'none' as const,
           roleColor: 'blue' as const,
           intentCycle: [{ kind: 'acid' as const, value: 6, secondaryValue: 2 }],
           currentIntentIndex: 0,
@@ -836,7 +781,7 @@ test('Moving Lock enemy rules, Bio-Husk exclusion from Volatile Burst, and Defen
           armor: 0,
           shieldPips: 0,
           maxShieldPips: 0,
-          passive: 'spike_retaliate',
+          passive: 'none',
           roleColor: 'crimson',
           intentCycle: [{ kind: 'attack', value: 6 }],
           currentIntentIndex: 0,
@@ -928,7 +873,7 @@ test('Duds + Implant salvage, UpCharge Chips capped at 9 board tiles, and Armor 
         {
           ...auraline.combat.enemies[0],
           archetype: 'spitter',
-          passive: 'acid_jam',
+          passive: 'none',
           hp: 30,
           maxHp: 30,
           armor: 0,
@@ -996,7 +941,7 @@ test('full Moving Lock rules, TECH effects, Zuri Swarm Uplink, and armorDamage v
         board: [makeTile('a1', 'attack', 10)],
         enemies: [
           { ...base.combat.enemies[0], id: 'larva-1', archetype: 'larva', hp: 9, armor: 0, passive: 'volatile_burst' },
-          { ...base.combat.enemies[0], id: 'stalker-1', archetype: 'stalker', hp: 20, armor: 6, passive: 'spike_retaliate' },
+          { ...base.combat.enemies[0], id: 'stalker-1', archetype: 'stalker', hp: 20, armor: 6, passive: 'none' },
         ],
       },
     },
@@ -1005,40 +950,6 @@ test('full Moving Lock rules, TECH effects, Zuri Swarm Uplink, and armorDamage v
   assert.equal(burstRes.combat?.enemies[0].hp, 0);
   assert.equal(burstRes.combat?.enemies[1].hp, 14);
   assert.equal(burstRes.combat?.enemies[1].armor, 6);
-
-  const nonSurgeStalker = resolvePlayerColor(
-    {
-      ...base,
-      hero: { ...base.hero, hp: 40, shield: 1 },
-      combat: {
-        ...base.combat,
-        board: [makeTile('a1', 'attack', 5), makeTile('a2', 'attack', 5)],
-        enemies: [{ ...base.combat.enemies[0], archetype: 'stalker', hp: 22, armor: 0, passive: 'spike_retaliate' }],
-      },
-    },
-    'attack',
-  );
-  assert.equal(nonSurgeStalker.hero.shield, 0);
-  assert.equal(nonSurgeStalker.hero.hp, 38);
-
-  const surgeStalkerPrev = previewColorResolution(
-    {
-      ...base,
-      combat: {
-        ...base.combat,
-        board: [
-          makeTile('a1', 'attack', 3),
-          makeTile('a2', 'attack', 3),
-          makeTile('a3', 'attack', 3),
-          makeTile('a4', 'attack', 3),
-        ],
-        enemies: [{ ...base.combat.enemies[0], archetype: 'stalker', hp: 22, armor: 0, passive: 'spike_retaliate' }],
-      },
-    },
-    'attack',
-  );
-  assert.equal(surgeStalkerPrev.surgeTriggered, true);
-  assert.equal(surgeStalkerPrev.retaliateDamage, 0);
 
   // 3. Bile Spitter Acid Tile Jamming & next-turn jam clear + new TECH effects + Bloodline getEffectiveTileValue
   const jamRun = executeSingleEnemyAction(

@@ -81,6 +81,12 @@ export const ENEMY_FOOT_DEFAULTS: Record<
   feral_nurse: { bottomRatio: 0.972, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
   brute: { bottomRatio: 0.96, farFootOffsetRatio: 0.044, centerXRatio: 0.5 },
   boss: { bottomRatio: 0.976, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
+  wirehead: { bottomRatio: 0.96, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
+  headspace: { bottomRatio: 0.96, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
+  venus_99: { bottomRatio: 0.96, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
+  cranium_bot: { bottomRatio: 0.96, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
+  chad_frame: { bottomRatio: 0.96, farFootOffsetRatio: 0.044, centerXRatio: 0.5 },
+  lucian_boss: { bottomRatio: 0.976, farFootOffsetRatio: 0.036, centerXRatio: 0.5 },
 };
 
 export interface Particle {

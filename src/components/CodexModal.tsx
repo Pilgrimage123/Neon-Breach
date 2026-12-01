@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { HERO_IDS } from '../engine/data';
 import type { CharacterId } from '../engine/types';
 import {
   CODEX_TRANSLATIONS,
@@ -6,6 +7,7 @@ import {
   type GlossaryTermId,
 } from '../i18n/codexTranslations';
 import { TRANSLATIONS, type Language } from '../i18n/translations';
+import { HERO_THEME } from '../utils/heroTheme';
 import { CodexGlossaryTab } from './codex/CodexGlossaryTab';
 import { CodexHeroTab } from './codex/CodexHeroTab';
 import { HeroPortraitCanvas } from './HeroPortraitCanvas';
@@ -19,8 +21,6 @@ interface CodexModalProps {
   initialTermId?: GlossaryTermId | null;
   onClose: () => void;
 }
-
-const HERO_IDS: readonly CharacterId[] = ['kira', 'auraline', 'zuri', 'bozena', 'leopold'];
 
 export function CodexModal({
   lang,
@@ -142,16 +142,7 @@ export function CodexModal({
               {HERO_IDS.map((charId) => {
                 const isCurrent = selectedHero === charId;
                 const charLabel = t.characters[charId];
-                const activeTone =
-                  charId === 'auraline'
-                    ? 'border-[#FFC700] bg-amber-950/45 text-[#FFC700]'
-                    : charId === 'zuri'
-                      ? 'border-[#10B981] bg-emerald-950/45 text-[#34D399]'
-                      : charId === 'bozena'
-                        ? 'border-[#E879F9] bg-fuchsia-950/45 text-[#E879F9]'
-                        : charId === 'leopold'
-                          ? 'border-[#FB923C] bg-orange-950/45 text-[#FB923C]'
-                          : 'border-[#00F0FF] bg-cyan-950/45 text-[#00F0FF]';
+                const activeTone = HERO_THEME[charId].codexTabActiveClass;
                 return (
                   <button
                     key={charId}

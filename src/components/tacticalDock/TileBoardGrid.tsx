@@ -318,26 +318,12 @@ export function TileBoardGrid({
                   <span className="shrink-0 rounded bg-purple-500/35 px-1 font-mono-tabular text-[10px] font-black text-purple-200 leading-tight">
                     ⬡
                   </span>
-                ) : tile.isHotPotato ? (
-                  <span
-                    data-testid={`hot-potato-badge-${tile.id}`}
-                    className="shrink-0 rounded bg-amber-500/35 px-1 font-mono-tabular text-[10px] font-black text-amber-200 leading-tight"
-                  >
-                    💣8
-                  </span>
                 ) : tile.isTemptation ? (
                   <span
                     data-testid={`temptation-badge-${tile.id}`}
                     className="shrink-0 rounded bg-fuchsia-500/35 px-1 font-mono-tabular text-[10px] font-black text-fuchsia-200 leading-tight"
                   >
                     ⚡+14
-                  </span>
-                ) : tile.isContagion ? (
-                  <span
-                    data-testid={`contagion-badge-${tile.id}`}
-                    className="shrink-0 rounded bg-lime-500/35 px-1 font-mono-tabular text-[10px] font-black text-lime-200 leading-tight"
-                  >
-                    🦠
                   </span>
                 ) : effective.flatBonus > 0 && !isJammed && !isBlight ? (
                   <span className="shrink-0 font-mono-tabular text-[10px] sm:text-[11px] font-extrabold text-emerald-300 leading-none">

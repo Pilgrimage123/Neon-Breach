@@ -10,10 +10,6 @@ import {
   MERCY_REWARD_CREDITS,
   MERCY_REWARD_HP,
   PHASE_GATE_ARMOR_BONUS,
-  PUSTULE_RUPTURE_CORRODE,
-  SPIKE_RETALIATE_DAMAGE,
-  TUG_OF_WAR_PURGE_CR_BONUS,
-  TUG_OF_WAR_PURGE_OD_BONUS,
   hasHostileLivingEnemies,
 } from './combatDefenseAndVictory';
 import {
@@ -83,18 +79,7 @@ export function simulatePlayerActionOnEnemies(
       : { taken: dmg, passed: 0 };
 
     const res = applyDamageToEnemy(targetBefore, directDmg, pierceRatio, breakArmorFirst);
-    let updatedTarget = res.enemy;
-    if (
-      wakeSleepwalker &&
-      directDmg > 0 &&
-      updatedTarget.sleepCounter !== undefined &&
-      updatedTarget.sleepCounter > 0
-    ) {
-      updatedTarget = {
-        ...updatedTarget,
-        sleepCounter: Math.max(0, updatedTarget.sleepCounter - 1),
-      };
-    }
+    const updatedTarget = res.enemy;
     nextEnemies[targetIdx] = updatedTarget;
     damageDealt += res.effectiveDamageDealt;
     cues?.push({
@@ -150,7 +135,7 @@ export function simulatePlayerActionOnEnemies(
   const frontIdx = nextEnemies.findIndex((e) => e.hp > 0 && !e.escaped);
   if (preview.color === 'attack' && frontIdx !== -1) {
     const pierce = preview.armorPiercing ? 0.4 : 0;
-    const frontResult = applyHit(
+    applyHit(
       frontIdx,
       preview.totalDamage,
       pierce,
@@ -159,23 +144,6 @@ export function simulatePlayerActionOnEnemies(
       preview.surgeTriggered,
       true,
     );
-    if (
-      !frontResult.defeated &&
-      !preview.surgeTriggered &&
-      frontResult.enemy.passive === 'spike_retaliate'
-    ) {
-      retaliateDamage = SPIKE_RETALIATE_DAMAGE;
-    }
-    if (
-      !frontResult.defeated &&
-      !preview.surgeTriggered &&
-      preview.totalDamage > 0 &&
-      !frontResult.enemy.propKind &&
-      frontResult.enemy.passive === 'acid_jam'
-    ) {
-      pustuleRuptureCorrode = PUSTULE_RUPTURE_CORRODE;
-    }
-
     if (preview.toucheTriggered && nextEnemies[frontIdx].hp > 0 && !nextEnemies[frontIdx].escaped) {
       const toucheStagger = HERO_SPECS.leopold.duelist?.toucheExtraStagger ?? 4;
       nextEnemies[frontIdx] = {
@@ -347,46 +315,6 @@ export function collectLootRunnerBounties(
     }
   }
   return bounty;
-}
-
-export function applyTugOfWarProgress(params: {
-  combat: CombatState;
-  hero: HeroState;
-  enemies: EnemyUnit[];
-  damageDealtDelta: number;
-  cues: AnimationCue[];
-}): {
-  tugOfWarMeter: number | undefined;
-  tugOfWarPurged: boolean | undefined;
-  crBonus: number;
-  enemies: EnemyUnit[];
-} {
-  let meter = params.combat.tugOfWarMeter;
-  let purged = params.combat.tugOfWarPurged;
-  let crBonus = 0;
-  let nextEnemies = params.enemies;
-
-  if (meter !== undefined && params.damageDealtDelta > 0) {
-    meter = Math.min(100, meter + params.damageDealtDelta * 2);
-    if (meter >= 100 && !purged) {
-      purged = true;
-      crBonus = TUG_OF_WAR_PURGE_CR_BONUS;
-      params.hero.overdrive = Math.min(100, params.hero.overdrive + TUG_OF_WAR_PURGE_OD_BONUS);
-      nextEnemies = nextEnemies.map((e) =>
-        e.hp > 0 && !e.escaped && !e.propKind && !e.isMercyTarget
-          ? { ...e, staggered: true }
-          : e,
-      );
-      params.cues.push({
-        id: `cue_${params.combat.turn}_tug_purge`,
-        kind: 'enemy_stagger',
-        value: 100,
-        textLabel: 'NEURAL PURGE! ALL STAGGERED',
-      });
-    }
-  }
-
-  return { tugOfWarMeter: meter, tugOfWarPurged: purged, crBonus, enemies: nextEnemies };
 }
 
 export function applyMercyVictoryBonus(

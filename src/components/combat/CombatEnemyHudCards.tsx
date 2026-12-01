@@ -74,6 +74,20 @@ export function CombatEnemyHudCards({
           enemy.intentCycle[0] ??
           FALLBACK_INTENT;
         const enemyMeta = t.enemies[enemy.archetype];
+        const displayName =
+          enemy.archetype === 'lucian_boss' && enemy.bossPhase === 2
+            ? t.ouroborosBrainName
+            : enemyMeta.name;
+        const enemyShield = enemy.shield ?? 0;
+        const hasEnemyShield = !isDead && enemyShield > 0;
+        const formBadge =
+          enemy.archetype === 'venus_99' && enemy.venusForm === 2
+            ? t.venusForm2Tag
+            : enemy.archetype === 'venus_99' && enemy.venusForm === 3
+              ? t.venusForm3Tag
+              : enemy.isProne
+                ? t.proneTag
+                : null;
         const enrageBonus = enemy.enrageAtkBonus ?? 0;
         const safeEnemyMaxHp = Math.max(1, enemy.maxHp);
         const hpPct = Math.max(0, Math.round((enemy.hp / safeEnemyMaxHp) * 100));
@@ -98,7 +112,6 @@ export function CombatEnemyHudCards({
         const intentOptions = {
           staggered: enemy.staggered,
           conditionActive,
-          sleepCounter: enemy.sleepCounter,
           isLootRunner: enemy.isLootRunner,
           escapeTurnsLeft: enemy.escapeTurnsLeft,
           propKind: enemy.propKind,
@@ -143,7 +156,9 @@ export function CombatEnemyHudCards({
               setInspectedTarget((prev) => (prev === enemy.id ? null : enemy.id))
             }
             aria-expanded={inspectedTarget === enemy.id}
-            aria-label={`${rolePip.symbol} ${enemyMeta.name} ${enemy.hp}/${enemy.maxHp} ${t.hpLabel}${
+            aria-label={`${rolePip.symbol} ${displayName} ${enemy.hp}/${enemy.maxHp} ${t.hpLabel}${
+              hasEnemyShield ? ` ${enemyShield} ${t.shieldLabel}` : ''
+            }${
               hasArmor ? ` ${enemy.armor} ${t.armorLabel}` : ''
             } ${formatEnemyIntentCompact(intent, lang, enrageBonus, intentOptions)}`}
             className={`relative pointer-events-auto text-left rounded-lg transition-all duration-200 cursor-pointer ${!isDead ? hcBorderClass : ''} ${
@@ -181,7 +196,12 @@ export function CombatEnemyHudCards({
                 >
                   {rolePip.symbol}
                 </span>
-                <span className="truncate">{enemyMeta.name}</span>
+                <span className="truncate">{displayName}</span>
+                {formBadge && (
+                  <span className="shrink-0 rounded bg-cyan-500/20 px-1 text-[9px] font-mono-tabular font-extrabold text-cyan-200 ring-1 ring-cyan-400/40">
+                    {formBadge}
+                  </span>
+                )}
                 {getEnemySlotSpan(enemy.archetype) > 1 && (
                   <span
                     data-testid={`enemy-two-slot-${enemy.id}`}
@@ -192,6 +212,15 @@ export function CombatEnemyHudCards({
                 )}
               </span>
               <div className="flex items-center gap-0.5 font-mono-tabular font-bold shrink-0">
+                {hasEnemyShield && (
+                  <span
+                    data-testid={`enemy-shield-badge-${enemy.id}`}
+                    className="mr-0.5 inline-flex items-center gap-0.5 rounded bg-cyan-500/25 px-1 text-[10px] font-mono-tabular font-extrabold text-cyan-200 ring-1 ring-cyan-400/50"
+                    title={t.shieldLabel}
+                  >
+                    🛡{enemyShield}
+                  </span>
+                )}
                 {hasShieldPips && (
                   <span
                     data-testid={`enemy-pip-badge-${enemy.id}`}
@@ -427,6 +456,15 @@ export function CombatEnemyHudCards({
                       +{enrageBonus}
                     </span>
                   ) : null)}
+                {hasEnemyShield && (
+                  <span
+                    data-testid={`enemy-shield-badge-${enemy.id}`}
+                    className="mr-0.5 inline-flex items-center gap-0.5 rounded bg-cyan-500/25 px-1 text-[10px] font-mono-tabular font-extrabold text-cyan-200 ring-1 ring-cyan-400/50"
+                    title={t.shieldLabel}
+                  >
+                    🛡{enemyShield}
+                  </span>
+                )}
                 {hasShieldPips && (
                   <span className="shrink-0 text-[10px] sm:text-[11px] font-bold tabular-nums text-sky-300">
                     {willCrackShieldPip ? `${enemy.shieldPips}→${remainingShieldPips}` : enemy.shieldPips}

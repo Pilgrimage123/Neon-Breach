@@ -1,6 +1,6 @@
 # Neon Breach
 
-A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pax Particularis* on the Neo-Prague sky-bridge) where human Heroes in external chrome-and-solar tactical gear defend stone-and-timber parish squares, distributist craft guilds, and clean modular nuclear towns against borderless eco-monopolist **Dr. Lindqvist**'s xenomorphic mutants using a 6-slot tactical tile board and modular AI Skill Chips.
+A turn-based solarpunk-cyberpunk tactical puzzle roguelite (*The Reordering / Pax Particularis* on the Neo-Prague sky-bridge) where human Heroes in external chrome-and-solar tactical gear defend stone-and-timber parish squares, distributist craft guilds, and clean modular nuclear towns against borderless eco-monopolist **Dr. Lindqvist**'s xenomorphic **Mutants** or **Lucian Kestrel**'s transhumanist **Aevum Labs** **Transhumans** using a 6-slot tactical tile board and modular AI Skill Chips.
 
 ## Language
 
@@ -75,16 +75,16 @@ The flamboyant Neo-Prague Guild Fencing Master Hero (`LEOPOLD-05`) whose acrobat
 _Avoid_: Gentleman, Fencer, Leopold-5
 
 **Riposte**:
-Leopold's reactive counter-thrust passive firing an immediate Armor-piercing, Aegis-cracking plasma-rapier strike whenever a Mutant attacks into his Shield.
-_Avoid_: Counterattack, Thorns, Parry Hit
+Leopold's reactive counter-thrust passive firing an immediate Armor-piercing, Aegis-cracking plasma-rapier strike whenever a Mutant attacks into his Shield (Czech: _Riposta_).
+_Avoid_: Counterattack, Thorns, Parry Hit, Odplata
 
 **Touché**:
 Leopold's precision fencing passive dealing bonus damage and stagger pressure when his Attack strikes a frontline Mutant telegraphing an offensive intent.
 _Avoid_: Ambush, Opening Strike, Counter Crit
 
 **Grand Fleche**:
-Leopold's signature Overdrive unleashing an acrobatic multi-target light-saber blitz that pierces Armor, inflicts heavy stagger pressure, and leaves him behind a fresh Shield ready to **Riposte**.
-_Avoid_: Saber Storm, Fencing Ultimate
+Leopold's signature Overdrive unleashing an acrobatic multi-target light-saber blitz that pierces Armor, inflicts heavy stagger pressure, and leaves him behind a fresh Shield ready to **Riposte** (Czech: _Velká flèche_).
+_Avoid_: Saber Storm, Fencing Ultimate, Velká fleš
 
 **Ignác**:
 The stocky, barrel-bellied Neo-Prague Master Hearth-Kiln Artisan Hero (`IGNAC-04`) wearing a **Pot-Belly Hearth-Kiln** who pops molten sourdough cannonballs from his belly furnace to bat with his **Solar-Kiln Oven Peel** while baking Held Tiles via **Slow Proof** and triggering color-matched **Kiln Slam** Stack Surges.
@@ -187,7 +187,7 @@ Maxmilián's chunky Baroque patron's scepter-cane crowned with a spinning miniat
 _Avoid_: Magic Staff, Laser Cane, Sun Wand
 
 **AI Skill Chip**:
-An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to her Memory limit.
+An installable software module equipping specialized Tactical Tiles into a Hero's Master Tile Pool up to his Memory limit.
 _Avoid_: Equipment, Gear, Weapon, Item
 
 **Chip Vault**:
@@ -195,7 +195,7 @@ The Hero's stash of owned but currently unequipped AI Skill Chips.
 _Avoid_: Cargo Stash, Inventory, Stash
 
 **Memory**:
-The total equip capacity budget (`RAM`) constraining which AI Skill Chips are active simultaneously (`12` Kira, `14` Auraline, `13` Zuri, `13` Božena, `13` Leopold).
+The total equip capacity budget (`RAM`) constraining which AI Skill Chips a Hero can equip simultaneously.
 _Avoid_: Carry Capacity, Weight, Load, Size
 
 **Chip Dealer**:
@@ -215,11 +215,15 @@ _Avoid_: Common, Rare
 ### Run & Map Progression
 
 **Run**:
-A single complete attempt from Stage 01 through the Xenomorph Matriarch Boss or Defeat (Czech: _Výprava_).
+A single complete attempt from Stage 01 through the Stage 12 Boss (**Xenomorph Matriarch** or **Lucian Kestrel / The Ouroboros Brain**) or Defeat (Czech: _Výprava_).
 _Avoid_: Expedition, Mission, Campaign
 
+**Villain Route**:
+The selectable Run campaign opposing either **Dr. Lindqvist** (xenomorphic **Mutants**, District IV: Overgrown Citadel) or **Lucian Kestrel** (*Aevum Labs* **Transhumans**, District IV: **Aevum Spire**).
+_Avoid_: Story Mode, Faction Toggle
+
 **District**:
-One of the four named civic-sector zones spanning 3 Stages each across the 12-Stage Grand Metropolis map, progressing from clean modular nuclear towns, bakeries, and craft guilds to borderless eco-monopolist **Dr. Lindqvist**'s Overgrown Citadel.
+One of the four named civic-sector zones spanning 3 Stages each across the 12-Stage Grand Metropolis map, progressing from clean modular nuclear towns, bakeries, and craft guilds to either **Dr. Lindqvist**'s Overgrown Citadel or **Lucian Kestrel**'s **Aevum Spire**.
 _Avoid_: Act, Zone
 
 **Stage**:
@@ -327,7 +331,7 @@ _Avoid_: Brutal, Crush, Bleed-Through
 ### Defenses & Statuses
 
 **Shield**:
-Temporary single-Turn damage mitigation gained from Defense Tiles and TECH effects that absorbs incoming damage before Armor and HP.
+Temporary single-Turn damage mitigation on a Hero or **Hostile** that absorbs `100%` of incoming damage (zero bleed-through) before **Armor** and HP.
 _Avoid_: Block, Barrier, Aegis Shield
 
 **Armor**:
@@ -356,7 +360,51 @@ _Avoid_: Stunned, Interrupted
 
 ---
 
-### Mutants & Passives
+### Hostiles, Mutants & Transhumans
+
+**Hostile**:
+Any enemy confronting the Hero on the sky-bridge across both **Villain Routes**—either **Dr. Lindqvist**'s xenomorphic **Mutants** or **Lucian Kestrel**'s **Transhumans**.
+_Avoid_: Monster, Mob
+
+**Transhuman**:
+A bio-hacked, disembodied, or hyper-modified *Aevum Labs* **Hostile** on **Lucian Kestrel**'s **Villain Route**, satirizing radical dualism, wireheading, and morphological commodification against *Pax Particularis* hylomorphism.
+_Avoid_: Mutant, Cyborg Hero
+
+**Wirehead**:
+The `12 HP` serene dopamine-halo **Transhuman** cultist cycling `Pause → Attack 4 → Bolster +3 Armor All` while grinning through hits.
+_Avoid_: Dopamine Thug
+
+**Headspace**:
+The `15 HP` hovering drone-mounted severed head **Transhuman** cycling `Pause → Leech 4 → Attack 5 (Pierce, +3 if Hero has no Shield)`.
+_Avoid_: Drone Head, Brain Drone
+
+**Venus-99**:
+The `24 HP` (`1` Aegis Pip, zero Acid) hyper-commodified **Transhuman** cycling `Attack 6 (Pierce) → Pause` (Selfie Pose) in Form 1, then shedding limbs at `≤ 66% HP` (Torso & Legs: `Attack 5` every Turn) and `≤ 33% HP` (Only the Legs: `Attack 4` every Turn) with smooth HP flow-through.
+_Avoid_: Cyber-Bimbo
+
+**Cranium-Bot**:
+The `22 HP` exposed-brain **Transhuman** refreshing `10 Shield` each non-prone Turn while cycling `Attack 6 → Heavy 7 (Overwhelm ×2)`, toppling comically prone (`Broken Stance`, losing its Turn getting up) whenever direct HP damage breaks through its `Shield`.
+_Avoid_: Krang Bot
+
+**Chad-Frame**:
+The `2`-slot `38 HP` (`6` Armor, `1` Aegis Pip) heavyweight **Transhuman** piloted by a scrawny tech-geek cycling `Armor +6 → Heavy 7 (Overwhelm ×2) → Pause`, gaining `+2` attack (`Gamer-Tilt Overclock`, max `+6`) each time direct HP damage hits him.
+_Avoid_: Mech Bruiser
+
+**Lucian Kestrel**:
+The `108 HP` (`6` Armor, `1` Aegis Pip) Stage 12 Apex Boss (*"The Optimizer"*, CEO of *Aevum Labs*) preaching longevity escape velocity and frictionless perfection in Phase 1 (including `Predictive Reticle` `+4` Pierce damage when the Hero plays `Attack`) before his hollow mannequin shatters at the **50% Phase Gate** to reveal **The Ouroboros Brain**.
+_Avoid_: Tech-Bro Boss
+
+**The Ouroboros Brain**:
+**Lucian Kestrel**'s Phase 2 form rising from the cybertech abyss after the **50% Phase Gate** shatter—a colossal, exposed flying brain wielding `Synapse Storm` (`Pierce` + Tile Jam), interruptible **Self-Recompile** (`Charge 1T → Armor +6 & Heal 14`), and `Ugly Truth Slam`.
+_Avoid_: Connectome Avatar
+
+**Self-Recompile**:
+**The Ouroboros Brain**'s `Charge 1T` heal-telegraph in Phase 2 that restores `14 HP` and `+6 Armor` unless interrupted by `16+` single-Turn damage (**Broken Stance**).
+_Avoid_: Brain Heal
+
+**Aevum Spire**:
+District IV on **Lucian Kestrel**'s **Villain Route** (Czech: _Věž Aevum_), replacing **Dr. Lindqvist**'s Overgrown Citadel as the Stage 10–12 seat of *Aevum Labs*.
+_Avoid_: Optimization Tower
 
 **Mutant**:
 A hostile xenomorphic biological enemy confronting the Hero on the sky-bridge. (`Xeno` is permitted strictly in Title Emblem proper nouns such as `Xeno Slime` and `XENO-PURGE PROTOCOL`.)
@@ -383,7 +431,7 @@ The `22 HP` backline disrupter Mutant cycling `Pause → Acid 5 (+2 Corrode) →
 _Avoid_: Spitter
 
 **Rabid MutDog**:
-The `20 HP` feral rush Mutant cycling `Attack 5` → staggerable `Heavy 6 (Overwhelm ×2)` Maul → `Pause`.
+The `20 HP` feral rush Mutant cycling `Attack 5` → staggerable `Heavy 6 (Overwhelm ×2)` Maul → `Pause`, entering a one-time `+3` attack **Blood Frenzy** below `50% HP`.
 _Avoid_: MutDog, Mutant Hound, Bio-Hound
 
 **Feral Nurse**:

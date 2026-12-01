@@ -9,6 +9,7 @@ import type {
   HeroState,
   MapNode,
   NodeEconomyMetrics,
+  VillainRouteId,
 } from './types';
 
 export interface NodeEncounterIntel {
@@ -89,10 +90,79 @@ export const STAGE_BOSS_TELEGRAPH: BossTelegraphIntel = {
   recommendedPrep: 'Prep: TECH Pierce, Armor Shred & Shields',
 };
 
+export const LUCIAN_BOSS_TELEGRAPH: BossTelegraphIntel = {
+  name: 'Lucian Kestrel',
+  classification: 'Aevum Labs CEO · Stage 12 Finale',
+  hp: ENEMY_TEMPLATES.lucian_boss.maxHp,
+  gimmicks: [
+    {
+      id: 'phase_lock',
+      title: '50% Mannequin Shatter',
+      description: 'Shatters at 50% HP to reveal The Ouroboros Brain (+8 Armor & +1 Aegis Pip)',
+      badge: 'PHASE 2',
+    },
+    {
+      id: 'synapse_jam',
+      title: 'Synapse Storm & Tile Jam',
+      description: 'Phase 2 Pierce strikes jam a Board Tile if unblocked',
+      badge: 'SYNAPSE JAM',
+    },
+    {
+      id: 'self_recompile',
+      title: 'Interruptible Self-Recompile',
+      description: 'Telegraphs a +14 HP & +6 Armor heal; land 16+ DMG to Stagger & cancel',
+      badge: 'RECOMPILE',
+    },
+  ],
+  recommendedPrep: 'Prep: Burst Stagger (16+ DMG), Pierce & Shields',
+};
+
 export function getBossTelegraphIntel(
   lang: Language = 'en',
   difficultyTier: DifficultyTier = 3,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): BossTelegraphIntel {
+  if (villainRoute === 'lucian_kestrel') {
+    const bossHp = computeSmartScaledEnemyHp(
+      'lucian_boss',
+      ENEMY_TEMPLATES.lucian_boss.maxHp,
+      0,
+      difficultyTier,
+    );
+    if (lang !== 'cs') {
+      if (difficultyTier === 3) return LUCIAN_BOSS_TELEGRAPH;
+      return {
+        ...LUCIAN_BOSS_TELEGRAPH,
+        hp: bossHp,
+      };
+    }
+    return {
+      name: 'Lucian Kestrel',
+      classification: 'CEO Aevum Labs · Finále úseku 12',
+      hp: bossHp,
+      gimmicks: [
+        {
+          id: 'phase_lock',
+          title: '50% Rozbití figuríny',
+          description: 'Při 50 % HP praskne a odhalí Mozek Ouroboros (+8 Brnění a +1 Aegis Pip)',
+          badge: 'FÁZE 2',
+        },
+        {
+          id: 'synapse_jam',
+          title: 'Synaptická bouře a blokace',
+          description: 'Průrazný útok ve 2. fázi zablokuje jeden dílek na desce',
+          badge: 'BLOKACE',
+        },
+        {
+          id: 'self_recompile',
+          title: 'Přerušitelná Rekompilace',
+          description: 'Signalizuje léčení +14 HP a +6 Brnění; zásah za 16+ DMG jej přeruší',
+          badge: 'REKOMPILACE',
+        },
+      ],
+      recommendedPrep: 'Příprava: Rychlé Omráčení (16+ DMG), Průraz a Štíty',
+    };
+  }
   const bossHp = computeSmartScaledEnemyHp(
     'boss',
     ENEMY_TEMPLATES.boss.maxHp,

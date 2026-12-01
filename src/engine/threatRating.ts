@@ -1,6 +1,13 @@
 import { ENEMY_TEMPLATES, type EnemyTemplate } from './data';
 import { computeSmartScaledEnemyHp, scaleEnemyIntentCycleForTier } from './difficulty';
-import type { DifficultyTier, EnemyArchetype, EnemyIntent, EnemyUnit, MapNodeType } from './types';
+import type {
+  DifficultyTier,
+  EnemyArchetype,
+  EnemyIntent,
+  EnemyUnit,
+  MapNodeType,
+  VillainRouteId,
+} from './types';
 
 export const PLAYER_BASELINE_DPR = 12;
 export const MULTI_ENEMY_TAX = 2;
@@ -61,6 +68,8 @@ export function computeMutantThreatRating(template: EnemyTemplate): ThreatRating
     template.maxHp +
     template.startingArmor * 0.8 +
     expectedRecurringArmor * 0.8 +
+    (template.startingShield ?? 0) * 0.6 +
+    (template.recurringShield ?? 0) * 0.6 +
     template.startingShieldPips * 8;
   const expectedTurnsAlive = Math.max(0.75, effectiveHp / PLAYER_BASELINE_DPR);
 
@@ -135,6 +144,12 @@ export const ARCHETYPE_THREAT_RATING: Record<EnemyArchetype, number> = {
   feral_nurse: computeMutantThreatRating(ENEMY_TEMPLATES.feral_nurse).total,
   brute: computeMutantThreatRating(ENEMY_TEMPLATES.brute).total,
   boss: computeMutantThreatRating(ENEMY_TEMPLATES.boss).total,
+  wirehead: computeMutantThreatRating(ENEMY_TEMPLATES.wirehead).total,
+  headspace: computeMutantThreatRating(ENEMY_TEMPLATES.headspace).total,
+  venus_99: computeMutantThreatRating(ENEMY_TEMPLATES.venus_99).total,
+  cranium_bot: computeMutantThreatRating(ENEMY_TEMPLATES.cranium_bot).total,
+  chad_frame: computeMutantThreatRating(ENEMY_TEMPLATES.chad_frame).total,
+  lucian_boss: computeMutantThreatRating(ENEMY_TEMPLATES.lucian_boss).total,
 };
 
 export function computeEncounterThreatRating(archetypes: readonly EnemyArchetype[]): number {
@@ -170,7 +185,7 @@ export interface EncounterBudgetSpec {
   maxBudget: number;
   maxUnits: number;
   maxCopiesPerArchetype: number;
-  allowedArchetypes: readonly Exclude<EnemyArchetype, 'boss'>[];
+  allowedArchetypes: readonly Exclude<EnemyArchetype, 'boss' | 'lucian_boss'>[];
 }
 
 export function getEncounterBudgetForNode(
@@ -178,7 +193,9 @@ export function getEncounterBudgetForNode(
   layer: number,
   difficultyTier: DifficultyTier = 3,
   isBreather = false,
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): EncounterBudgetSpec {
+  const isLucian = villainRoute === 'lucian_kestrel';
   if (nodeType === 'ELITE') {
     const tierDelta = difficultyTier === 1 ? -4 : difficultyTier === 2 ? -2 : difficultyTier === 4 ? 3 : difficultyTier === 5 ? 5 : 0;
     const baseMax = layer >= 6 ? 48 : 38;
@@ -190,7 +207,9 @@ export function getEncounterBudgetForNode(
       maxBudget,
       maxUnits: difficultyTier === 1 || layer < 6 ? 2 : 3,
       maxCopiesPerArchetype: 1,
-      allowedArchetypes: ['brute', 'spitter', 'mutdog', 'feral_nurse', 'stinger', 'skitter', 'larva'],
+      allowedArchetypes: isLucian
+        ? ['chad_frame', 'cranium_bot', 'venus_99', 'headspace', 'wirehead']
+        : ['brute', 'spitter', 'mutdog', 'feral_nurse', 'stinger', 'skitter', 'larva'],
     };
   }
 
@@ -200,7 +219,7 @@ export function getEncounterBudgetForNode(
       maxBudget: 16,
       maxUnits: 2,
       maxCopiesPerArchetype: 1,
-      allowedArchetypes: ['larva', 'stinger', 'skitter'],
+      allowedArchetypes: isLucian ? ['wirehead', 'headspace'] : ['larva', 'stinger', 'skitter'],
     };
   }
 
@@ -210,7 +229,7 @@ export function getEncounterBudgetForNode(
       maxBudget: 20,
       maxUnits: 2,
       maxCopiesPerArchetype: 1,
-      allowedArchetypes: ['larva', 'stalker'],
+      allowedArchetypes: isLucian ? ['wirehead', 'headspace'] : ['larva', 'stalker'],
     };
   }
 
@@ -222,7 +241,9 @@ export function getEncounterBudgetForNode(
       maxBudget: isEasy ? 20 : isHard ? 26 : 23,
       maxUnits: isEasy ? 2 : 3,
       maxCopiesPerArchetype: 1,
-      allowedArchetypes: ['larva', 'skitter', 'stinger', 'spitter'],
+      allowedArchetypes: isLucian
+        ? ['wirehead', 'headspace', 'venus_99', 'cranium_bot']
+        : ['larva', 'skitter', 'stinger', 'spitter'],
     };
   }
 
@@ -236,6 +257,10 @@ export function getEncounterBudgetForNode(
     maxBudget,
     maxUnits: difficultyTier === 1 ? 2 : 3,
     maxCopiesPerArchetype: 2,
-    allowedArchetypes: ['larva', 'skitter', 'stinger', 'stalker', 'spitter', 'mutdog', 'feral_nurse'],
+    allowedArchetypes: isLucian
+      ? layer <= 5
+        ? ['wirehead', 'headspace', 'venus_99', 'cranium_bot']
+        : ['wirehead', 'headspace', 'venus_99', 'cranium_bot', 'chad_frame']
+      : ['larva', 'skitter', 'stinger', 'stalker', 'spitter', 'mutdog', 'feral_nurse'],
   };
 }

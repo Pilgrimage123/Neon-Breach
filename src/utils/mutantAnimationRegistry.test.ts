@@ -12,9 +12,9 @@ import {
 } from './mutantAnimationRegistry';
 import { MUTDOG_SHEET_FRAMES } from './mutdogSpriteSheet';
 
-test('MUTANT_ANIMATION_REGISTRY covers all 9 EnemyArchetypes with valid Tier A and transitional metadata', () => {
+test('MUTANT_ANIMATION_REGISTRY covers all 15 EnemyArchetypes with valid Tier A and transitional metadata', () => {
   const allArchetypes = Object.keys(ENEMY_TEMPLATES) as EnemyArchetype[];
-  assert.equal(allArchetypes.length, 9);
+  assert.equal(allArchetypes.length, 15);
 
   for (const arch of allArchetypes) {
     const spec = MUTANT_ANIMATION_REGISTRY[arch];

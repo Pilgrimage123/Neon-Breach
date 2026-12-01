@@ -10,7 +10,7 @@
 Every mechanic in NEON BREACH anchors to **Action Economy (`1` Color Resolution = `1 AP`)** and **Tactical Power Units (`1.0 TPU = 1 Effective HP Swing`)**.
 
 ### A. Action Economy (`AP`) as the Ultimate Currency
-The Hero draws to a **6-slot Board (`BOARD_CAPACITY = 6`, expandable up to `9` via UpCharge)** and spends her Turn (`1 AP`) to resolve **one color** (`attack`, `defense`, or `tech`), while unresolved Tiles stay **Held** (`isHeldFromPrevTurn = true`).
+The Hero draws to a **6-slot Board (`BOARD_CAPACITY = 6`, expandable up to `9` via UpCharge)** and spends his Turn (`1 AP`) to resolve **one color** (`attack`, `defense`, or `tech`), while unresolved Tiles stay **Held** (`isHeldFromPrevTurn = true`).
 * **Value of 1 Standard Turn (`1 AP ≈ 22 – 28 TPU`):**
   * An un-upgraded Turn typically resolves `2.0 – 3.0` matching Tiles on the Board.
   * **Alpha-Strike = `+1 AP` Saved:** Dealing `22–24+` damage on Turn 1–2 to eliminate a `Chitin Stalker` (`24 HP`) or `Bile Spitter` (`22 HP`) before it acts is equivalent to gaining `+1` free AP and negating `6–9` incoming damage.
@@ -51,8 +51,8 @@ NEON BREACH runs on a **Hybrid Tactical Curve**: **Fast/Lethal (`2–3` Turns)**
 * **Kira (`5` Innate Tiles):** `ATK 4`, `ATK 3`, `DEF 6`, `DEF 5`, `TECH Boost +42%`.
 * **Auraline (`6` Innate Tiles, `3` Reactor Core Duds):** `ATK 5`, `ATK 2 (Dud · Reactor Core)`, `DEF 8`, `DEF 3 (Dud · Reactor Core)`, `TECH Boost +42%`, `TECH Boost +15% (Dud · Reactor Core)`.
 * **Zuri (`5` Innate Tiles):** `ATK 6 (⚡1)`, `DEF 10 (⚡1)`, `TECH Tactical Shield (+7 SHD / +24% DMG)`, `TECH Armor Shred (-8 ARM / 3 Pierce)`, `TECH Boost +45% (⚡1)`.
-* **Božena (`5` Innate Tiles):** `ATK 4`, `ATK 4`, `DEF 6 (⚡1)`, `DEF 5`, `TECH Tactical Shield (+6 SHD / +28% DMG)`.
-* **Leopold (`5` Innate Tiles):** `ATK 4`, `ATK 4`, `DEF 6`, `DEF 5`, `TECH Boost +42% (⚡1)`.
+* **Božena (`5` Innate Tiles):** `ATK 5`, `ATK 4`, `DEF 8`, `DEF 6 (⚡1)`, `TECH Tactical Shield (+6 SHD / +28% DMG)`.
+* **Leopold (`5` Innate Tiles):** `ATK 5`, `ATK 4 (⚡1)`, `DEF 8`, `DEF 7`, `TECH Tactical Shield (+7 SHD / +26% DMG)`.
 
 ### B. AI Skill Chip Efficiency (`SKILL_CHIP_CATALOG`)
 Equipped **AI Skill Chips** inject specialized Tiles into `masterPool` up to the Hero's **Memory** capacity (`12` Kira / `14` Auraline / `13` Zuri / `13` Božena / `13` Leopold):
@@ -83,7 +83,7 @@ Equipped **AI Skill Chips** inject specialized Tiles into `masterPool` up to the
 
 ## 3. Asymmetric Hero Comparison
 
-| Dimension | **Kira (`KIRA-09`)**<br>*Agile Tempo Striker* | **Auraline (`AURALINE-07`)**<br>*Armored Juggernaut* | **Zuri (`ZURI-03`)**<br>*Solar Swarm Commander* | **Božena (`BOZENA-01`)**<br>*Stellar-Solar Inquisitor* | **Leopold (`LEOPOLD-05`)**<br>*Guild Fencing Master* |
+| Dimension | **Kira (`KIRA-09`)**<br>*Plasma Striker* | **Auraline (`AURALINE-07`)**<br>*Armored Juggernaut* | **Zuri (`ZURI-03`)**<br>*Solar Swarm Commander* | **Božena (`BOZENA-01`)**<br>*Stellar-Solar Inquisitor* | **Leopold (`LEOPOLD-05`)**<br>*Acrobatic Counter-Duelist* |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Base Stats & Memory** | `62 HP` · `0` Armor · `45 CR` · `12 Mem` | `68 HP` · **`2` Armor** · `35 CR` · **`14 Mem`** | `64 HP` · `0` Armor · **`50 CR`** · `13 Mem` | `64 HP` · `0` Armor · `45 CR` · `13 Mem` | `62 HP` · `0` Armor · `45 CR` · `13 Mem` |
 | **Signature Passive** | **Blitz Reflex & Momentum:** Resolving `ATK` grants **`+1` Free Turn** (`3`-Turn CD, instant Board refill). Full-Shield **Evasive Dodge** reduces Blitz CD by `-1`. **Held** Tiles gain `+1 ATK / +1 DEF`. | **Juggernaut Reactor Core:** Starts every combat with `2` persistent Armor. Each **Dud** (or upgraded **Reactor Core** tile) resolved grants **`+1` UpCharge**, **`+1` Armor**, and `+15%` Overdrive. | **Tri-Drone Sync & Swarm Uplink:** Resolving a color primes that Drone (`ATK` Hawk `+4 Pierce`, `DEF` Aegis `+7 Shield`, `TECH` Med-Rotor `+4 HP`); switching colors fires the primed Drone. TECH Tiles grant **`+20%` OD**. | **Tight Leash & Unleashed Maul:** `DEF`/`TECH`/Shield blocks grant **`+1` Leash Tension** (max `3`). Resolving `ATK` consumes Tension for `+5` DMG, `-4` Armor shred, and `+4` Stagger per stack. | **Riposte & Touché:** Shield blocks fire an immediate **`5` Pierce Riposte**. Attacking a frontline Mutant telegraphing an offensive intent triggers **Touché** (`+5` DMG, `+4` Stagger). |

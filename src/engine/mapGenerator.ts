@@ -1,5 +1,5 @@
 import type { Language } from '../i18n/translations';
-import type { DifficultyTier, MapNode, MapNodeType } from './types';
+import type { DifficultyTier, MapNode, MapNodeType, VillainRouteId } from './types';
 
 export interface SectorMapOptions {
   difficultyTier?: DifficultyTier;
@@ -21,6 +21,7 @@ export interface MetropolisDistrictInfo {
 export function getMetropolisDistricts(
   totalLayers: number,
   lang: Language = 'en',
+  villainRoute: VillainRouteId = 'dr_lindqvist',
 ): MetropolisDistrictInfo[] {
   const isCs = lang === 'cs';
   if (totalLayers < 12) {
@@ -73,13 +74,25 @@ export function getMetropolisDistricts(
     {
       index: 3,
       code: 'DIST-IV',
-      title: isCs ? 'IV. Zarostlá citadela Dr. Lindqvista' : 'IV. Dr. Lindqvist’s Overgrown Citadel',
-      subtitle: isCs
-        ? 'Rodinný krb · Hraniční stráž · Lindqvistova Matriarcha'
-        : 'Family Hearth · Border Watch · Lindqvist’s Matriarch',
+      title:
+        villainRoute === 'lucian_kestrel'
+          ? isCs
+            ? 'IV. Věž Aevum'
+            : 'IV. Aevum Spire'
+          : isCs
+            ? 'IV. Zarostlá citadela Dr. Lindqvista'
+            : 'IV. Dr. Lindqvist’s Overgrown Citadel',
+      subtitle:
+        villainRoute === 'lucian_kestrel'
+          ? isCs
+            ? 'Ústředí Aevum Labs · Optimalizační patro · Lucian Kestrel'
+            : 'Aevum Labs HQ · Optimization Floor · Lucian Kestrel'
+          : isCs
+            ? 'Rodinný krb · Hraniční stráž · Lindqvistova Matriarcha'
+            : 'Family Hearth · Border Watch · Lindqvist’s Matriarch',
       startLayer: 9,
       endLayer: totalLayers - 1,
-      accentColor: '#22C55E',
+      accentColor: villainRoute === 'lucian_kestrel' ? '#38BDF8' : '#22C55E',
     },
   ];
 }

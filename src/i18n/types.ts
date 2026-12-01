@@ -25,11 +25,9 @@ export interface CharacterTranslation {
   code: string;
   name: string;
   title: string;
-  weapon: string;
   passive: string;
   overdriveName: string;
   overdriveDesc: string;
-  summary: string;
 }
 
 export interface EnemyPassiveTranslation {
@@ -252,7 +250,22 @@ export interface TranslationPack {
     feral_nurse: EnemyArchetypeTranslation;
     brute: EnemyArchetypeTranslation;
     boss: EnemyArchetypeTranslation;
+    wirehead: EnemyArchetypeTranslation;
+    headspace: EnemyArchetypeTranslation;
+    venus_99: EnemyArchetypeTranslation;
+    cranium_bot: EnemyArchetypeTranslation;
+    chad_frame: EnemyArchetypeTranslation;
+    lucian_boss: EnemyArchetypeTranslation;
   };
+  villainRouteLabel: string;
+  villainRouteLindqvist: string;
+  villainRouteLindqvistTag: string;
+  villainRouteLucian: string;
+  villainRouteLucianTag: string;
+  ouroborosBrainName: string;
+  venusForm2Tag: string;
+  venusForm3Tag: string;
+  proneTag: string;
   implants: Record<string, NamedDescriptionTranslation>;
   equipment: Record<string, NamedDescriptionTranslation>;
   nanitesLabel: string;
