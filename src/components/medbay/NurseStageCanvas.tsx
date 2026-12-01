@@ -14,6 +14,7 @@ import {
   sampleNurseAnimation,
   type MedBayOptionId,
 } from '../../utils/nurseSpriteSheet';
+import { getNurseStageLayoutClasses } from '../cyberClinicLayout';
 
 export interface NurseStageCanvasProps {
   focusedOption: MedBayOptionId | null;
@@ -300,25 +301,19 @@ export function NurseStageCanvas({
     };
   }, []);
 
+  const stageClasses = getNurseStageLayoutClasses(isCompactLandscape);
+
   return (
     <div
       data-testid="medbay-nurse-stage"
-      className={`relative z-20 flex shrink-0 flex-col items-center justify-end select-none ${
-        isCompactLandscape
-          ? 'w-[150px] sm:w-[170px] -mb-1'
-          : 'w-full max-w-[340px] lg:w-[320px] xl:w-[360px] lg:-mr-4 xl:-mr-6'
-      }`}
+      className={stageClasses.wrapper}
     >
       <canvas
         ref={canvasRef}
         width={isCompactLandscape ? 260 : 380}
         height={isCompactLandscape ? 340 : 640}
         data-testid="medbay-nurse-canvas"
-        className={`pointer-events-none object-contain filter drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] ${
-          isCompactLandscape
-            ? 'h-[270px] sm:h-[300px] w-auto'
-            : 'h-[360px] sm:h-[460px] md:h-[520px] lg:h-[560px] xl:h-[620px] w-auto'
-        }`}
+        className={stageClasses.canvas}
       />
 
       <button

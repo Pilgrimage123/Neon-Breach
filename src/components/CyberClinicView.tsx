@@ -15,6 +15,10 @@ import type { MedBayOptionId } from '../utils/nurseSpriteSheet';
 import { formatTileShortLabel } from '../utils/tileDisplay';
 import { FormattedText } from './FormattedText';
 import { ImplantIcon } from './ImplantIcon';
+import {
+  getClinicLayoutClasses,
+  handleClinicKeyDown,
+} from './cyberClinicLayout';
 import { NurseStageCanvas } from './medbay/NurseStageCanvas';
 
 interface CyberClinicViewProps {
@@ -169,44 +173,23 @@ export function CyberClinicView({
   useEffect(() => {
     if (modalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
-        return;
-      }
-      if (!pendingImplant) {
-        if (e.key === '1' && run.clinicChoices[0]) {
-          e.preventDefault();
-          handleChooseModule(run.clinicChoices[0]);
-        } else if (e.key === '2' && run.clinicChoices[1]) {
-          e.preventDefault();
-          handleChooseModule(run.clinicChoices[1]);
-        } else if (e.key === '3' && run.clinicChoices[2]) {
-          e.preventDefault();
-          handleChooseModule(run.clinicChoices[2]);
-        }
-      }
+      handleClinicKeyDown(e, {
+        modalOpen,
+        pendingImplant,
+        clinicChoices: run.clinicChoices,
+        onChooseModule: handleChooseModule,
+        onCancelPending: () => setPendingImplant(null),
+      });
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [handleChooseModule, modalOpen, pendingImplant, run.clinicChoices]);
 
+  const layoutClasses = getClinicLayoutClasses(isCompactLandscape);
+
   return (
-    <main
-      className={`cyber-vista-bg flex flex-1 min-h-0 flex-col items-center justify-center overflow-hidden ${
-        isCompactLandscape ? 'px-2 py-1' : 'px-3 py-3 sm:px-6 sm:py-4'
-      }`}
-    >
-      <div
-        className={`flex max-h-full w-full max-w-[1620px] flex-1 min-h-0 ${
-          isCompactLandscape
-            ? 'flex-row items-stretch gap-2'
-            : 'flex-col lg:flex-row items-center lg:items-end gap-3 lg:gap-5'
-        }`}
-      >
+    <main className={layoutClasses.main}>
+      <div className={layoutClasses.container}>
         <NurseStageCanvas
           focusedOption={focusedOption}
           hpRatio={hpRatio}
@@ -217,11 +200,7 @@ export function CyberClinicView({
           onPulseClick={() => setPulseCount((c) => c + 1)}
         />
 
-        <div
-          className={`chrome-glass flex max-h-full flex-1 min-w-0 flex-col overflow-hidden rounded-2xl ${
-            isCompactLandscape ? 'p-2.5' : 'p-4 sm:p-5 md:p-6'
-          }`}
-        >
+        <div className={layoutClasses.panel}>
         <div
           className={`flex items-center justify-between gap-2 shrink-0 ${
             isCompactLandscape ? 'flex-nowrap' : 'flex-wrap'
@@ -304,13 +283,7 @@ export function CyberClinicView({
           </div>
         )}
 
-        <div
-          className={`flex-1 min-h-0 overflow-y-auto ${
-            isCompactLandscape
-              ? 'mt-1.5 grid grid-cols-2 gap-2.5 border-t border-white/15 pt-1.5'
-              : 'mt-2.5 space-y-2.5 border-t border-white/15 pt-2.5 sm:mt-3 sm:pt-3'
-          }`}
-        >
+        <div className={layoutClasses.body}>
           {/* Section 1: Neural Tile Purge & Charter Academy / FabLab Upcycling */}
           <div className="min-w-0 space-y-2">
             <div>
