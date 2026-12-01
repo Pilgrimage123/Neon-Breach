@@ -15,3 +15,7 @@ Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `doc
 ### Animation guidelines
 
 Canonical Do's & Don'ts across asset authoring, offline baking, runtime transitions, camera/UI, and `60 FPS` invariants. Read before adding or modifying any animation: `docs/design/animation/dos-and-donts.md`.
+
+### Local tooling
+
+When `git` is not on `PATH`, run `C:\Users\kocnaro\AppData\Local\grok\git\2.55.0.windows.5\cmd\git.exe` (or search `%LOCALAPPDATA%` for `git.exe` before reporting git unavailable).
