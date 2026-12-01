@@ -27,6 +27,7 @@ describe('devLabMode helpers', () => {
     assert.equal(getInitialDevLabTab('?devLabTab=mutdog'), 'mutdog');
     assert.equal(getInitialDevLabTab('?devLabTab=feral_nurse'), 'feral_nurse');
     assert.equal(getInitialDevLabTab('?devLabTab=camera'), 'camera');
+    assert.equal(getInitialDevLabTab('?devLabTab=key_art'), 'key_art');
     assert.equal(getInitialDevLabTab('?devLabTab=unknown'), null);
   });
 

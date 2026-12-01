@@ -51,7 +51,7 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 1. **Attach Style & Proportion References**: Attach [`assets-src/title/title_logo_0.png`](../../assets-src/title/title_logo_0.png) (and optionally [`title_logo_4.png`](../../assets-src/title/title_logo_4.png)) as the **Rendering & Gloss Reference**, AND attach [`assets-src/key-art/kira_key_art.png`](../../assets-src/key-art/kira_key_art.png) as the mandatory **Hero Proportion & Line-Weight Anchor** (~5 heads tall sole-to-crown, expressive arcade face scale, chunky comic ink weight, tight dual rim lighting).
 2. **Generate Single Master Illustration (Special-Feature Composition)**: Generate one dynamic full-body or 3/4 action illustration on a **solid pitch-black `#000000`** background with mandatory dual neon rim lighting. **Be sensitive to special features**—actively budget canvas orientation and composition space for towering hair, crests, wings, or wide weapons instead of shrinking them to fit standard framing. For Auraline, compose her ~5-head body in the **lower ~50–55%** of a tall `9:16` vertical canvas, reserving the **upper ~35–40%** for her towering rococo pouf plus **~8–10%** clean `#000000` headroom at the top.
 3. **Iterate Until 1:1 Match**: Do not proceed to sprite sheets until the **Hero Key-Art** matches the Title Emblem's gloss, line weight, contrast, and attitude.
-4. **Lock & Store**: Save the approved master illustration to `assets-src/key-art/<character>_key_art.png`.
+4. **Lock & Store**: Save the approved master illustration to `assets-src/key-art/<character>_key_art.png`. *(Signature Mutants upgraded to the Hero Key-Art standard—`feral_nurse`, `brute`, `mutdog`, `stalker`, `spitter`, `skitter`, `larva`, and `stinger`—follow this exact same chunky comic ink and pitch-black dual-rim pipeline so Mutants lock 1:1 to Kira and the Title Emblem.)*
 
 ### Stage 2: Combat Sprite Sheets (`4×4` + `2×2` Splicing)
 
@@ -80,7 +80,15 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 | **Captain CleanUp (`CLEANUP-06`)** | Flying, absurdly triangular **~5.5 heads tall** superhero-mascot caricature with giant chiseled chin, **oversized blindingly white perfect teeth** flashing a 4-point *"DING!"* flare, glossy **Electric Soap-Aqua** domino mask, boots & billowing **Microfiber Superhero Cape**, **Glossy Crisp Bleach-White** bodysuit with Bubble-Emblem, oversized **Canary-Chrome** rubber dish-gloves, spray-bottle belt, **Suds-Jet Jetpack** under cape, **Foam-Sprayer** & **Chrome Squeegee-Lance**; wide `3×2` (`400×400`) cells | **Glossy Crisp Bleach-White**, **Electric Soap-Aqua**, **Glossy Canary-Chrome**, **Mirror Chrome** | **Iridescent Pearlescent-Aqua** soap suds & **Suds-Jet** plumes, **Pure-White** 4-point tooth & chest lens flares | **Electric Ice-Aqua** + **Sparkling Lemon-White** |
 | **Vendula (`VENDULA-08`)** | Ultra-glamorous hourglass **~5.2–5.5 heads tall** caricature including **18cm Mirror-Chrome Stiletto Platforms**, tiny wasp waist, towering **Platinum-Blonde Bouffant** with giant **Champagne-Gold** hair bow, **Hot-Pink Heart-Frame Smart-Sunglasses**, bubblegum bubble, **Hot Bubblegum-Pink** patent cropped jacket & micro-miniskirt with **Snow-White** faux-marabou trim, stacks of **Designer Shopping Bags**, **Platinum VIP Card** & **Haute-Parfum Atomizer**; wide `3×2` (`400×400`) cells | **Glossy Hot Bubblegum-Pink**, **Fluffy Snow-White** marabou, **Mirror Chrome**, **Champagne-Gold** | **Sparkling Bubblegum-Pink** Haute-Parfum mist & holo-boxes, **Champagne-Gold** VIP Card & receipt ribbons | **Hot Bubblegum-Pink** + **Sparkling Diamond-Champagne** |
 | **Maxmilián (`MAXMILIAN-10`)** | Monumental broad-shouldered **"Walking Baroque Palace"** **~5.3–5.6 heads tall** caricature with sculpted **mahogany-and-silver-gold lion's-mane curls**, royal Van Dyke goatee, towering **Chiseled Platinum-Chrome** cathedral-arch pauldrons, **Sun-King Neo-Ruff** (scalloped Venetian lace + 3–5 crisp geometric hard-light sun-rays), sweeping asymmetrical **Imperial Saffron-Gold** kinetic-jacquard mantle (anchored back/left, bold **Electric Lapis-Prism** sunbursts/constellations), **Imperial Vermilion-Scarlet** doublet with 3 oversized guild medallions, **Orbital-Orrery Scepter-Cane** (right hand), **Articulated Platinum & Lapis Clockwork Gauntlet** + **Chronometer-Astrolabe** (left forearm), and **Murano Glass Pomander** lapel pin; wide `3×2` (`400×400`) cells | **Imperial Vermilion-Scarlet**, **Imperial Saffron-Gold**, **Chiseled Platinum-Chrome**, **Deep Lapis-Lazuli** | **Incandescent Sun-Gold** Neo-Ruff rays & Orrery glow, **Electric Lapis-Prism** constellation blooms & Astrolabe rings | **Blazing Sun-Saffron Gold** + **Electric Lapis-Prism Blue** |
-| **Mutants** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
+| **Feral Nurse (`feral_nurse`)** | Over-the-top *Darkstalkers* / *MvC* **~5 heads tall** arcade caricature matching Kira (`assets-src/key-art/feral_nurse_key_art.png`): **colossal ~2× oversized spiked violet-magenta bio-claw forearms** with crimson-tipped dorsal horn-spikes & huge curved ivory-amber scythe talons, **compact, wild scraggly spiky golden-blonde ponytail** (no lush waterfall hair), jaunty tilted white red-cross nurse cap, chunky chrome-and-obsidian **Optical-Cloak headset** with glowing magenta LED core & cyan phase-sparks, **bulging bloodshot unhinged glowing magenta eyes, wide-cranked razor-fang snarl, curled tongue & heavy glistening neon-magenta drool/saliva**, crackling magenta bio-veins, razor-tattered glossy pearl-white red-cross clinic mini-dress, studded choker, clinic belt med-pouch, tattered charcoal-plum stockings, and mirror-shine white ankle-strap stilettos; coiled `9:16` predatory crouch | **Glossy Crisp Pearl-White** uniform & stilettos, **Vibrant Crimson** medical crosses, **Wet-Gloss Jewel Violet-Magenta** bio-chitin, **Golden-Blonde** hair, **Charcoal-Plum** stockings | **Electric Magenta** (headset core, eyes, crackling bio-veins, frothy drool), **Optical-Cloak Cyan** (headset phase-glitch sparks & stealth edge shimmer) | **Electric Magenta** + **Optical-Cloak Cyan** |
+| **Carapace Brute (`brute`)** | Unhinged **~4.5–5 heads tall** heavyweight boss-brawler caricature (`assets-src/key-art/brute_key_art.png`): massive top-heavy torso & bulging red-veined acid-lime gut, **100% organic jagged bone & molten-amber chitin mutation outgrowths bursting directly from cracked green muscle** (shoulders, forearms, knuckles, knees, towering spiky dorsal shell oozing slime—zero straps/equipment), asymmetric bulging bloodshot crazy eyes, thrashing crimson tongue & golden-acid drool, **shredded pearl-white scientist lab coat** with biohazard triangle & pocket vials, crushing a glowing toxic-green mutagen vial in his mutated claw | **Acid Bio-Lime** flesh, **Volcanic Molten-Amber & Bone** organic shell/horn outgrowths, **Shredded Pearl-White** lab coat | **Toxic-Green** shattered mutagen vial, **Golden-Yellow** oozing slime & drool | **Electric Acid Bio-Lime** + **Molten Carapace Amber** |
+| **Rabid MutDog (`mutdog`)** | Frenzied, sinewy acid-lime hound mid-pounce (`assets-src/key-art/mutdog_key_art.png`): twin arched **molten-amber angler-lure antennae** crackling with sparks, bristling purple-pustule spine ridge, bulging crazy amber eyes, snapping fang maw with curling tongue & flying frothy drool, oversized dark-crimson talons | **Acid Bio-Lime** hide, **Purple-Crimson** dorsal pustules & bristling spine hair, **Dark Crimson-Brown** talons | **Molten Angler-Amber** glowing lures & sparks, **Frothy Neon-Lime** drool | **Electric Acid Bio-Lime** + **Molten Angler-Amber** |
+| **Chitin Stalker (`stalker`)** | Hyper-predatory crimson-pink mantis stalker crouched to slash (`assets-src/key-art/stalker_key_art.png`): giant bulging bloodshot toxic-yellow eye, golden-amber & hot-magenta overlapping dorsal shell bristling with curved crimson horn-spikes, **twin colossal scythe-blade forelimbs** dripping heavy glowing neon-lime venom | **Crimson-Pink** biomechanical flesh, **Golden-Amber & Hot-Magenta** spotted carapace | **Toxic Neon-Lime** dripping venom & eyes, **Blood-Crimson** fangs & flicking tongue | **Crimson-Magenta** + **Toxic Acid-Lime** |
+| **Bile Spitter (`spitter`)** | Wiry hunched fuchsia-crimson acid disrupter (`assets-src/key-art/spitter_key_art.png`): bulging toxic-yellow eyeball, curved bone-yellow & crimson dorsal horn spine, bloated **glowing acid-yellow bio-pustules**, thrashing tongue spraying neon acid-lime bile | **Fuchsia-Crimson** sinewy flesh, **Bone-Yellow** dorsal horns | **Electric Acid-Lime** bubbling bile spray, **Acid-Yellow** glowing pustules | **Hot Bio-Magenta** + **Electric Acid-Lime** |
+| **Cobalt Skitter (`skitter`)** | Fierce 6-legged metallic insectoid tank-crawler (`assets-src/key-art/skitter_key_art.png`): **glossy Deep Cobalt-Blue & Royal Indigo spiked beetle carapace**, giant glowing cyan compound eyes, crimson snout & snapping mandibles dripping neon-lime bio-slime, twin crackling antennae | **Deep Cobalt-Blue & Royal Indigo** armored beetle plates, **Crimson-Magenta** mandible face | **Electric Astral-Cyan** eyes & antennae sparks, **Neon-Lime** drooling slime | **Electric Astral-Cyan** + **Hot Bio-Magenta** |
+| **Spore Mite (`larva`)** | Hyper-caffeinated volatile grub-beetle (`assets-src/key-art/larva_key_art.png`): swollen **cracked Acid-Lime & Chartreuse Bio-Rupture spore blisters** along its carapace, popping yellow eyes, blood-crimson snout, needle-fang maw spraying frothy lime slime | **Glossy Acid-Lime & Chartreuse** chitin, **Blood-Crimson** bloodied snout | **Volatile Spore-Yellow** glowing blisters, **Neon-Lime** flying droplets | **Electric Acid-Lime** + **Volatile Spore-Yellow** |
+| **Pyre Stinger (`stinger`)** | Superheated thermal sniper insectoid (`assets-src/key-art/stinger_key_art.png`): volcanic **Molten-Amber & Scorching Crimson segmented shell glowing white-hot along abdominal fissures**, jagged crimson brow plates, ember-spitting jaws & crackling heat antennae | **Volcanic Molten-Amber & Tangerine**, **Blood-Crimson** dorsal horns & legs | **White-Hot Magma** fissure glow, **Solar-Gold** eyes & sparks | **Blazing Solar-Amber** + **Scorching Pyre-Crimson** |
+| **Mutants (Default)** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
 
 ---
 
@@ -436,4 +444,117 @@ CHARACTER DESIGN (MAXMILIAN — 9:16 TALL PORTRAIT FRAMING):
 LIGHTING & BACKGROUND:
 - Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
 - Tight, crisp dual neon rim lighting hugging his outer ink outlines (no bloated blurry outer halo): Blazing Sun-Saffron Gold on the left edge and Electric Lapis-Prism Blue on the right edge, cleanly separating every dark ink outline from the #000000 background.
+```
+
+---
+
+### Ready-to-Run Prompt: Feral Nurse (`feral_nurse`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (~5-head proportion, chunky comic ink, and tight dual rim-light anchor—do NOT copy Kira's giant hair volume), and `assets-src/portraits/feral_nurse_portrait.png` (scraggly ponytail, crazed expression, costume, cap, headset, and purple bio-claw identity landmarks). Locked output: `assets-src/key-art/feral_nurse_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the compact ~5-heads-tall arcade body proportions, chunky black comic ink outlines, and tight dual rim-light style of the second attached Kira image (CRITICAL: do NOT copy Kira's giant lush hair volume), and using the third attached Feral Nurse image for her exact scraggly small ponytail, crazed expression, torn clinic mini-dress, red-cross cap, headset, and spiked purple bio-claws (completely discard the third image's tall proportions and white backdrop), paint an over-the-top full-body Stage 1 Key-Art illustration of FERAL NURSE as a completely unhinged, rabid 1990s Neo-Geo / Darkstalkers arcade caricature on a solid pitch-black (#000000) background.
+
+CRITICAL REDESIGN FOCUS — HAIR & RABID MANIA:
+- LESS PROMINENT, SCRAGGLY PONYTAIL (NO rich or voluminous hair): Give her a MUCH smaller, thinner, wild, messy spiky-tangled golden-blonde ponytail (matching the compact scruffy ponytail size of the third image, NOT a lush curling waterfall), with jagged wind-frazzled strands and uneven spiky bangs framing her face so her crazed head, cap, headset, and giant claws take 100% of the spotlight.
+- EXTREME CRAZED & SALIVATING EXPRESSION: Make her look completely berserk, rabies-frenzied, and unhinged—eyes bulging wide with bloodshot veins, glowing Electric Magenta irises and tiny maniacal glowing pinprick pupils, twisted manic grin/snarl with jaws cranked wide open showing crooked razor fangs, a wild curled tongue flicking out, and COPIOUS thick glistening ropes, frothy foam, and heavy translucent neon-magenta/pearlescent drool and saliva streaming and dripping down from her fangs, tongue, and chin!
+
+CHARACTER & POSE (9:16 PREDATORY CROUCH):
+- Full-body dynamic 9:16 deep predatory ambush crouch perched high on mirror-gloss white red-cross stiletto heels, front colossal ~2x oversized glossy violet-magenta chitin bio-claw forearm with crimson dorsal horn-spikes and huge curved ivory-amber talons slashing aggressively toward the viewer, rear colossal bio-claw cocked wide—completely uncropped with ~8% clean #000000 margin around all talons, hair tips, and heels.
+- Tilted white red-cross nurse cap, chunky chrome-and-obsidian over-ear headphones glowing Electric Magenta with sharp Optical-Cloak Cyan phase sparks, studded choker, razor-tattered glossy pearl-white red-cross clinic mini-dress, utility belt with red-cross med pouch, and tattered charcoal-plum thigh-high stockings webbed with glowing magenta bio-veins.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, ZERO floating UI, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging her outer black comic ink outlines (no bloated blurry outer halo): Electric Magenta on the left edge and Optical-Cloak Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Carapace Brute (`brute`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (chunky comic ink weight & tight dual rim-light anchor), and `assets-src/portraits/brute_portrait.jpg` (acid-lime physique, volcanic spiked shell, shredded biohazard lab coat & vials identity). Locked output: `assets-src/key-art/brute_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, crushed near-black shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the bold chunky black comic ink line weight, arcade caricature exaggeration, and tight dual rim-light style of the second attached Kira image, and using the third attached Carapace Brute portrait for his roaring green-skinned mutated biohazard-lab-coat identity (discarding its dark room background), paint a completely UNHINGED, OVER-THE-TOP full-body Stage 1 Key-Art illustration of CARAPACE BRUTE in 1990s Neo-Geo / Marvel vs. Capcom arcade fighting-game style.
+
+CRITICAL ANATOMY RULE — 100% ORGANIC MUTATION, ZERO EQUIPMENT:
+- STRICTLY NO manufactured armor, NO straps, NO buckles, NO belts, NO metal rivets, NO leather fingerless gloves, NO boots or crafted gauntlets!
+- ALL armor plates across his shoulders, forearms, giant fists, knuckles, knees, and shins MUST be ragged, asymmetrical ORGANIC MUTATION OUTGROWTHS—jagged bone horns, thick volcanic amber-orange chitin plates, and fused shell spurs erupting directly out of cracked, torn, blood-veined acid-lime muscle flesh (with glowing red fissures and oozing yellow bio-slime where bone/shell bursts through skin)!
+- His ONLY clothing remnant is the shredded, ragged white scientist lab coat (with yellow biohazard triangle patch and two glowing green glass mutagen vials in the torn chest pocket) bursting apart around his monstrous organic spiky carapace shoulders and huge red-veined beer-belly!
+
+MORE OVER-THE-TOP & UNHINGED:
+- Crank up the wild arcade monster mania: asymmetric bulging bloodshot amber eyes popping slightly out of jagged sockets, maniacal craggy brow, extra-tall jagged fiery molten-amber dorsal shell spikes erupting up behind his head, jaws unhinged wide in an insane berserk roar with a wild thrashing crimson tongue and thick strings of golden-acid drool spraying off his crooked fangs!
+- Dynamic wide 3:4 full-body brawler crouch (~8% clean #000000 margin, 100% uncropped): huge bare clawed mutant feet smashing forward, right colossal mutated spiky-chitin fist shattering/crushing a glowing toxic-green glass mutagen vial with splashing green mutagen sparks, left titanic bone-knuckled mutant fist coiled high to slam!
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, ZERO UI, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines (no bloated outer halo): Electric Acid Bio-Lime on the left edge and blazing Molten Carapace Amber on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Rabid MutDog (`mutdog`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/portraits/mutdog_portrait.png`. Locked output: `assets-src/key-art/mutdog_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy, matching ONLY the bold chunky black comic ink line weight, arcade caricature exaggeration, and tight dual rim-light style of the second attached Kira image, and matching the exact mutated hound design of the third attached Rabid MutDog image (discarding its white background), paint a single dynamic full-body Stage 1 Key-Art illustration of RABID MUTDOG in over-the-top 1990s Neo-Geo / Darkstalkers arcade style.
+
+- Lean, hyper-muscular toxic acid-lime mutant hound coiled in a wild mid-lunge predatory pounce (~8% clean #000000 margin around all claws, tail, and glowing lures—100% uncropped).
+- Twin long curved organic stalker-antennae tipped with blazing molten-amber/orange angler-lure bulbs crackling with fiery sparks, giant bulging bloodshot amber eyes, bristling purple-red pustule spine ridge, wide snapping fang jaws with curling tongue and heavy frothy strings of drool.
+- Isolated on solid #000000 with tight Electric Acid Bio-Lime (left) + Molten Angler-Amber (right) dual neon rim light.
+```
+
+---
+
+### Ready-to-Run Prompt: Chitin Stalker (`stalker`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/stalker_open.png`. Locked output: `assets-src/key-art/stalker_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy, matching ONLY the bold chunky black comic ink line weight, arcade caricature exaggeration, and tight dual rim-light style of the second attached Kira image, and matching the exact predator design of the third attached Chitin Stalker image (discarding its white background), paint a single dynamic full-body Stage 1 Key-Art illustration of CHITIN STALKER in over-the-top 1990s Neo-Geo / Marvel vs. Capcom arcade style.
+
+- Fast, feral crimson-pink biomechanical chitin mantis predator crouched to slash (~8% clean #000000 margin—100% uncropped).
+- Giant bulging bloodshot toxic-yellow eyeball, roaring yellow-fanged maw with wild magenta tongue and heavy glowing neon-lime venom drool, overlapping golden-amber and hot-magenta carapace plates bristling with curved crimson dorsal horn-spikes, and twin colossal biological scythe-blade forelimbs dripping neon-lime venom.
+- Isolated on solid #000000 with tight Electric Crimson-Magenta (left) + Toxic Acid-Lime (right) dual neon rim light.
+```
+
+---
+
+### Ready-to-Run Prompt: Bile Spitter (`spitter`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/portraits/spitter_portrait.jpg`. Locked output: `assets-src/key-art/spitter_key_art.png`.
+
+```text
+Hunched wiry fuchsia-crimson acid disrupter lunging forward on solid #000000 with bold chunky black comic ink, giant bloodshot toxic-yellow eye, bloated glowing acid-yellow pustules, bone-yellow & crimson dorsal horns, thrashing tongue spraying neon acid-lime bile, and tight Hot Bio-Magenta (left) + Electric Acid-Lime (right) dual neon rim lighting.
+```
+
+---
+
+### Ready-to-Run Prompt: Cobalt Skitter (`skitter`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/crawler_spritesheet.png` (middle blue row). Locked output: `assets-src/key-art/skitter_key_art.png`.
+
+```text
+Fierce 6-legged Deep Cobalt-Blue & Royal Indigo spiked beetle tank-crawler rearing up on solid #000000 with bold chunky black comic ink, glowing Astral-Cyan compound eyes, crimson mandible snout dripping neon-lime slime, twin crackling antennae, and tight Electric Astral-Cyan (left) + Hot Bio-Magenta (right) dual neon rim lighting.
+```
+
+---
+
+### Ready-to-Run Prompt: Spore Mite (`larva`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/crawler_spritesheet.png` (top green row). Locked output: `assets-src/key-art/larva_key_art.png`.
+
+```text
+Volatile bloated Acid-Lime & Chartreuse bio-bomb mite rearing up on solid #000000 with bold chunky black comic ink, cracked glowing spore blisters along its back, popping bloodshot yellow eyes, blood-crimson snout spraying frothy neon-lime slime, and tight Electric Acid-Lime (left) + Volatile Spore-Yellow (right) dual neon rim lighting.
+```
+
+---
+
+### Ready-to-Run Prompt: Pyre Stinger (`stinger`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/crawler_spritesheet.png` (bottom amber-crimson row). Locked output: `assets-src/key-art/stinger_key_art.png`.
+
+```text
+Superheated volcanic Molten-Amber & Scorching Crimson thermal sniper crawler rearing up on solid #000000 with bold chunky black comic ink, glowing white-hot magma abdominal fissures, fiery crimson armored brow, ember-spewing jaws, crackling antennae, and tight Blazing Solar-Amber (left) + Scorching Pyre-Crimson (right) dual neon rim lighting.
 ```

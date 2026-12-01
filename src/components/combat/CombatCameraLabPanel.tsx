@@ -14,6 +14,7 @@ export interface CombatCameraLabPanelProps {
   onOpenBruteLab: () => void;
   onOpenMutdogLab: () => void;
   onOpenFeralNurseLab: () => void;
+  onOpenKeyArtLab?: () => void;
   activeHeroId?: CharacterId;
   onSwitchHero?: (charId: CharacterId) => void;
   onReset: () => void;
@@ -29,6 +30,7 @@ export function CombatCameraLabPanel({
   onOpenBruteLab,
   onOpenMutdogLab,
   onOpenFeralNurseLab,
+  onOpenKeyArtLab,
   activeHeroId = 'kira',
   onSwitchHero,
   onReset,
@@ -84,6 +86,16 @@ export function CombatCameraLabPanel({
           >
             ✚ Nurse
           </button>
+          {onOpenKeyArtLab && (
+            <button
+              type="button"
+              data-testid="key-art-lab-tab-from-cam"
+              onClick={onOpenKeyArtLab}
+              className="rounded border border-cyan-400/40 bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-cyan-200 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              ◈ Art
+            </button>
+          )}
           <button
             type="button"
             data-testid="camera-lab-reset-btn"

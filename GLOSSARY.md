@@ -11,7 +11,7 @@ A human protagonist (equipped with external chrome-and-solar tactical gear—vis
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
-The locked master character illustration establishing a Hero's canonical proportions, silhouette, signature palette, and arcade neon-chrome visual style before combat sprite sheets are derived.
+The locked master character illustration establishing a Hero's (or Hero-rule Mutant's, such as **Feral Nurse**) canonical proportions, silhouette, signature palette, and arcade neon-chrome visual style before combat sprite sheets are derived.
 _Avoid_: concept art, turnaround, reference sheet
 
 **Kira**:

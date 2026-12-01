@@ -8,7 +8,8 @@ export type DevLabTabId =
   | 'brute'
   | 'mutdog'
   | 'feral_nurse'
-  | 'camera';
+  | 'camera'
+  | 'key_art';
 
 const VALID_DEV_LAB_TABS = new Set<DevLabTabId>([
   'hero',
@@ -17,6 +18,7 @@ const VALID_DEV_LAB_TABS = new Set<DevLabTabId>([
   'mutdog',
   'feral_nurse',
   'camera',
+  'key_art',
 ]);
 
 export const DEV_LAB_RUN_PREFIX = 'devlab_';

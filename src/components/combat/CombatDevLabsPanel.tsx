@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { EnemyArchetype } from '../../engine/types';
 import {
@@ -88,6 +88,8 @@ import {
   triggerKiraDodgeVfx,
 } from './combatVfx';
 
+const LazyCombatKeyArtLabPanel = lazy(() => import('./CombatKeyArtLabPanel'));
+
 export type {
   CameraLabTriggerKind,
   CombatDevLabsPanelProps,
@@ -146,6 +148,7 @@ export function CombatDevLabsPanel({
   const feralNurseLabOpen = activeLab === 'feral_nurse';
   const cameraLabOpen = activeLab === 'camera';
   const heroLabOpen = activeLab === 'hero';
+  const keyArtLabOpen = activeLab === 'key_art';
 
   useEffect(() => {
     if (!initialLab) return;
@@ -848,6 +851,7 @@ export function CombatDevLabsPanel({
           </option>
         ))}
         <option value="camera">◎ CAMERA</option>
+        <option value="key_art">◈ KEY ART</option>
       </select>
     </div>
   );
@@ -941,6 +945,7 @@ export function CombatDevLabsPanel({
           onOpenBruteLab={() => selectLab('brute')}
           onOpenMutdogLab={() => selectLab('mutdog')}
           onOpenFeralNurseLab={() => selectLab('feral_nurse')}
+          onOpenKeyArtLab={() => selectLab('key_art')}
           activeHeroId={activeHeroId}
           onSwitchHero={onSwitchHero}
           onReset={() => {
@@ -950,6 +955,17 @@ export function CombatDevLabsPanel({
           }}
           onClose={() => selectLab(null)}
         />
+      )}
+
+      {keyArtLabOpen && (
+        <Suspense fallback={null}>
+          <LazyCombatKeyArtLabPanel
+            onOpenHeroLab={() => selectLab('hero')}
+            onOpenCameraLab={() => selectLab('camera')}
+            onOpenFeralNurseLab={() => selectLab('feral_nurse')}
+            onClose={() => selectLab(null)}
+          />
+        </Suspense>
       )}
     </>
   );
