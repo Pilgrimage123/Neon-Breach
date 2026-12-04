@@ -16,4 +16,4 @@ We added **Lucian Kestrel** (*Aevum Labs*) and his **Transhuman** faction as a s
 
 - `VillainRouteId` (`'dr_lindqvist' | 'lucian_kestrel'`) defaults to `'dr_lindqvist'` across `RunState`, `persistence.ts`, `mapGenerator.ts`, `cyberEvents.ts`, `encounterBuilder.ts`, `reinforcementDirector.ts`, and `mapBossAndEconomy.ts` so existing saves and Lindqvist tests remain 100% backwards-compatible.
 - `EnemyUnit` gains optional `shield` (cleared at the start of the Hostile's Turn before acting), `recurringShield`, `venusForm`, `bossPhase`, and `isProne`, all reflected cleanly in `threatRating.ts` and `CombatEnemyHudCards.tsx`.
-- New art/sprite assets are deferred to a follow-up pass; all 6 Transhuman archetypes initially render via safe fallback/placeholder paths.
+- Stage 1 **Hero Key-Art** is locked for all 8 Transhuman forms (`wirehead`, `headspace`, `venus_99`, `eve`, `cranium_bot`, `chad_frame`, `lucian_boss`, and `ouroboros_brain`) under `assets-src/key-art/` and registered in the Stage 1 Key-Art Vault (`KEY_ART_CATALOG`), while Stage 2 combat sprite sheets continue to render via safe fallback paths until baked.

@@ -20,6 +20,8 @@
 
 Per [ADR-0008](../adr/0008-threat-rating-and-passive-minimal-mutants.md), standard non-boss Mutants keep `passive: 'none'` (only **Spore Mite** and **Xenomorph Matriarch** carry passives), keeping combat readable via `intentCycle` and `Threat Rating`.
 
+> **Enemy Visual Invariant — Avoid Devil Horns for Enemies:** Never design or prompt enemies (Mutants or Transhumans) with generic demon/devil horns. Use authentic sci-fi / bio-mutation silhouettes instead: insectoid sensory antennae, angler-lure stalks, asymmetric dorsal chitin plates, erupting spore blisters, or external cybernetic/medical hardware.
+
 | Archetype | Question Asked | Key Mechanics | Counterplay |
 | :--- | :--- | :--- | :--- |
 | **Spore Mite** (`larva`, `9 HP`) | *"Can you use my death burst against my squad?"* | **Bio-Rupture:** On KO, deals `6` Pierce DMG to all living Mutants. | Pop early to crack backline Aegis Pips and soften armored Mutants. |
@@ -31,6 +33,21 @@ Per [ADR-0008](../adr/0008-threat-rating-and-passive-minimal-mutants.md), standa
 | **Feral Nurse** (`feral_nurse`, `17 HP`) | *"Can you work around Turn-1 Optical Cloak and Stagger my Pierce?"* | **Optical Cloak:** Turn-1 stealth passes `90%` of frontline DMG through to the Mutant behind her; `Charge 1T` → `Pierce 7 (Claw Rend)`. | Use Turn 1 to snipe the Mutant behind her or build setup, then Stagger Beat 2 `Charge`. |
 | **Carapace Brute** (`brute`, `38 HP / 6 ARM / 1 Pip`) | *"Can you sequence Pip crack, Armor shatter, and Stagger?"* | Occupies **2 bridge slots**; Beat 1 **Mutagen Vial Brace** (`+6 ARM`); Beat 2 **Seismic Carapace Crush** (`Overwhelm 6 (×2)` Heavy); Beat 3 `Pause`. | Crack `1` Pip first, strip Armor (`Attack Surge` or `Armor Shred`), and Stagger Beat 2 with `16+` burst. |
 | **Xenomorph Matriarch** (`boss`, `104 HP / 8 ARM / 1 Pip`) | *"Can you pace two phases cleanly?"* | **50% Phase Gate** (`+1 Pip`, `+8 ARM` at `50% HP`); `Armor +8` → `Attack 12` → `Acid 8 (+2 COR, Top-Draw Slag)` → `Heavy 16`; casts `⬡ Tile Hex` and spawns **Bio-Husks** on fallen allies. | Pace Overdrive across the Phase Gate, clear `⬡ Tile Hex` via Overdrive or timing, and crush `Bio-Husks` within `2` Turns. |
+
+---
+
+## 2.5. The Transhuman Archetypes & Roles (*Lucian Kestrel* Route)
+
+Per [ADR-0014](../adr/0014-villain-routes-transhumans-and-enemy-shield.md), **Lucian Kestrel**'s *Aevum Labs* **Villain Route** (`'lucian_kestrel'`) introduces shared Hostile `Shield` (`100%` single-Turn absorption, zero bleed-through) and visibly telegraphed physical state transitions (`Venus-99` limb-shedding, `Cranium-Bot` prone topples, and `Lucian Kestrel` → `The Ouroboros Brain` Phase 2 shatter).
+
+| Archetype | Question Asked | Key Mechanics | Counterplay |
+| :--- | :--- | :--- | :--- |
+| **Wirehead** (`wirehead`, `12 HP`) | *"Can you eliminate me before I bolster the squad's Armor?"* | **Dopamine Bliss Cycle:** `Pause` → `Attack 4` → `Bolster +3` Armor All. | Use Turn-1 `Pause` to burst down early before Beat 3 `Bolster +3` fortifies backline Transhumans. |
+| **Headspace** (`headspace`, `15 HP`) | *"Can you keep Shield up against my conditional Pierce punishment?"* | **Cognitive Siphon:** `Pause` → `Leech 4` (steals HP) → `Pierce 5` (`+3` bonus DMG if Hero has `0 Shield`). | Burst during Turn-1 `Pause` or maintain at least `1 Shield` on Beat 3 to deny the `+3` unshielded penalty. |
+| **Venus-99** / **Eve** (`venus_99` / `eve`, `24 HP / 1 Pip`) | *"Can you finish me cleanly once you strip my limbs into relentless kicking?"* | **Modular Limb-Shedding:** Form 1 (`> 66% HP`) cycles `Pierce 6 → Pause` (Selfie Pose); Form 2 (`≤ 66% HP`, Torso & Legs) attacks `5` every Turn; Form 3 (`≤ 33% HP`, Only the Legs) attacks `4` every Turn with smooth HP flow-through. | Crack `1` Aegis Pip first, then hold burst to push past `66% HP` when ready to finish her before relentless Form 2/3 kicks accumulate. |
+| **Cranium-Bot** (`cranium_bot`, `22 HP / 10 Shield`) | *"Can you punch through `10 Shield` in a single Turn to topple me prone?"* | **Recurring Barrier & Top-Heavy Topple:** Refreshes `10 Shield` each non-prone Turn while cycling `Attack 6 → Overwhelm 7 (×2)` Heavy; any direct HP damage breaking through `Shield` topples it prone (`Broken Stance`, skips Turn getting up). | Bank an `Attack Surge` or `Overdrive` to deal `> 10` single-Turn damage, cracking its `10 Shield` and knocking it prone during its `Overwhelm 7 (×2)` Turn. |
+| **Chad-Frame** (`chad_frame`, `38 HP / 6 ARM / 1 Pip`) | *"Can you strip my Armor and burst me without feeding my Gamer-Tilt Overclock?"* | Occupies **2 bridge slots**; cycles `Armor +6` → `Overwhelm 7 (×2)` Heavy → `Pause`; gains `+2` attack (**Gamer-Tilt Overclock**, max `+6`) each time direct HP damage lands. | Crack `1` Pip and strip `Armor` before committing a single decisive burst or **Stagger** (`16+` DMG on Beat 2) rather than plinking into HP repeatedly. |
+| **Lucian Kestrel** → **The Ouroboros Brain** (`lucian_boss` / `ouroboros_brain`, `108 HP / 6 ARM / 1 Pip`) | *"Can you navigate Predictive Reticle in Phase 1 and interrupt Self-Recompile in Phase 2?"* | **Phase 1 (Medium `1.05×` CEO):** `Predictive Reticle` deals `+4` Pierce counter-DMG when Hero plays `Attack` during his reticle beat; **50% Phase Gate** shatters his hollow mannequin into **Phase 2 (`ouroboros_brain`, Colossal `1.92×` Megabrain)** wielding `Synapse Storm` (`Pierce` + Tile Jam), `Charge 1T → Self-Recompile` (`+6 ARM` & `Heal 14`), and `Ugly Truth Slam`. | Play `Defense`/`TECH` or `Shield` through Phase 1 `Predictive Reticle`, save `16+` burst or `Overdrive` to **Stagger** Phase 2 `Self-Recompile`, and cleanse Jammed Tiles. |
 
 ---
 

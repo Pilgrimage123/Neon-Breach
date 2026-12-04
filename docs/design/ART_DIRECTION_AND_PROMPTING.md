@@ -11,13 +11,14 @@ This playbook is the canonical visual and prompting standard for generating **He
 
 Our visual benchmark is the **Title Emblem** ([`title_logo_0.png`](../../assets-src/title/title_logo_0.png) and [`title_logo_4.png`](../../assets-src/title/title_logo_4.png)). Every Hero, Mutant, and portrait must look like it was pulled from the same high-voltage 1990s Neo-Geo / *Marvel vs. Capcom* arcade cabinet art.
 
-### Five Non-Negotiable Style Pillars
+### Six Non-Negotiable Style Pillars
 
 1. **Deep Crushed Shadows + High-Gloss Speculars**: Surfaces must never look chalky or flat. Armor, chrome, enamel, patent leather, and chitin need deep near-black shadow troughs contrasted against razor-sharp white/neon specular highlights.
 2. **Mandatory Dual-Color Neon Rim Lighting**: Every character silhouette is carved out of darkness by intense, contrasting rim lights on opposite edges (e.g., Electric Cyan on the left, Hot Gold or Magenta on the right). For **Hero Key-Art**, use tight, crisp dual-color rim lighting hugging the outer ink outline (no bloated blurry outer aura); for **combat sprite sheets**, use crisp black outer ink with internal/tight neon rim highlights so all Heroes match Kira immediately on stage.
 3. **Bold 90s Arcade Comic Ink Outlines + Airbrushed Gradients**: Heavy, confident black ink linework paired with smooth, hyper-saturated airbrush color transitions—especially in hair, plasma weapons, and armor bevels.
 4. **Jewel & Neon Palette Purity**: Use rich jewel tones (royal emerald, crimson, cobalt, liquid gold) electrified by pure neon accents (cyan, hot magenta, acid lime, solar amber). Never let outfits drift into muddy browns, olive drab, or desaturated slate greys.
-5. **Over-the-Top 90s Neo-Geo / *Marvel vs. Capcom* Arcade Caricature & Special-Feature Framing**: Every Hero MUST be an **over-the-top 90s arcade caricature**—anchored by an absurd, instantly readable silhouette gimmick, exaggerated proportions/external gear, and physical comedy gags across `Hit`, `TECH`, and `Defeat` (e.g., Auraline's `2.5×` rococo pouf, Božena's holo-armored poodle on a leash, Leopold's stilt-legged Opera Top Hat fencer, Ignác's walking pot-belly cast-iron hearth-kiln & chimney-toque). Grounded, polite, or generic sci-fi trooper silhouettes are explicitly banned. Standardize Hero Key-Art and combat sprites on **~5 heads tall** sole-to-crown stylized arcade proportions (matching [`kira_key_art.png`](../../assets-src/key-art/kira_key_art.png) and [`kira_sheet_a.png`](../../assets-src/heroes/kira_sheet_a.png))—or deliberate caricature extremes like Leopold's `~6–6.5` heads and Ignác's stout `~4.5–4.8` heads—with bold, chunky, simplified comic shapes and line weight that stay crisp at combat scale (`~180–220px`). **Be sensitive to each character's signature vertical/horizontal special features** and actively reserve canvas composition and orientation space for them rather than squashing or cropping them to fit a standard frame.
+5. **Over-the-Top 90s Neo-Geo / *Marvel vs. Capcom* Arcade Caricature & Special-Feature Framing (Expressive Design, Conservative Proportion-Readable Posing)**: Every Hero, Mutant, and Transhuman MUST have an **expressive, over-the-top 90s arcade caricature design**—anchored by an absurd, instantly readable silhouette gimmick, exaggerated anatomical/gear features, and expressive facial attitude (e.g., Auraline's `2.5×` rococo pouf, Božena's holo-armored poodle on a leash, Leopold's stilt-legged Opera Top Hat fencer, Ignác's walking pot-belly cast-iron hearth-kiln & chimney-toque, Eve's exposed brain-afro & absurdly endowed chrome-cupped cyborg physique). Grounded, polite, or generic sci-fi trooper designs are explicitly banned. **HOWEVER, while the character/monster design itself must be expressive and over-the-top, Stage 1 Key-Art posing and camera perspective MUST remain conservative** (a grounded, neutral eye-level standing or upright 3/4 stance with zero extreme camera foreshortening, zero high-angle selfie/fish-eye distortion, and zero limb-hiding contortions) so the illustration gives an unmistakable, true read of the character's head-to-body (`~5 heads tall`), torso, hip, and limb proportions. *(Anti-Pattern Warning: The original high-angle foreshortened selfie pose for **Eve**—where a huge foreshortened arm/phone lunged toward an overhead lens while her lower legs shrank away in perspective—is a **bad example that must never be followed**.)* Standardize Hero Key-Art and combat sprites on **~5 heads tall** sole-to-crown stylized arcade proportions (matching [`kira_key_art.png`](../../assets-src/key-art/kira_key_art.png) and [`kira_sheet_a.png`](../../assets-src/heroes/kira_sheet_a.png))—or deliberate caricature extremes like Leopold's `~6–6.5` heads and Ignác's stout `~4.5–4.8` heads—with bold, readable shapes. **Be sensitive to each character's signature vertical/horizontal special features** and actively reserve canvas composition and orientation space for them rather than squashing or cropping them to fit a standard frame.
+6. **Size-Scaled Level of Detail (LoD) Discipline**: Key-Art detail density MUST scale proportionally with the character or monster's intended combat size—never apply a uniform "ultra-simplified" rule to colossal bosses or pack noisy micro-detail onto tiny swarm critters. Small units (`75–130 px` on stage) rely on thick ink and 2–3 bold iconic shapes; Medium combatants (`150–198 px`) match Kira's `1.00×` arcade standard; Large heavyweights (`204–255 px`) earn layered armor bevels, gauges, and fractured organic strata; and Colossal bosses (`320+ px`, 2+ slots) demand monumental boss-grade intricacy (multi-tier chitin strata, translucent bioluminescent sacs, internal veins, and multi-stage specular falloffs).
 
 ---
 
@@ -31,14 +32,15 @@ Generating a `4×4` sprite grid directly from text on a pure white (`#FFFFFF`) o
 - **Grid Conservatism**: Asking for 16 poses at once pressures the model to keep every pose stiffly upright and polite to avoid cell overlap.
 - **Style Drift**: Without an attached style reference, Gemini defaults to generic fantasy/sci-fi illustration instead of Neon Breach's specific arcade neon-chrome airbrush look.
 
-### Banned Prompt Words
+### Banned Prompt Words & Enemy Silhouette Bans
 
-Never use these phrases in Neon Breach art prompts—they actively pull Gemini toward bland, desaturated output:
+Never use these phrases in Neon Breach art prompts—they actively pull Gemini toward bland, desaturated output or generic fantasy clichés:
 
 - `concept art`, `character turnaround`, `reference sheet`, `model sheet`
 - `matte`, `muted`, `earthy`, `pastel`, `realistic`, `photorealistic`, `gritty`
 - `tabletop RPG`, `D&D`, `neutral studio lighting`, `soft diffused lighting`, `even lighting`
 - `white background` (unless explicitly required for an isolated cutout edge case)
+- **Avoid Devil Horns for Enemies (`devil horns`, `demon horns`)**: Never give Mutants or Transhumans generic devil/demon horns. Use authentic sci-fi / bio-mutation silhouettes instead (insectoid antennae, angler-lure stalks, dorsal chitin ridges/spurs, spore blisters, or external cybernetic hardware).
 
 ---
 
@@ -48,10 +50,10 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 
 ### Stage 1: **Hero Key-Art** (Style & Silhouette Lock)
 
-1. **Attach Style & Proportion References**: Attach [`assets-src/title/title_logo_0.png`](../../assets-src/title/title_logo_0.png) (and optionally [`title_logo_4.png`](../../assets-src/title/title_logo_4.png)) as the **Rendering & Gloss Reference**, AND attach [`assets-src/key-art/kira_key_art.png`](../../assets-src/key-art/kira_key_art.png) as the mandatory **Hero Proportion & Line-Weight Anchor** (~5 heads tall sole-to-crown, expressive arcade face scale, chunky comic ink weight, tight dual rim lighting).
-2. **Generate Single Master Illustration (Special-Feature Composition)**: Generate one dynamic full-body or 3/4 action illustration on a **solid pitch-black `#000000`** background with mandatory dual neon rim lighting. **Be sensitive to special features**—actively budget canvas orientation and composition space for towering hair, crests, wings, or wide weapons instead of shrinking them to fit standard framing. For Auraline, compose her ~5-head body in the **lower ~50–55%** of a tall `9:16` vertical canvas, reserving the **upper ~35–40%** for her towering rococo pouf plus **~8–10%** clean `#000000` headroom at the top.
+1. **Attach Style & Proportion References (Strict Anti-Kira-Clone Rule)**: Attach [`assets-src/title/title_logo_0.png`](../../assets-src/title/title_logo_0.png) (and optionally [`title_logo_4.png`](../../assets-src/title/title_logo_4.png)) as the **Rendering & Gloss Reference**, AND attach [`assets-src/key-art/kira_key_art.png`](../../assets-src/key-art/kira_key_art.png) (or another locked character key-art such as `bozena_key_art.png`) strictly for **general 1990s arcade art style, comic ink line weight, ~5-head proportion baseline, and tight dual rim-lighting**. **CRITICAL ANTI-KIRA-CLONE INVARIANT: No other character—Hero, Companion, Mutant, or Transhuman—may ever copy Kira's exact facial features, jawline, high undercut ponytail, swept bangs, visor, or biker-jacket silhouette.** Every prompt attaching `kira_key_art.png` MUST explicitly forbid copying Kira's face, hairstyle, and costume features (or swap in `bozena_key_art.png` as the ink-weight reference if Gemini drifts toward cloning Kira's ponytail/face).
+2. **Generate Single Master Illustration (Conservative Proportion-Readable Pose & Special-Feature Composition)**: Generate one full-body master illustration on a **solid pitch-black `#000000`** background with mandatory dual neon rim lighting. **CRITICAL POSING RULE — EXPRESSIVE DESIGN, CONSERVATIVE POSE**: Keep the character/monster design and facial expression over-the-top, but use a **conservative, grounded, eye-level upright standing or natural 3/4 stance** with both feet planted on a level baseline and all limbs near the torso plane (ZERO extreme camera angles, ZERO high-angle/low-angle fish-eye perspective, and ZERO heavy limb foreshortening toward the camera). This guarantees an accurate visual read of head-to-body (`~5 heads tall`), limb, and silhouette proportions for the Scale Lineup and Stage 2 sprite derivation. **Eve's earlier high-angle foreshortened selfie pose is an explicit bad example that must not be followed**—even for a "selfie diva" character, hold the smartphone at normal chest/shoulder depth in a conservative upright 3/4 standing stance rather than thrusting a giant foreshortened arm into an overhead lens. **Be sensitive to special features**—actively budget canvas orientation and composition space for towering hair, crests, wings, or wide weapons instead of shrinking them to fit standard framing. For Auraline, compose her ~5-head body in the **lower ~50–55%** of a tall `9:16` vertical canvas, reserving the **upper ~35–40%** for her towering rococo pouf plus **~8–10%** clean `#000000` headroom at the top.
 3. **Iterate Until 1:1 Match**: Do not proceed to sprite sheets until the **Hero Key-Art** matches the Title Emblem's gloss, line weight, contrast, and attitude.
-4. **Lock & Store**: Save the approved master illustration to `assets-src/key-art/<character>_key_art.png`. *(Signature Mutants upgraded to the Hero Key-Art standard—`feral_nurse`, `brute`, `mutdog`, `stalker`, `spitter`, `skitter`, `larva`, and `stinger`—follow this exact same chunky comic ink and pitch-black dual-rim pipeline so Mutants lock 1:1 to Kira and the Title Emblem.)*
+4. **Lock & Store**: Save the approved master illustration to `assets-src/key-art/<character>_key_art.png`. *(All 5 live Heroes, Baron, all 5 planned Heroes—`ignac`, `kuba`, `cleanup`, `vendula`, `maxmilian`—all 9 Mutants—`feral_nurse`, `brute`, `mutdog`, `stalker`, `spitter`, `skitter`, `larva`, `stinger`, `matriarch`—and all 12 Transhuman forms—`wirehead`, `headspace`, `venus_99`, `eve`, `glam_volt`, `cortex_crank`, `cranium_bot`, `flex_dork`, `chad_frame`, `lucian_boss`, `ouroboros_brain`, `ouroboros_snake`—now have locked Stage 1 Key-Art under `assets-src/key-art/` following this exact chunky comic ink and pitch-black dual-rim pipeline.)*
 
 ### Stage 2: Combat Sprite Sheets (`4×4` + `2×2` Splicing)
 
@@ -63,6 +65,21 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
    - **Bigger Cells for Over-the-Top Caricatures & Body-Span Scaling**: **Do not be afraid to use bigger sprite frames/cells and fewer cells per sheet** (`4×2` `300×448`, `3×2`, or `2×2` `512×512` across additional sheets instead of cramped `4×4` `256×256` grids) whenever a Hero's over-the-top 90s arcade caricature silhouette, oversized props/rigs (such as Auraline's `2.5×` rococo pouf, Leopold's towering top-hat lunges, or Ignác's wide Pot-Belly Hearth-Kiln & Oven Peel swings), or wild explosive action poses need extra space. Calibrate runtime scale to **sole-to-crown / sole-to-eye body span** so core body scale stays consistent across the roster while signature caricatures and dramatic motion read at full impact.
    - Never bake wide horizontal beams or transient VFX into character cells (render beams/halos at runtime via `projectSpriteLandmarkToStage`).
    - Use **`2×2` heroic keyframe splicing** for extreme signature poses (e.g., `F11` Surge Blast / Artillery Roar) instead of forcing extreme recoil into a cramped `4×4` generation.
+
+---
+
+## 3.5. Canonical 4-Tier Size & Level-of-Detail (LoD) Standard (vs. Kira `1.00×`)
+
+All Heroes, Companions, and Mutants are classified into **four combat size tiers** anchored to **Kira (`1.00×` = `170 px` stage height / `1.70 m`)** and inspected side-by-side in DevLab's **Stage 1 Key-Art Vault → Scale Lineup**. Key-Art ink thickness, internal surface layering, and material storytelling MUST match the unit's tier:
+
+| Size Tier | Code | Scale vs. Kira | Combat Height & Footprint | Key-Art LoD Target | Ink & Detail Rules (Prompt Directive) | Roster Examples |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Small** | `S` | `0.45× – 0.75×` | `75 – 130 px` (`0.75 – 1.28 m`, 1 slot) | **Bold / Iconic** | Thick, punchy outer ink (`~3.5–4.5%` silhouette width), minimal micro-texture, 2–3 high-contrast focal landmarks (glowing eyes, blisters, exo-jaws) so sprites stay crisp at compact scale without noisy speckle. | Spore Mite (`0.45×`), Baron (`0.58×`), Cobalt Skitter (`0.62×`), Pyre Stinger (`0.70×`), Headspace (`0.72×`), Rabid MutDog (`0.75×`) |
+| **Medium** | `M` | `0.85× – 1.15×` | `150 – 198 px` (`1.55 – 1.92 m`, 1 slot) | **Arcade Standard** | Match `kira_key_art.png` comic ink weight and expressive arcade face scale; clean secondary costume/anatomy landmarks (belts, holo-decks, claws, bandages) and crisp specular planes without microscopic filigree. | Cortex-Crank (`0.88×`), Kuba (`0.90×`), Wirehead (`0.94×`), Božena (`0.96×`), Bile Spitter (`0.96×`), **Kira (`1.00×` Anchor)**, Feral Nurse (`1.00×`), Zuri (`1.02×`), Cranium-Bot (`1.02×`), Eve (`1.03×`), Venus-99 (`1.04×`), Glam-Volt (`1.05×`), Lucian Kestrel (`1.05×`), Chitin Stalker (`1.06×`), Vendula (`1.08×`), Captain CleanUp (`1.12×`) |
+| **Large** | `L` | `1.20× – 1.50×` | `204 – 255 px` (`2.10 – 2.45 m`, 1–2 slots) | **High Detail** | Reward `~1.6×–2.2×` larger screen area with noticeably richer craft: layered armor bevels, rivets, pressure gauges, medallions, multi-layered organic bone/chitin fractures, sinew striations, and glowing seams—while preserving a bold outer silhouette. | Leopold (`1.22×`), Ignác (`1.24×`), Maxmilián (`1.28×`), Flex-Dork (`1.34×`, 2-slot), Auraline (`1.36×`), Carapace Brute (`1.42×`, 2-slot), Chad-Frame (`1.44×`, 2-slot) |
+| **Colossal** | `XL` | `1.85×+` | `320+ px` (`3.35+ m`, 2+ slots) | **Boss-Grade Intricate** | Reserve maximum monumental density for apex bosses: overlapping chitin strata, finer internal sub-linework inside bold primary outer ink, secondary sensory appendages, translucent bioluminescent egg-sacs with internal glowing organ veins, razor wing-fin serrations, and nuanced multi-stage specular falloffs. | The Ouroboros Brain (`1.92×`, 2-slot Stage 12 Phase 2 Boss), The Ouroboros Brain-Snake (`1.92×`, Phase 2 Orbital Ring), Xenomorph Matriarch (`1.95×`, 2-slot Stage 12 Boss) |
+
+> **Rule of Thumb for Future Redraws**: Whenever redrawing or creating a `Large` or `Colossal` monster, explicitly drop generic `"simplified shapes"` wording in favor of the tier's **High Detail** or **Boss-Grade Intricate** directive above; conversely, for `Small` swarm units, actively suppress fine hatchwork and micro-clutter so they read cleanly at `78–128 px`.
 
 ---
 
@@ -88,6 +105,19 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 | **Cobalt Skitter (`skitter`)** | Fierce 6-legged metallic insectoid tank-crawler (`assets-src/key-art/skitter_key_art.png`): **glossy Deep Cobalt-Blue & Royal Indigo spiked beetle carapace**, giant glowing cyan compound eyes, crimson snout & snapping mandibles dripping neon-lime bio-slime, twin crackling antennae | **Deep Cobalt-Blue & Royal Indigo** armored beetle plates, **Crimson-Magenta** mandible face | **Electric Astral-Cyan** eyes & antennae sparks, **Neon-Lime** drooling slime | **Electric Astral-Cyan** + **Hot Bio-Magenta** |
 | **Spore Mite (`larva`)** | Hyper-caffeinated volatile grub-beetle (`assets-src/key-art/larva_key_art.png`): swollen **cracked Acid-Lime & Chartreuse Bio-Rupture spore blisters** along its carapace, popping yellow eyes, blood-crimson snout, needle-fang maw spraying frothy lime slime | **Glossy Acid-Lime & Chartreuse** chitin, **Blood-Crimson** bloodied snout | **Volatile Spore-Yellow** glowing blisters, **Neon-Lime** flying droplets | **Electric Acid-Lime** + **Volatile Spore-Yellow** |
 | **Pyre Stinger (`stinger`)** | Superheated thermal sniper insectoid (`assets-src/key-art/stinger_key_art.png`): volcanic **Molten-Amber & Scorching Crimson segmented shell glowing white-hot along abdominal fissures**, jagged crimson brow plates, ember-spitting jaws & crackling heat antennae | **Volcanic Molten-Amber & Tangerine**, **Blood-Crimson** dorsal horns & legs | **White-Hot Magma** fissure glow, **Solar-Gold** eyes & sparks | **Blazing Solar-Amber** + **Scorching Pyre-Crimson** |
+| **Xenomorph Matriarch (`boss`)** | Towering Stage 12 Apex Boss hive queen (`assets-src/key-art/matriarch_key_art.png`): multi-limbed iridescent chitinous exoskeleton with **gigantic serrated dorsal wing-fins**, swept segmented whip-antennae, serrated mantis-scythe forelimbs, and **incandescent molten-gold & cyan abdominal egg-sac blisters** dripping toxic neon-lime `Xeno Slime` | **Iridescent Hive-Magenta, Electric Cyan, Emerald & Solar-Gold** chitin | **Molten Orange-Gold** glowing egg-sac blisters, **Acid Xeno-Lime** dripping venom | **Electric Hive-Magenta** + **Acid Xeno-Lime** |
+| **Wirehead (`wirehead`)** | Blissed-out *Aevum Labs* dopamine cultist (`assets-src/key-art/wirehead_key_art.png`): levitating `~5` heads clinical jumpsuit, giant glowing **Dopamine Halo** wired to temple jacks by coiled neon-lime tubes, dilated smiley eyes & bliss grin, chest dopamine meter pinned to max, and crackling chrome **Neuro-Bolster Tuning Fork** | **Glossy Clinical Pearl-White & Sterile Mint-Teal**, **Mirror Chrome** | **Electric Dopamine-Lime** neural tubes & gauge, **Electric Clinical-Cyan** bliss sparks & tuning rings | **Electric Dopamine-Lime** + **Electric Clinical-Cyan** |
+| **Headspace (`headspace`)** | Smug tech-bro severed head mounted on a hovering quad-rotor combat drone (`assets-src/key-art/headspace_key_art.png`, zero human body): swept hair, condescending smirk, glowing cyan AR smart-visor shades, armored **Mirror-Chrome & Cobalt** quad-rotor plasma collar, twin **Hot-Magenta leech siphon-clamps**, chin Pierce laser lens, and dangling neural tendrils | **Mirror Chrome & Deep Royal Cobalt-Blue**, **Warm Natural Skin** | **Electric Astral-Cyan** AR visor & hover downdrafts, **Hot Siphon-Magenta** leech clamps & nutrient tube | **Electric Astral-Cyan** + **Hot Siphon-Magenta** |
+| **Venus-99 (`venus_99`)** | Over-the-top modular *Aevum Labs* porcelain-chrome cyber-siren gynoid (`assets-src/key-art/venus_99_key_art.png`, **100% distinct from Glam-Volt & Kira**): **floating semi-robotic front face mask ONLY without head, hair, or neck** (hovering in open `#000000` air above the chest, one glowing Electric-Cyan & Magenta eye open, the other eye **blinking/winking with ultra-long sweeping dark eyelashes**, porcelain cheek seam lines, beauty mark & glossy crimson lips), **extreme hourglass figure** with an **extremely thin waist of glowing, sparking Electric-Cyan & Hot-Magenta electric wires only** (zero solid abdomen or spine pillar—just a tightly pinched bundle of live high-voltage wires connecting her strapless sweetheart Porcelain-Ivory & Hot-Magenta bust module with cyan diamond Aegis core to her super-wide curvy porcelain-chrome hips), **loose floating segmented arms** hovering in mid-air with wide `#000000` air-gaps and **extravagant long beautiful curved razor-sharp Hot-Magenta & Mirror-Chrome talons/nails**, glowing Hot-Magenta thigh separation rings, and **25cm razor-spiked Mirror-Chrome & Crimson stiletto heels** | **Porcelain Ivory-Chrome**, **Hot Influencer-Magenta / Crimson**, **Mirror Silver** | **Electric Ring-Light Cyan & Hot Influencer-Magenta** sparking wire-only waist, Aegis diamond core, thigh separation rings & long talons/nails | **Hot Influencer-Magenta** + **Electric Ring-Light Cyan** |
+| **Eve (`eve`)** | Brain-afro selfie cyborg diva in a **conservative, upright eye-level 3/4 standing pose** (`assets-src/key-art/eve_key_art.png`, zero foreshortening): **exposed bubblegum-magenta convoluted human brain crowning her head like a curly perm/afro hairdo**, cradled by a **Mirror-Chrome neural headset** with glowing hot-magenta ear-pods & looped pink neural cables, **cute winking warm-skinned human face** (one cyan eye open, tongue sticking out playfully, zero glasses), **absurdly endowed warm-skinned cleavage** in **Mirror-Chrome underbust cups** with glowing magenta power nodes, exposed toned midriff, **wide curvy Mirror-Chrome robotic hips, thighs, calves & stiletto heels planted on a level baseline** with glowing magenta neon vents, right chrome hand flashing a peace sign at shoulder level, and left chrome hand holding a **triple-camera smartphone** with a glowing neon-pink brain logo at normal body depth | **Mirror Chrome**, **Warm Natural Skin**, **Bubblegum-Magenta** brain cortex | **Hot Cyber-Magenta** headset cores, thigh vents, fingernails & phone brain logo, **Electric Astral-Cyan** eye & rim glow | **Hot Cyber-Magenta** + **Electric Astral-Cyan** |
+| **Glam-Volt (`glam_volt`)** | Hyper-glam *Aevum Labs* cosmetic-volt cyber-diva (`assets-src/key-art/glam_volt_key_art.png`, Medium `1.05×`): **Electric Cobalt-Blue to Golden-Blonde ombré** twin-odango space-buns & long twin-tails with glowing cyan hair rings, **hyper-inflated glossy hot-magenta botox lips** in a teasing cheek-poke grin with concentric violet eyes, **Mirror-Chrome monokini chassis** framing an absurdly endowed bust & cyan diamond cores over warm synthetic midriff, **exposed glowing Ultraviolet cyber-circuitry cutouts** down sculpted chrome thighs/shins, **crackling ultraviolet-magenta lightning stilettos**, and a floating **Electric-Cyan ring-light selfie-drone** firing a crimson Pierce laser | **Mirror Chrome-Silver**, **Electric Cobalt-Blue & Golden-Blonde** hair, **Warm Natural Skin** | **Electric Ultraviolet-Magenta** exposed leg circuitry & ankle lightning, **Electric Ring-Light Cyan** hair rings, diamonds & selfie-drone, **Crimson** Pierce laser | **Electric Ultraviolet** + **Electric Ring-Light Cyan** |
+| **Cortex-Crank (`cortex_crank`)** | Compact, comically top-heavy exposed-brain cyber-gremlin (`assets-src/key-art/cortex_crank_key_art.png`, Medium `0.88×`): gigantic glistening bubble-pink convoluted brain encased in a glossy glass cranial dome with coiled crimson plasma feed-hoses, oversized scowling hooked caricature nose, bushy angry brow, glowing crimson-orange bionic eye & circular temple ear-reactor, spiked Mirror-Chrome pauldron, and stocky steel-and-chrome cyber-brawler torso/fists/boots planted on a level baseline (`1:1`, `~9%` margins) | **Mirror Chrome-Silver**, **Glistening Bubble-Pink** cortex, **Warm Natural Skin** | **Blazing Crimson-Orange** bionic eye, temple reactor, chest vents & plasma hoses, **Electric Neural-Cyan** dome reflection & arc sparks | **Blazing Crimson-Orange** + **Electric Neural-Cyan** |
+| **Cranium-Bot (`cranium_bot`)** | Comically top-heavy exposed-brain shielded calculator mech (`assets-src/key-art/cranium_bot_key_art.png`): massive crystal cranial jar housing a pulsating pink-violet hyper-brain with golden neural arcs, furious cyan LED visor eyes, bulbous **Royal Amethyst-Violet & Chrome** torso with glowing cyan **Hex Shield Core**, giant hydraulic slam-gauntlets, and **comically stubby turtle legs** | **Royal Amethyst-Violet**, **Mirror Chrome**, **Bioluminescent Pink-Violet** brain | **Electric Shield-Cyan** hex barrier & LED eyes, **Electric Neural-Gold** brain arcs | **Electric Neural-Violet** + **Electric Shield-Cyan** |
+| **Flex-Dork (`flex_dork`)** | Towering 2-slot hyper-muscular cyber-hulk exo-body crowned by an ecstatic wide-eyed nerd head (`assets-src/key-art/flex_dork_key_art.png`, Large `1.34×`, zero floating comic exclamation marks): impossibly broad **Mirror-Chrome & Crimson** armored pecs/abs/pauldrons, glowing crimson `X` waist-buckle core, huge exposed muscular organic biceps gripping armored cyber-gauntlets, twin dorsal hose-manifolds, heavy treaded chrome combat boots planted wide on a level baseline, and a **stretched scrawny sinewy human neck** thrusting forward a goofy **chestnut bowl-cut nerd head** with wide manic eyes and blinding metallic braces (`3:4`, `~9%` margins) | **Glossy Mirror Chrome & Deep Gunmetal-Indigo**, **Warm Natural Skin**, **Chestnut-Brown** bowl-cut hair | **Blazing Hyper-Crimson** armor slits, dorsal manifold vents & `X` belt core, **Electric Cyber-Cyan** secondary rim speculars | **Blazing Hyper-Crimson** + **Electric Cyber-Cyan** |
+| **Chad-Frame (`chad_frame`)** | Towering 2-slot hyper-sculpted golden "Gigachad" exo-mech (`assets-src/key-art/chad_frame_key_art.png`): impossibly broad **Imperial Liquid-Gold & Obsidian-Chrome** armor, square-jawed helmet with cyan alpha-shades & pompadour crest, blazing overclock piledriver fists, and a **transparent cyan chest cockpit revealing a tiny, scrawny, raging tech-geek pilot** mashing twin flight-sticks | **Imperial Liquid-Gold**, **Deep Obsidian-Chrome** | **Overclock Rage-Orange** fist flames & exhaust vents, **Electric Cyan** alpha-shades & cockpit glass | **Blazing Liquid Solar-Gold** + **Overclock Rage-Orange** |
+| **Lucian Kestrel (`lucian_boss`)** | Normal human-scale (`1.05×` Medium tier) Stage 12 Phase 1 *Aevum Labs* CEO (`assets-src/key-art/lucian_boss_key_art.png`): full-body standing billionaire mannequin in a high-collared **Alabaster-White, Platinum-Chrome & Liquid-Gold** executive exo-coat with golden Ouroboros chest crest, swept silver hair, smug artificial grin with hairline golden cheek fractures, firing a crimson-gold triangular **Predictive Reticle** from his wrist gauntlet while holding a golden **Protocol Booster** vial | **Glossy Alabaster-White**, **Mirror Platinum-Chrome**, **Imperial Liquid-Gold** | **Crimson-Gold** triangular Predictive Reticle, **Molten Solar-Gold** cheek fractures & booster vial | **Electric Apex-Cyan** + **Blazing Imperial Solar-Gold** |
+| **The Ouroboros Brain (`ouroboros_brain`)** | Colossal (`1.92×` XL tier) Stage 12 Phase 2 Apex Boss core (`assets-src/key-art/ouroboros_brain_key_art.png`, **SOLO — NO snake/ring in frame**): genuinely **hideous, grotesque, tumorous exposed flying megabrain** studded with glass vacuum-tube electrodes & Asymmetric Neural Nodes, glaring golden skull-brainstem eyes, snarling mechanical jaw-grille dripping green neuro-ichor, crackling with cyan **Synapse Storm** lightning—with tiny shattered white mannequin face/hand shards falling away beneath its dangling spinal cables | **Bruised Crimson-Magenta & Sickly Violet** cortex, **Mirror Chrome**, **Imperial Liquid-Gold** | **Electric Apex-Cyan** Synapse Storm lightning, **Toxic Bio-Lime** dripping brainstem ichor | **Electric Apex-Cyan** + **Blazing Imperial Solar-Gold** |
+| **The Ouroboros Brain-Snake (`ouroboros_snake`)** | Separate Phase 2 Boss orbital ring layer (`assets-src/key-art/ouroboros_snake_key_art.png`, **SOLO — NO megabrain in center**): hideous, grotesque **ugly biomechanical brain-snake** forming a single closed circular Ouroboros loop (**STRICTLY ONE head** biting its own dripping spinal-cable tail) with veined crimson-violet cerebral-tissue coils fused into corroded **Mirror-Chrome & Imperial Liquid-Gold** cyber-vertebrae and an empty `#000000` center for independent runtime rotation | **Bruised Crimson-Magenta & Sickly Violet** cerebral coils, **Corroded Mirror Chrome**, **Imperial Liquid-Gold** | **Electric Apex-Cyan** Synapse Storm arcs, **Toxic Bio-Lime** dripping venom/ichor, **Molten Solar-Gold** eyes | **Electric Apex-Cyan** + **Blazing Imperial Solar-Gold** |
 | **Mutants (Default)** | Asymmetric bio-mechanical silhouettes, exposed jaws/carapace/vials | Deep crushed violet-indigo, obsidian chitin, crimson muscle | **Acid Lime** (`Xeno Slime` / bile), **Electric Magenta**, **Toxic Cyan** | **Acid Lime** + **Electric Magenta** |
 
 ---
@@ -96,17 +126,16 @@ All new characters and major visual overhauls follow a strict two-stage pipeline
 
 ### Template A: Stage 1 — **Hero Key-Art** Master Prompt
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color reference) + `assets-src/key-art/kira_key_art.png` (Hero proportion & line-weight anchor).
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color reference) + `assets-src/key-art/kira_key_art.png` (general art style, ~5-head proportion baseline & comic ink line-weight anchor ONLY—never copy Kira's face, ponytail, or costume features).
 
 ```text
-Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), and matching the exact ~5-heads-tall sole-to-crown stylized arcade body proportions, expressive face scale, chunky comic ink line weight, and tight rim-light style of the attached Kira Hero Key-Art, paint a single full-body Hero Key-Art illustration of [CHARACTER NAME & ROLE].
+Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), and matching ONLY the general 1990s arcade art style, ~5-heads-tall sole-to-crown stylized arcade body proportions, chunky comic ink line weight, and tight rim-light style of the attached Kira Hero Key-Art (CRITICAL: do NOT copy Kira's facial features, jawline, high ponytail, bangs, or outfit—give this character a 100% distinct face and hairstyle), paint a single full-body Hero Key-Art illustration of [CHARACTER NAME & ROLE].
 
 STYLE & RENDERING (CRITICAL):
-- Exact 1990s arcade cabinet airbrush + bold, chunky black comic ink outlines matching the attached Kira Hero Key-Art.
-- Simplified, bold, readable shapes that survive downscaling to combat sprite size (no tiny micro-filigree).
+- Exact 1990s arcade cabinet airbrush + bold black comic ink outlines anchored to the attached Kira Hero Key-Art, scaled to the character's combat size tier ([SMALL: Bold/Iconic — ultra-chunky silhouette & thick ink, zero fine clutter | MEDIUM: Arcade Standard — match Kira's 1.00x ink weight & clean secondary gear | LARGE: High Detail — richer layered bevels, rivets, medallions, or fractured organic shell/sinew | COLOSSAL BOSS: Boss-Grade Intricate — monumental overlapping chitin strata, translucent bioluminescent sacs, internal veins, and fine sub-linework inside bold primary outer ink]).
 - Deep crushed near-black shadow troughs contrasted against razor-sharp glossy chrome, enamel, and specular highlights.
 - Hyper-saturated jewel and neon colors with smooth airbrushed gradients.
-- Exaggerated arcade comic attitude, sharp expressive face, and dynamic heroic stance.
+- Over-the-top expressive arcade character/monster design and sharp expressive face paired with a **conservative, eye-level upright 3/4 standing pose** (both feet planted on a level floor plane, zero extreme camera foreshortening or high/low-angle perspective distortion) so true head-to-body (`~5 heads tall`) and limb proportions read clearly.
 
 CHARACTER DESIGN:
 - [SILHOUETTE & ARMOR/OUTFIT DETAILS]
@@ -315,7 +344,7 @@ LIGHTING & BACKGROUND:
 
 ### Ready-to-Run Prompt: Ignác (`IGNAC-04`) Stage 1 **Hero Key-Art**
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight, comic head scale, and tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Compose on a tall `9:16` vertical canvas with `~8–10%` clean `#000000` headroom above his smoking toque chimney-pipe so his **Pot-Belly Hearth-Kiln** and **Solar-Kiln Oven Peel** stay 100% uncropped.
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight, comic head scale, and tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Compose on a tall `9:16` vertical canvas with `~8–10%` clean `#000000` headroom above his smoking toque chimney-pipe so his **Pot-Belly Hearth-Kiln** and **Solar-Kiln Oven Peel** stay 100% uncropped. Locked output: `assets-src/key-art/ignac_key_art.png`.
 
 ```text
 Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, expressive face scale, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of IGNAC, an over-the-top 90s arcade caricature of a roaring, barrel-bellied Neo-Prague Master Hearth-Kiln Artisan.
@@ -342,7 +371,7 @@ LIGHTING & BACKGROUND:
 
 ### Ready-to-Run Prompt: Kuba (`KUBA-02`) Stage 1 **Hero Key-Art**
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Locked output: `assets-src/key-art/kuba_key_art.png`.
 
 ```text
 Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single dynamic Hero Key-Art illustration of KUBA, an over-the-top 90s arcade caricature of an 11-year-old Neo-Prague street-punk kid surfing a chubby levitating Fat Boy hover-rocket.
@@ -369,7 +398,7 @@ LIGHTING & BACKGROUND:
 
 ### Ready-to-Run Prompt: Captain CleanUp (`CLEANUP-06`) Stage 1 **Hero Key-Art**
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Locked output: `assets-src/key-art/cleanup_key_art.png`.
 
 ```text
 Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of CAPTAIN CLEANUP, an over-the-top 90s arcade caricature of a flying, masked, caped superhero who is also a Neo-Prague soap and cleaning-accessories brand mascot.
@@ -395,7 +424,7 @@ LIGHTING & BACKGROUND:
 
 ### Ready-to-Run Prompt: Vendula (`VENDULA-08`) Stage 1 **Hero Key-Art**
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Locked output: `assets-src/key-art/vendula_key_art.png`.
 
 ```text
 Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of VENDULA, an over-the-top 90s arcade caricature of an ultra-glamorous Neo-Prague luxury boutique shopaholic.
@@ -422,7 +451,7 @@ LIGHTING & BACKGROUND:
 
 ### Ready-to-Run Prompt: Maxmilián (`MAXMILIAN-10`) Stage 1 **Hero Key-Art**
 
-> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor).
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (ink weight & tight dual rim-light anchor), and `assets-src/key-art/bozena_key_art.png` (caricature facial expressiveness anchor). Locked output: `assets-src/key-art/maxmilian_key_art.png`.
 
 ```text
 Using the attached NEON BREACH title emblem ONLY for rendering gloss, lighting, and color energy (do NOT include any text, logos, or monsters), matching the chunky 1990s arcade comic ink line weight, airbrushed speculars, and tight rim-light style of the attached Kira Hero Key-Art, and matching the sharp caricature facial expressiveness of the attached Bozena Hero Key-Art, paint a single full-body Hero Key-Art illustration of MAXMILIAN, an over-the-top 90s arcade caricature of a booming, Neo-Baroque Sun-King Civic Patron and philanthropist-magnate.
@@ -509,12 +538,15 @@ Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s ar
 
 ### Ready-to-Run Prompt: Chitin Stalker (`stalker`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
 
-> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/stalker_open.png`. Locked output: `assets-src/key-art/stalker_key_art.png`.
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference) and `assets-src/key-art/skitter_key_art.png` (smooth wet-gloss arcade airbrush chitin & bold comic ink anchor). Locked output: `assets-src/key-art/stalker_key_art.png`.
 
 ```text
-Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy, matching ONLY the bold chunky black comic ink line weight, arcade caricature exaggeration, and tight dual rim-light style of the second attached Kira image, and matching the exact predator design of the third attached Chitin Stalker image (discarding its white background), paint a single dynamic full-body Stage 1 Key-Art illustration of CHITIN STALKER in over-the-top 1990s Neo-Geo / Marvel vs. Capcom arcade style.
+Using the attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy, and matching the smooth wet-gloss chitin bevels, bold chunky black comic ink line weight, and tight dual rim-light style of the attached Cobalt Skitter Key-Art, paint a single dynamic full-body Stage 1 Key-Art illustration of CHITIN STALKER in over-the-top 1990s Neo-Geo / Marvel vs. Capcom arcade style.
 
-- Fast, feral crimson-pink biomechanical chitin mantis predator crouched to slash (~8% clean #000000 margin—100% uncropped).
+STYLE & RENDERING (CRITICAL — ZERO CROSS-HATCHING):
+- Smooth 1990s arcade wet-gloss airbrush gradients and bold, smooth black comic ink outlines with razor-sharp white/neon specular highlights.
+- STRICTLY ZERO scratchy cross-hatching, ZERO fine pen-and-ink stippling, ZERO speckled splatter noise, and ZERO fibrous matte horror wrinkles.
+- Fast, feral crimson-pink biomechanical chitin mantis predator crouched to slash (~8–10% clean #000000 margin around both scythe tips, dorsal spikes, and talons—100% uncropped).
 - Giant bulging bloodshot toxic-yellow eyeball, roaring yellow-fanged maw with wild magenta tongue and heavy glowing neon-lime venom drool, overlapping golden-amber and hot-magenta carapace plates bristling with curved crimson dorsal horn-spikes, and twin colossal biological scythe-blade forelimbs dripping neon-lime venom.
 - Isolated on solid #000000 with tight Electric Crimson-Magenta (left) + Toxic Acid-Lime (right) dual neon rim light.
 ```
@@ -523,10 +555,16 @@ Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s ar
 
 ### Ready-to-Run Prompt: Bile Spitter (`spitter`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
 
-> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/portraits/spitter_portrait.jpg`. Locked output: `assets-src/key-art/spitter_key_art.png`.
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference) and `assets-src/key-art/feral_nurse_key_art.png` (smooth wet-gloss arcade airbrush & bold comic ink anchor). Locked output: `assets-src/key-art/spitter_key_art.png`.
 
 ```text
-Hunched wiry fuchsia-crimson acid disrupter lunging forward on solid #000000 with bold chunky black comic ink, giant bloodshot toxic-yellow eye, bloated glowing acid-yellow pustules, bone-yellow & crimson dorsal horns, thrashing tongue spraying neon acid-lime bile, and tight Hot Bio-Magenta (left) + Electric Acid-Lime (right) dual neon rim lighting.
+Using the attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy, and matching the smooth wet-gloss arcade airbrush shading, bold chunky black comic ink line weight, and tight dual rim-light style of the attached Feral Nurse Key-Art, paint a single dynamic full-body Stage 1 Key-Art illustration of BILE SPITTER in over-the-top 1990s Neo-Geo / Marvel vs. Capcom arcade style.
+
+STYLE & RENDERING (CRITICAL — ZERO CROSS-HATCHING & ZERO BAKED PROJECTILE STREAM):
+- Smooth, wet-gloss 1990s arcade airbrush shading on taut fuchsia-crimson skin and translucent glowing pustules paired with bold, smooth black comic ink outlines.
+- STRICTLY ZERO scratchy pen-and-ink cross-hatching, ZERO porous/pitted matte skin folds, ZERO fibrous sinew hatching, ZERO clothing/loincloth, and ZERO wide horizontal projectile stream baked across the frame.
+- Hunched, wiry fuchsia-crimson acid disrupter lunging in a 3/4 stance on solid #000000 (~8–10% clean #000000 margin on all 4 sides—100% uncropped), with giant bulging toxic-yellow eyes, bloated glowing acid-yellow dorsal bio-pustules, bone-yellow & crimson dorsal horns, and a wide roaring fanged maw with a thrashing tongue dripping compact frothy neon acid-lime bile around the jaws.
+- Tight Hot Bio-Magenta (left) + Electric Acid-Lime (right) dual neon rim lighting on solid #000000.
 ```
 
 ---
@@ -558,3 +596,245 @@ Volatile bloated Acid-Lime & Chartreuse bio-bomb mite rearing up on solid #00000
 ```text
 Superheated volcanic Molten-Amber & Scorching Crimson thermal sniper crawler rearing up on solid #000000 with bold chunky black comic ink, glowing white-hot magma abdominal fissures, fiery crimson armored brow, ember-spewing jaws, crackling antennae, and tight Blazing Solar-Amber (left) + Scorching Pyre-Crimson (right) dual neon rim lighting.
 ```
+
+---
+
+### Ready-to-Run Prompt: Xenomorph Matriarch (`boss`) Stage 1 **Key-Art** *(Hero-Rule Mutant Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png`, and `assets-src/mutants/matriarch_intact.png`. Locked output: `assets-src/key-art/matriarch_key_art.png`.
+
+```text
+Towering multi-limbed Stage 12 Apex Boss alien chitinous hive queen roaring on solid #000000 with bold chunky black comic ink, iridescent jewel-gloss magenta/cyan/emerald/solar-gold segmented exoskeleton, swept whip-antennae, gigantic serrated dorsal wing-fins, serrated mantis-scythe forelimbs, incandescent molten-gold & cyan abdominal egg-sac blisters dripping toxic neon-lime Xeno Slime, and tight Electric Hive-Magenta (left) + Acid Xeno-Lime (right) dual neon rim lighting.
+```
+
+---
+
+### Ready-to-Run Prompt: Wirehead (`wirehead`) Stage 1 **Key-Art** *(Transhuman Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (general 1990s arcade art style, ~5-head proportion baseline & comic ink line-weight anchor ONLY—do NOT copy Kira's features), and `assets-src/key-art/feral_nurse_key_art.png` (unhinged arcade villain expressiveness). Locked output: `assets-src/key-art/wirehead_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the general 1990s arcade art style, ~5-heads-tall Medium-tier (0.94x Kira) body proportions, chunky black comic ink line weight, and tight dual rim-light style of the second attached Kira image (CRITICAL: do NOT copy Kira's facial features, hairstyle, or outfit), and matching the manic arcade expressiveness of the third attached Feral Nurse image, paint a single full-body Stage 1 Key-Art illustration of WIREHEAD, a blissed-out Aevum Labs dopamine-halo cultist on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (9:16 LEVITATING BLISS POSE — MEDIUM TIER 0.94x):
+- Full-body ~5 heads tall levitating lotus/tiptoe trance pose (~8% clean #000000 margin around all halo sparks, baton tips, and toes—100% uncropped).
+- Head & Dopamine Halo: Over-the-top ecstatic blissed-out grin with drooling corner saliva, wide dilated glowing Electric Dopamine-Lime pupils shaped like tiny smiley-faces, shaved/cropped clinical hair with Mirror-Chrome temple neural ports wired via thick coiled neon-lime fluid tubes up into a giant floating Mirror-Chrome & Electric Dopamine-Lime circular Dopamine Halo ring crowning his head.
+- Outfit & Props: Glossy Clinical Pearl-White and Sterile Mint-Teal padded Aevum Labs patient jumpsuit with a big glowing circular chest Dopamine Meter gauge pinned to 100% MAX, wielding a crackling Mirror-Chrome Neuro-Bolster Tuning-Fork Baton radiating concentric Electric Clinical-Cyan armor-bolster rings.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Electric Dopamine-Lime on the left edge and Electric Clinical-Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Headspace (`headspace`) Stage 1 **Key-Art** *(Transhuman Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` and `assets-src/key-art/kira_key_art.png` (general 1990s arcade art style, bold comic ink line weight & tight dual rim-light anchor ONLY—do NOT copy Kira's features). Locked output: `assets-src/key-art/headspace_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), and matching ONLY the general 1990s arcade art style, bold chunky black comic ink line weight, and tight dual rim-light style of the second attached Kira image (CRITICAL: do NOT copy Kira's facial features, hairstyle, or outfit), paint a single full-body Stage 1 Key-Art illustration of HEADSPACE, a smug disembodied tech-bro severed head mounted on an Aevum Labs quad-rotor hover drone on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (3:4 HOVERING DRONE UNIT — SMALL TIER 0.72x BOLD/ICONIC LoD):
+- Compact Small-tier (0.72x Kira height) Bold/Iconic silhouette with thick, punchy outer black comic ink (~8% clean #000000 margin around all rotors, clamps, and dangling cables—100% uncropped).
+- Zero human torso or limbs: an oversized, smugly grinning tech-bro severed head with slick swept hair and glowing wraparound Electric Astral-Cyan AR smart-visor shades, plugged directly into a chunky Mirror-Chrome and Deep Royal Cobalt-Blue quad-rotor hover collar blasting downward Electric Astral-Cyan plasma downdrafts.
+- Twin articulated Mirror-Chrome & Hot Siphon-Magenta leech siphon-clamps extending forward from the drone chassis, a glowing crimson-magenta Pierce laser lens under the chin mount, and a coiled pink nutrient loop tube + sparking severed neural tendrils dangling beneath the collar.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Electric Astral-Cyan on the left edge and Hot Siphon-Magenta on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Venus-99 (`venus_99`) Stage 1 **Key-Art** *(Transhuman Standard — Over-the-Top Floating Face, Electric-Wire Waist & Loose Floating Arms)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference). Locked output: `assets-src/key-art/venus_99_key_art.png`.
+
+```text
+Using the attached NEON BREACH title emblem ONLY for 1990s Neo-Geo / Marvel vs. Capcom arcade cabinet mirror-gloss airbrush rendering, bold black comic ink outlines, deep crushed near-black shadows, and razor-sharp neon specular highlights (do NOT include any text, logos, or tentacles), paint a single full-body Stage 1 Key-Art illustration of VENUS-99, an over-the-top modular cyber-siren gynoid, isolated on a solid pitch-black (#000000) background.
+
+SILHOUETTE & ANATOMY — EXTREME OVER-THE-TOP CARICATURE (CRITICAL):
+1. FLOATING FACE MASK ONLY (ZERO HEAD, ZERO CRANIUM, ZERO HAIR, ZERO NECK):
+   - There is NO head, NO bald skull dome, NO hair, and NO neck!
+   - Floating in mid-air above the strapless chest in empty pitch-black (#000000) space is ONLY a thin, sculpted, semi-robotic porcelain-and-chrome FRONT FACE MASK (cropped cleanly just above the arched eyebrows and curving along the cheekbones down to the chin, with open black void above, behind, and below it).
+   - The floating face is breathtakingly beautiful and glamorous: one large glowing Electric-Cyan & Hot-Magenta cyber-eye wide open with long sweeping dark eyelashes, the other eye playfully blinking/winking shut with ultra-long dramatic doll eyelashes, subtle porcelain cyber-seam lines on the cheeks, a glowing Hot-Magenta beauty mark, and luscious glossy crimson-magenta lips.
+2. EXTREME HOURGLASS FIGURE & EXTREMELY THIN WAIST OF ELECTRIC WIRES ONLY:
+   - Push an absurdly exaggerated, impossible 1990s arcade hourglass figure:
+   - TOP: A huge, hyper-voluptuous, absurdly endowed high-gloss Porcelain-Ivory, Mirror-Chrome & Hot-Magenta strapless sweetheart bust module (with a glowing Electric-Cyan diamond Aegis core at the center of the cleavage, and NO neck or shoulder sockets on top—just a clean strapless bust module).
+   - WAIST (EXTREMELY THIN — ELECTRIC WIRES ONLY): Between the bottom of the strapless bust module and the top of the hips, the waist pinches inward to an EXTREMELY THIN, needle-narrow corset pinch consisting ONLY of 4 to 5 glowing, intertwined, sparking Electric-Cyan and Hot-Magenta high-voltage electric wires/cables! Wide open pitch-black (#000000) background is completely visible on the left and right of this tiny wire bundle!
+   - HIPS & LEGS: Below the razor-thin wire waist, the silhouette flares dramatically outward into super-wide, hyper-curvy high-gloss Porcelain-Ivory & Mirror-Chrome modular hips and voluptuous thighs encircled by glowing Hot-Magenta magnetic separation rings, tapering down to sleek robotic calves and towering 25cm razor-spiked Mirror-Chrome & Hot-Magenta stiletto heels planted on an eye-level floor plane.
+3. LOOSE FLOATING ARMS WITH LONG BEAUTIFUL TALONS / NAILS:
+   - There are NO shoulders attached to the torso! Both arms are completely detached, LOOSE FLOATING porcelain-and-chrome forearm/upper-arm segments hovering in mid-air beside her body with wide empty #000000 air-gaps between every segment.
+   - Both floating hands feature extravagant, sensual, extra-long curved razor-sharp beautiful Hot-Magenta and Mirror-Chrome talons/nails (8cm gleaming manicured siren claws) posed expressively in mid-air.
+
+LIGHTING & BACKGROUND:
+- Tall 9:16 vertical canvas with ~9–10% clean solid pitch-black (#000000) margin on all 4 sides (100% uncropped).
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging all outer black comic ink outlines: Hot Influencer-Magenta on the left edge and Electric Ring-Light Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Eve (`eve`) Stage 1 **Key-Art** *(Transhuman Standard — Conservative Proportion-Readable Pose)*
+
+> **Attach:** `assets-src/key-art/eve_key_art.png` (character design features—brain-afro, chrome neural headset, winking tongue-out face, absurdly endowed bust in chrome underbust cups, exposed midriff, curvy chrome robotic limbs & purple smartphone), `assets-src/key-art/vendula_key_art.png` (conservative, upright eye-level 3/4 standing pose & ~5-heads-tall full-body proportion anchor), and `assets-src/title/title_logo_0.png` (1990s arcade mirror-gloss airbrush & neon color energy reference). Locked output: `assets-src/key-art/eve_key_art.png`.
+
+```text
+Using the first attached Eve character reference ONLY for her exact character design features (her exposed pink brain-afro hairdo, chrome neural headset, winking tongue-out human face, absurdly endowed warm-skinned bust in chrome underbust cups, exposed midriff, curvy Mirror-Chrome robotic arms/thighs/stiletto legs with glowing magenta vents, and purple triple-camera smartphone with glowing pink brain logo—CRITICAL: completely discard the first image's high-angle foreshortened camera perspective!), matching the conservative, grounded, eye-level upright 3/4 standing pose and ~5-heads-tall sole-to-crown full-body arcade proportions of the second attached Vendula Key-Art, and matching the 1990s arcade mirror-gloss airbrush rendering, bold black comic ink outlines, and crushed shadow contrast of the third attached NEON BREACH title emblem, paint a single full-body Stage 1 Key-Art illustration of EVE on a solid pitch-black (#000000) background.
+
+CRITICAL POSING & PROPORTION CORRECTION (NO FORESHORTENING, NO HIGH-ANGLE SELFIE LENS):
+- Straight-on eye-level orthographically clean 3/4 upright standing pose (~5 heads tall from stiletto soles to top of brain-afro, ~8% clean #000000 margin around all sides—100% uncropped).
+- Both Mirror-Chrome stiletto-heeled feet planted clearly on the same level floor baseline so the full length and true proportions of her head, torso, hips, thighs, knees, calves, and ankles are 100% visible and un-distorted.
+- NO arm or hand thrust toward the camera lens and NO perspective distortion: her left robotic chrome arm holds the metallic-purple triple-camera smartphone (with glowing neon-pink brain logo on the back) comfortably beside her shoulder/chest at normal body depth without foreshortening, while her right robotic chrome hand flashes a playful V peace sign beside her cheek.
+
+CHARACTER DESIGN (OVER-THE-TOP & EXPRESSIVE):
+- Head & Brain-Afro: Exposed, glossy bubblegum-magenta convoluted human brain crowning her head like a stylized curly perm/afro hairdo, cradled at the back and sides by a chunky Mirror-Chrome neural headset with glowing hot-magenta circular ear-pods and thick looped pink neural cables behind her neck, plus a sleek silver V-shaped cybernetic forehead plate.
+- Face: Cute, glamorous, warm-skinned human female face with bold arched eyebrows, long eyelashes, one bright cyan-blue eye open and the other eye playfully winking, glossy red lips open with her tongue sticking out playfully (ZERO glasses).
+- Torso & Absurdly Endowed Bust: Absurdly endowed, hyper-voluptuous warm-skinned cleavage supported by glossy Mirror-Chrome underbust cups with glowing hot-magenta circular power nodes on the outer sides, paired with a toned natural warm-skinned exposed midriff/abs framed by chrome collar and hip joints.
+- Robotic Chrome Arms, Curvy Thighs & Stiletto Legs: Articulated Mirror-Chrome robotic arms with glowing hot-magenta joint rings and hot-pink manicured fingernails; wide, curvy Mirror-Chrome robotic hips and voluptuous armored chrome thighs with glowing hot-magenta neon slot vents, articulated chrome knee joints, sleek chrome lower legs, and high-heeled Mirror-Chrome stiletto feet with magenta accents.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Bold, chunky 1990s arcade black comic ink outlines with tight, crisp dual neon rim lighting hugging her outer silhouette: Hot Cyber-Magenta on the left edge and Electric Astral-Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Cranium-Bot (`cranium_bot`) Stage 1 **Key-Art** *(Transhuman Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png` (general 1990s arcade art style & comic ink line-weight anchor ONLY), and `assets-src/key-art/brute_key_art.png` (chunky arcade mech/monster weight). Locked output: `assets-src/key-art/cranium_bot_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the general 1990s arcade art style, Medium-tier (1.02x Kira) comic ink line weight, and tight dual rim-light style of the second attached Kira image, and matching the chunky arcade brawler presence of the third attached Brute image, paint a single full-body Stage 1 Key-Art illustration of CRANIUM-BOT, Aevum Labs' comically top-heavy exposed-brain shielded calculator mech on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (3:4 TOP-HEAVY CALCULATOR MECH — MEDIUM TIER 1.02x):
+- Comically top-heavy ~4.5 heads tall silhouette (~8% clean #000000 margin around dome, gauntlets, and stubby feet—100% uncropped).
+- Giant Reinforced Crystal Cranial Dome occupying the upper half of its bulbous Royal Amethyst-Violet and Mirror-Chrome torso, housing a massive, throbbing bioluminescent Pink-Violet Hyper-Brain crackling with golden-cyan neural lightning arcs, with two furious glowing Electric-Cyan LED optical visor eyes mounted on the front collar rim.
+- Glowing hexagonal Electric Shield-Cyan barrier projector core embedded in its belly (projecting faint geometric cyan hex-shield facets), two oversized articulated chrome-and-amethyst hydraulic slam-gauntlets raised to crush, and comically tiny, stubby chrome turtle-legs struggling to balance its massive cranial weight (telegraphing its comical prone topple whenever direct HP damage breaks its 10 Shield).
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Electric Neural-Violet on the left edge and Electric Shield-Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Cortex-Crank (`cortex_crank`) Stage 1 **Key-Art** *(Transhuman Standard — Medium `0.88×`)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (1990s arcade gloss/contrast), `assets-src/key-art/kira_key_art.png` (Medium comic ink line weight & tight dual rim-light anchor ONLY), and the Cortex-Crank concept reference (design features ONLY—upgrade from gritty scratched 3D steel to smooth mirror-gloss 90s arcade airbrush, uncrop dome & boots, add cyan counter-rim). Locked output: `assets-src/key-art/cortex_crank_key_art.png`.
+
+```text
+Using the attached NEON BREACH title emblem ONLY for 1990s Neo-Geo / Marvel vs. Capcom mirror-gloss airbrush rendering and crushed shadow contrast, and matching ONLY the general 1990s arcade art style, bold smooth black comic ink outlines, and tight dual rim-light style of Kira's Key-Art, paint a single full-body Stage 1 Key-Art illustration of CORTEX-CRANK, a comically top-heavy Aevum Labs exposed-brain cyber-gremlin brawler on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (1:1 COMPACT CYBER-GREMLIN BRAWLER — MEDIUM TIER 0.88x):
+- Grounded, conservative eye-level 3/4 wide-stanced brawler pose with both heavy chrome boots planted cleanly on a level baseline (~9% clean #000000 margin on all four sides—top of glass brain dome and bottoms of both boots 100% uncropped).
+- Giant glistening Bubble-Pink convoluted brain encased in a glossy rounded glass dome (with crisp specular arc & subtle Electric Neural-Cyan internal sparks), fed by chunky coiled Blazing Crimson-Orange plasma hoses bolted to the rear dome bracket.
+- Oversized hooked caricature human nose, scowling downturned mouth, thick angry black eyebrow, glowing Blazing Crimson-Orange bionic eye, and huge circular glowing crimson-orange temple ear-reactor bolted into a clean, smooth Mirror-Chrome jaw-collar (ZERO gritty scratches or distressed rust).
+- Compact, stocky Mirror-Chrome cyber-brawler torso with glowing crimson chest vents, spiked chrome left shoulder pauldron, chunky piston-knuckle gauntlets raised in a feisty boxing stance, and wide-planted rounded chrome boots.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO floor reflection, ZERO grey haze, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Blazing Crimson-Orange on the left edge and Electric Neural-Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Flex-Dork (`flex_dork`) Stage 1 **Key-Art** *(Transhuman Standard — Large `1.34×`, 2-Slot)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (1990s arcade gloss/contrast), `assets-src/key-art/chad_frame_key_art.png` (2-slot Large High-Detail cyber-armor scale & ink anchor), and the Flex-Dork concept reference (design features ONLY—strip floating comic exclamation marks, eliminate bloated red aura & muddy brown boots, add Electric Cyber-Cyan counter-rim). Locked output: `assets-src/key-art/flex_dork_key_art.png`.
+
+```text
+Using the attached NEON BREACH title emblem ONLY for 1990s Neo-Geo / Marvel vs. Capcom mirror-gloss airbrush rendering and crushed shadow contrast, and matching the massive 2-slot Large-tier (1.34x Kira) High-Detail surface craft and bold smooth black comic ink outlines of Chad-Frame's Key-Art, paint a single full-body Stage 1 Key-Art illustration of FLEX-DORK, an Aevum Labs over-augmented cyber-hulk piloted by his own ecstatic bowl-cut nerd head on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (3:4 HEAVYWEIGHT 2-SLOT CYBER-HULK — LARGE TIER 1.34x HIGH DETAIL LoD):
+- Conservative, grounded, eye-level 3/4 triumphant flexing stance with both heavy boots planted firmly on a level baseline (~9% clean #000000 margin on all four sides—hair, dorsal hoses, fists, and boots 100% uncropped).
+- Impossibly broad-shouldered, hyper-sculpted Glossy Mirror-Chrome and Deep Gunmetal-Indigo cyber-hulk torso, massive armored pauldrons, twin dorsal neural-hose manifolds, glowing Blazing Hyper-Crimson armor slits and glowing crimson "X" waist-buckle core, huge exposed muscular warm-skinned biceps flex-bursting between chrome shoulder caps and heavy piston-driven cyber-gauntlets, sculpted chrome-and-indigo thigh/shin armor, and heavy treaded Mirror-Chrome & Gunmetal combat boots (ZERO muddy brown).
+- THE COMEDIC CONTRAST GAG (CRITICAL): Sprouting out of the colossal cyber-collar on a stretched, comically scrawny sinewy human neck is an ecstatic, goofy human nerd head with a shiny chestnut-brown bowl-cut, huge wide manic blue-white eyes, and a screaming open-mouthed grin flashing oversized glinting metal braces. STRICTLY ZERO floating comic exclamation marks, ZERO floating SFX symbols, and ZERO detached graphics anywhere in the frame.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO floor shadow, ZERO bloated outer red haze, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Blazing Hyper-Crimson on the left edge and Electric Cyber-Cyan on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Chad-Frame (`chad_frame`) Stage 1 **Key-Art** *(Transhuman Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png` (general 1990s arcade art style & comic ink anchor ONLY), and `assets-src/key-art/brute_key_art.png` (2-slot Large heavyweight scale & detail density reference). Locked output: `assets-src/key-art/chad_frame_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the general 1990s arcade art style, bold comic ink outlines, and tight dual rim-light style of the second attached Kira image, and matching the massive 2-slot Large-tier (1.44x Kira) heavyweight brawler presence and High-Detail surface craft of the third attached Carapace Brute image, paint a single full-body Stage 1 Key-Art illustration of CHAD-FRAME, Aevum Labs' hyper-sculpted golden "Gigachad" battle-mech piloted by a tiny raging tech-geek on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (3:4 HEAVYWEIGHT 2-SLOT EXO-MECH — LARGE TIER 1.44x HIGH DETAIL LoD):
+- Impossibly broad-shouldered, V-tapered Imperial Liquid-Gold and Deep Obsidian-Chrome battle-mech (~8% clean #000000 margin around all pauldrons, piledriver fists, and boots—100% uncropped).
+- Sculpted anatomical golden pectoral & 8-pack abdominal armor plating, an absurdly square-jawed golden "Gigachad" mech helmet with a chrome pompadour crest, glowing Electric-Cyan wraparound alpha-shades, and a permanent sculpted smirk, plus colossal piston-driven golden piledriver fists venting blazing Overclock Rage-Orange exhaust flames.
+- TRANSPARENT CHEST COCKPIT GAG (CRITICAL): Built right into the center of the mech's massive golden chest is a clear glowing Electric-Cyan glass cockpit canopy revealing a tiny, scrawny, pale, bespectacled tech-geek pilot inside—veins popping on his forehead, headset crooked, screaming in red-faced "Gamer-Tilt Overclock" fury while frantically mashing twin arcade flight-sticks!
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Blazing Liquid Solar-Gold on the left edge and Overclock Rage-Orange on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: Lucian Kestrel (`lucian_boss`) Stage 1 **Key-Art** *(Phase 1 Medium CEO Standard)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` and `assets-src/key-art/kira_key_art.png` (general 1990s arcade art style, Medium `1.05×` human scale & comic ink line-weight anchor ONLY—do NOT copy Kira's features). Locked output: `assets-src/key-art/lucian_boss_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), and matching ONLY the general 1990s arcade art style, normal human-sized ~5-heads-tall Medium-tier (1.05x Kira) body proportions, bold black comic ink line weight, and tight dual rim-light style of the second attached Kira image (CRITICAL: do NOT copy Kira's facial features, hairstyle, or outfit, and do NOT include any giant brain behind him), paint a single full-body Stage 1 Key-Art illustration of LUCIAN KESTREL ("The Optimizer", CEO of Aevum Labs) in his Phase 1 human-scale billionaire executive form on a solid pitch-black (#000000) background.
+
+CHARACTER & POSE (9:16 NORMAL HUMAN-SCALE PHASE 1 CEO — MEDIUM TIER 1.05x):
+- Normal human-scale (~5 heads tall, 1.05x Kira height) aristocratic transhumanist tech-billionaire standing in a commanding 3/4 orator pose (~8% clean #000000 margin around all coat tails, reticle hologram, and boots—100% uncropped).
+- Outfit: Tailored high-collared Glossy Alabaster-White, Mirror Platinum-Chrome, and Imperial Liquid-Gold Aevum Labs executive exo-coat with a glowing golden Ouroboros chest medallion, crisp golden seam conduits, and polished platinum-and-gold executive boots.
+- Head & Mannequin Tell: Swept-back silver-platinum hair, symmetrical Synthetic-Porcelain face with a smug, plastic tech-evangelist grin, glowing Electric Apex-Cyan cybernetic iris rings, and subtle glowing Molten-Gold hairline fractures cracking across his hollow porcelain cheek and temple (hinting that this body is a remote mannequin shell).
+- Signature Props: Right forearm gauntlet projecting a sharp triangular Crimson-Gold hard-light Predictive Reticle lock-on hologram; left hand holding up a glowing golden Aevum Protocol Booster vial.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Electric Apex-Cyan on the left edge and Blazing Imperial Solar-Gold on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: The Ouroboros Brain (`ouroboros_brain`) Stage 1 **Key-Art** *(Phase 2 Colossal Boss Core — NO Snake)*
+
+> **Attach:** `assets-src/title/title_logo_0.png`, `assets-src/key-art/kira_key_art.png` (chunky comic ink & tight dual rim-light anchor ONLY), and `assets-src/key-art/matriarch_key_art.png` (Stage 12 Colossal Boss-Grade Intricate LoD reference). Generate the megabrain **SOLO WITHOUT ANY SNAKE OR CIRCULAR RING** so the separate Ouroboros Brain-Snake can rotate and animate independently at runtime. Locked output: `assets-src/key-art/ouroboros_brain_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the bold chunky black comic ink outlines and tight dual rim-light style of the second attached Kira image, and matching the monumental Colossal Boss-Grade Intricate detail density (1.92x Kira, 2-slot Stage 12 Apex Boss) of the third attached Xenomorph Matriarch image, paint a single full-body Stage 1 Key-Art illustration of THE OUROBOROS BRAIN, Lucian Kestrel's grotesque Phase 2 core form on a solid pitch-black (#000000) background—STRICTLY NO SNAKE, NO SERPENT, AND NO CIRCULAR RING AROUND IT.
+
+CHARACTER & POSE (3:4 COLOSSAL FLYING MEGABRAIN — COLOSSAL TIER 1.92x BOSS-GRADE INTRICATE LoD, SOLO WITHOUT SNAKE):
+- Monumental, genuinely hideous, grotesque, asymmetrical tumorous flying megabrain isolated cleanly in the center of the frame (~8% clean #000000 margin around all cortex bulges, vacuum tubes, lightning arcs, dangling spinal cables, and falling shards—100% uncropped).
+- STRICTLY NO snake, NO serpent, and NO halo/ring surrounding the brain (the ugly brain-snake is drawn as a separate layered asset).
+- Exposed wet-gloss Bruised Crimson-Magenta and Sickly Violet cerebral cortex hemispheres swollen with throbbing golden-and-cyan neural fissure veins, clearly visible glass vacuum-tube electrodes, and glowing Asymmetric Neural Nodes studded directly into the wet gyri.
+- Underneath the frontal lobes sits a terrifying fused golden skull-brainstem face with two glaring bloodshot Molten-Gold optic-sensor eyeballs and an unmistakable snarling chrome-and-gold mechanical jaw-grille dripping toxic green neuro-ichor, trailing a thick writhing bundle of severed chrome spinal-cord cables and golden hydraulic arteries.
+- Compact crackling Electric Apex-Cyan Synapse Storm lightning arcs across the cortex, with tiny shattered white porcelain mannequin face and hand fragments falling away at the bottom to show the colossal scale contrast against Phase 1 Lucian.
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with ZERO scenery, ZERO floor shadow, ZERO serpent ring, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging outer black comic ink outlines: Electric Apex-Cyan on the left edge and Blazing Imperial Solar-Gold on the right edge.
+```
+
+---
+
+### Ready-to-Run Prompt: The Ouroboros Brain-Snake (`ouroboros_snake`) Stage 1 **Key-Art** *(Separate Phase 2 Boss Orbital Layer)*
+
+> **Attach:** `assets-src/title/title_logo_0.png` (gloss/color energy reference), `assets-src/key-art/kira_key_art.png` (bold chunky comic ink & tight dual rim-light anchor ONLY), and locked `assets-src/key-art/ouroboros_brain_key_art.png` (exact crimson-violet cerebral flesh, corroded gold/chrome, and Apex-Cyan visual harmony). Generate the ugly brain-snake **SOLO WITH AN EMPTY PITCH-BLACK CENTER** so it can layer and rotate independently around The Ouroboros Brain. Target output: `assets-src/key-art/ouroboros_snake_key_art.png`.
+
+```text
+Using the first attached NEON BREACH title emblem ONLY for mirror-gloss 1990s arcade airbrush rendering, deep crushed shadow contrast, and neon color energy (do NOT include any text, logos, or tentacles), matching ONLY the bold chunky black comic ink outlines and tight dual rim-light style of the second attached Kira image, and matching the grotesque wet-gloss Bruised Crimson-Magenta/Sickly Violet cerebral flesh, Mirror-Chrome, Imperial Liquid-Gold, and Apex-Cyan palette of the third attached Ouroboros Brain image, paint a single standalone Stage 1 Key-Art illustration of THE OUROBOROS BRAIN-SNAKE—a hideous, grotesque biomechanical brain-serpent coiled in a single circular Ouroboros ring on a solid pitch-black (#000000) background with a COMPLETELY EMPTY pitch-black (#000000) center (NO central megabrain, NO skull inside the ring).
+
+CHARACTER & POSE (1:1 SQUARE ORBITAL RING — STRICTLY ONE SERPENT HEAD, EMPTY CENTER):
+- Single grotesque, ugly biomechanical brain-snake curled into a clean circular Ouroboros loop (~8% clean #000000 margin around all outer edges of the ring—100% uncropped) leaving a wide, completely empty solid #000000 void in the middle so The Ouroboros Brain can sit inside it as a separate runtime layer.
+- STRICTLY ONE SERPENT HEAD ONLY (positioned at 12 o'clock—NEVER draw a second snake head anywhere else on the loop!): a terrifying, hideous asymmetric cyber-serpent skull-head with bulging bloodshot Molten-Gold eyes, exposed pulsing pink-violet brain crests on its brow, and snarling Mirror-Chrome fang jaws clamped viciously onto the severed, sparking spinal-cable tip of its own tail.
+- UGLY BRAIN-SNAKE BODY (NOT a clean decorative jewelry rope): segmented, asymmetrical, gnarled coils fusing wet-gloss Bruised Crimson-Magenta and Sickly Violet wrinkled cerebral-cortex flesh, throbbing tumorous neural pustules, and riveted/corroded Imperial Liquid-Gold and Mirror-Chrome spinal rib-plates, studded with miniature glowing cyan neural nodes and dripping thick strands of Toxic Bio-Lime ichor.
+- Tight, compact crackling Electric Apex-Cyan Synapse Storm arcs hugging the coils (no giant screen-filling glow or center clutter).
+
+LIGHTING & BACKGROUND:
+- Isolated on a completely flat, solid pitch-black (#000000) background with a completely empty #000000 inner circle, ZERO megabrain in the center, ZERO scenery, and ZERO text.
+- Tight, crisp dual neon rim lighting hugging both outer and inner black comic ink outlines: Electric Apex-Cyan on the left edge and Blazing Imperial Solar-Gold on the right edge.
+```
+
+

@@ -11,7 +11,7 @@ A human protagonist (equipped with external chrome-and-solar tactical gear—vis
 _Avoid_: Operative, Heroine, Agent, Operativka, Cyborg
 
 **Hero Key-Art**:
-The locked master character illustration establishing a Hero's (or Hero-rule Mutant's, such as **Feral Nurse**) canonical proportions, silhouette, signature palette, and arcade neon-chrome visual style before combat sprite sheets are derived.
+The locked master character illustration establishing a Hero's, Companion's, Mutant's, or **Transhuman**'s canonical proportions, silhouette, signature palette, and arcade neon-chrome visual style before combat sprite sheets are derived.
 _Avoid_: concept art, turnaround, reference sheet
 
 **Kira**:
@@ -379,23 +379,27 @@ The `15 HP` hovering drone-mounted severed head **Transhuman** cycling `Pause �
 _Avoid_: Drone Head, Brain Drone
 
 **Venus-99**:
-The `24 HP` (`1` Aegis Pip, zero Acid) hyper-commodified **Transhuman** cycling `Attack 6 (Pierce) → Pause` (Selfie Pose) in Form 1, then shedding limbs at `≤ 66% HP` (Torso & Legs: `Attack 5` every Turn) and `≤ 33% HP` (Only the Legs: `Attack 4` every Turn) with smooth HP flow-through.
+The `24 HP` (`1` Aegis Pip, zero Acid) hyper-commodified **Transhuman** gynoid influencer cycling `Attack 6 (Pierce) → Pause` (Selfie Pose) in Form 1, then shedding limbs at `≤ 66% HP` (Torso & Legs: `Attack 5` every Turn) and `≤ 33% HP` (Only the Legs: `Attack 4` every Turn) with smooth HP flow-through.
 _Avoid_: Cyber-Bimbo
+
+**Eve**:
+The brain-afro selfie cyborg diva **Transhuman** crowning her warm-skinned human face and absurdly endowed Mirror-Chrome body with an exposed bubblegum-magenta convoluted brain hairdo, neural headset, and triple-camera smartphone.
+_Avoid_: Brain-Girl, Cyber-Diva
 
 **Cranium-Bot**:
 The `22 HP` exposed-brain **Transhuman** refreshing `10 Shield` each non-prone Turn while cycling `Attack 6 → Heavy 7 (Overwhelm ×2)`, toppling comically prone (`Broken Stance`, losing its Turn getting up) whenever direct HP damage breaks through its `Shield`.
 _Avoid_: Krang Bot
 
 **Chad-Frame**:
-The `2`-slot `38 HP` (`6` Armor, `1` Aegis Pip) heavyweight **Transhuman** piloted by a scrawny tech-geek cycling `Armor +6 → Heavy 7 (Overwhelm ×2) → Pause`, gaining `+2` attack (`Gamer-Tilt Overclock`, max `+6`) each time direct HP damage hits him.
+The `2`-slot `38 HP` (`6` Armor, `1` Aegis Pip) heavyweight **Transhuman** exo-mech piloted by a scrawny tech-geek cycling `Armor +6 → Heavy 7 (Overwhelm ×2) → Pause`, gaining `+2` attack (`Gamer-Tilt Overclock`, max `+6`) each time direct HP damage hits him.
 _Avoid_: Mech Bruiser
 
 **Lucian Kestrel**:
-The `108 HP` (`6` Armor, `1` Aegis Pip) Stage 12 Apex Boss (*"The Optimizer"*, CEO of *Aevum Labs*) preaching longevity escape velocity and frictionless perfection in Phase 1 (including `Predictive Reticle` `+4` Pierce damage when the Hero plays `Attack`) before his hollow mannequin shatters at the **50% Phase Gate** to reveal **The Ouroboros Brain**.
+The `108 HP` (`6` Armor, `1` Aegis Pip) normal human-scale (`1.05×` Kira) Stage 12 Apex Boss (*"The Optimizer"*, CEO of *Aevum Labs*) preaching longevity escape velocity and frictionless perfection in Phase 1 (including `Predictive Reticle` `+4` Pierce damage when the Hero plays `Attack`) before his hollow mannequin shatters at the **50% Phase Gate** to reveal **The Ouroboros Brain**.
 _Avoid_: Tech-Bro Boss
 
 **The Ouroboros Brain**:
-**Lucian Kestrel**'s Phase 2 form rising from the cybertech abyss after the **50% Phase Gate** shatter—a colossal, exposed flying brain wielding `Synapse Storm` (`Pierce` + Tile Jam), interruptible **Self-Recompile** (`Charge 1T → Armor +6 & Heal 14`), and `Ugly Truth Slam`.
+**Lucian Kestrel**'s colossal (`1.92×` Kira) Phase 2 form rising from the cybertech abyss after the **50% Phase Gate** shatter—a grotesque, exposed flying megabrain encircled by a chrome-and-gold Ouroboros ring wielding `Synapse Storm` (`Pierce` + Tile Jam), interruptible **Self-Recompile** (`Charge 1T → Armor +6 & Heal 14`), and `Ugly Truth Slam`.
 _Avoid_: Connectome Avatar
 
 **Self-Recompile**:
