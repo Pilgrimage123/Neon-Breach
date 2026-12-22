@@ -6,6 +6,7 @@ import {
 import { GAME_ASSETS } from '../../assets/gameAssets';
 import { BAKED_ENEMY_PORTRAIT_BOUNDS } from '../../assets/sprites/baked/bakedBounds';
 import type { EnemyUnit } from '../../engine/types';
+import { computePortraitCutoutDrawMetrics } from './combatStaticCutoutMetrics';
 
 export interface EnemyBioScanPortraitProps {
   archetype: EnemyUnit['archetype'];
@@ -58,14 +59,21 @@ export function EnemyBioScanPortrait({
       const drawDim = sizePx - pad * 2;
       const cx = sizePx * 0.5;
       const baseBottomY = hasDedicatedPortrait ? sizePx - 2 : sizePx - 6;
+      const metrics = computePortraitCutoutDrawMetrics(
+        sourceCanvas.width || drawDim,
+        sourceCanvas.height || drawDim,
+        drawDim,
+        bounds.centerXRatio,
+        bounds.bottomRatio,
+      );
       ctx.save();
       ctx.translate(cx, baseBottomY);
       ctx.drawImage(
         sourceCanvas,
-        -drawDim * bounds.centerXRatio,
-        -drawDim * bounds.bottomRatio,
-        drawDim,
-        drawDim
+        -metrics.anchorX,
+        -metrics.anchorY,
+        metrics.drawW,
+        metrics.drawH,
       );
       ctx.restore();
       ctx.restore();
@@ -94,7 +102,7 @@ export function EnemyBioScanPortrait({
       className={`relative shrink-0 overflow-hidden rounded-xl border bg-[#0E1015] ${
         archetype === 'boss'
           ? 'border-[#84CC16]/65 shadow-[inset_0_0_24px_rgba(132,204,22,0.22)]'
-          : archetype === 'brute'
+          : archetype === 'brute' || archetype === 'chad_frame'
             ? 'border-[#FFC700]/60 shadow-[inset_0_0_24px_rgba(255,199,0,0.18)]'
             : archetype === 'stalker'
               ? 'border-[#FF2E7E]/70 shadow-[inset_0_0_24px_rgba(255,46,126,0.24)]'
@@ -102,9 +110,15 @@ export function EnemyBioScanPortrait({
                 ? 'border-[#A3E635]/70 shadow-[inset_0_0_24px_rgba(163,230,53,0.22)]'
                 : archetype === 'mutdog'
                   ? 'border-[#F59E0B]/75 shadow-[inset_0_0_24px_rgba(163,230,53,0.28)]'
-                  : archetype === 'feral_nurse'
+                  : archetype === 'feral_nurse' || archetype === 'venus_99'
                     ? 'border-[#FF2E7E]/75 shadow-[inset_0_0_24px_rgba(255,46,126,0.26)]'
-                    : 'border-cyan-300/45 shadow-[inset_0_0_24px_rgba(0,240,255,0.16)]'
+                    : archetype === 'wirehead' || archetype === 'cranium_bot'
+                      ? 'border-sky-400/70 shadow-[inset_0_0_24px_rgba(56,189,248,0.22)]'
+                      : archetype === 'headspace'
+                        ? 'border-purple-400/70 shadow-[inset_0_0_24px_rgba(192,132,252,0.24)]'
+                        : archetype === 'lucian_boss'
+                          ? 'border-sky-300/80 shadow-[inset_0_0_24px_rgba(56,189,248,0.3)]'
+                          : 'border-cyan-300/45 shadow-[inset_0_0_24px_rgba(0,240,255,0.16)]'
       }`}
       style={{ width: `${sizePx}px`, height: `${sizePx}px` }}
     >

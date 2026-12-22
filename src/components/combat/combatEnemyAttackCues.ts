@@ -67,11 +67,40 @@ export function dispatchEnemyAttackCue(
   const isMutdogMaul = attackerArch === 'mutdog' && !isAcid && !isMutdogPounce;
   const isFeralNursePierce = attackerArch === 'feral_nurse' && !isAcid;
 
+  const isStalkerAmbush = attackerArch === 'stalker' && blocked + hpDamage >= 10;
+  const isLethal = hero.hp <= 0;
+  const lowHp = hero.hp <= hero.maxHp * 0.35;
+  const enemyClassification = classifyEnemyAttackStaging({
+    archetype: attackerArch,
+    cueKind: isAcid ? 'enemy_acid' : 'enemy_attack',
+    clawRend: isSpitterClawRend,
+  });
+  const isStingerDart = enemyClassification.projectileProfile === 'stinger_dart';
+  const isSpitterBile = enemyClassification.projectileProfile === 'acid_bile';
+  const isHeadspaceLaser = enemyClassification.projectileProfile === 'visor_laser';
+  const willKiraDodge = shouldKiraDodgeAttack({
+    charId,
+    isLethal,
+    hpDamage,
+    armorDamage,
+  });
+  const useCutInForEnemy =
+    !tacticalViewActive && presCfg.enabled && Boolean(cue.targetId) && !state.cutInStarted;
+  const isCritEnemy =
+    !willKiraDodge &&
+    (Boolean(cue.heavySmash) ||
+      (isMutdogMaul && hpDamage >= 10) ||
+      attackerArch === 'boss' ||
+      attackerArch === 'lucian_boss' ||
+      isStalkerAmbush ||
+      isLethal ||
+      hpDamage >= 12);
+
   if (cue.targetId) {
     const ea = ensureEnemyAnim(sim, cue.targetId);
     ea.lunge = 1;
     ea.lungeDir = -1;
-    const animDur =
+    const baseAnimDur =
       attackerArch === 'spitter'
         ? isAcid
           ? 0.78
@@ -86,7 +115,17 @@ export function dispatchEnemyAttackCue(
               : 0.58
             : attackerArch === 'feral_nurse'
               ? 0.86
-              : 0.52;
+              : 0.64;
+    const cutInLeadSec =
+      enemyClassification.stagingMode === 'melee'
+        ? presCfg.windupSec * tempoScale
+        : (presCfg.rangedBeat1Sec + presCfg.rangedWhipPanSec) * tempoScale;
+    const cutInHoldSec = willKiraDodge
+      ? KIRA_DODGE_DURATION + 0.04
+      : (isCritEnemy ? presCfg.holdCritSec : presCfg.holdNormalSec) * tempoScale;
+    const animDur = useCutInForEnemy
+      ? Math.max(baseAnimDur, cutInLeadSec + cutInHoldSec + 0.06)
+      : baseAnimDur;
     ea.attackAnimDuration = animDur;
     ea.attackAnimTimer = animDur;
     if (attackerArch === 'spitter') {
@@ -110,10 +149,6 @@ export function dispatchEnemyAttackCue(
       }
     }
   }
-
-  const isStalkerAmbush = attackerArch === 'stalker' && blocked + hpDamage >= 10;
-  const isLethal = hero.hp <= 0;
-  const lowHp = hero.hp <= hero.maxHp * 0.35;
 
   if (isLethal) {
     sim.heroState = triggerCharacterAnimation(sim.heroState, 'defeat', charId);
@@ -143,52 +178,43 @@ export function dispatchEnemyAttackCue(
         );
       },
     });
+  } else if (isHeadspaceLaser) {
+    const visorX = attackerPos.x - 36;
+    const visorY = attackerPos.groundY - 122;
+    spawnBurst(sim, visorX, visorY, 10, '#EC4899', 1, 0.82);
+    spawnBurst(sim, visorX - 4, visorY, 6, '#00F0FF', 0, 0.75);
   }
 
-  const impactDelay = isAcid && attackerArch === 'spitter' ? 0.28 : 0.085;
-  const enemyClassification = classifyEnemyAttackStaging({
-    archetype: attackerArch,
-    cueKind: isAcid ? 'enemy_acid' : 'enemy_attack',
-    clawRend: isSpitterClawRend,
-  });
-  const isStingerDart = enemyClassification.projectileProfile === 'stinger_dart';
-  const isSpitterBile = enemyClassification.projectileProfile === 'acid_bile';
-  const willKiraDodge = shouldKiraDodgeAttack({
-    charId,
-    isLethal,
-    hpDamage,
-    armorDamage,
-  });
-  const useCutInForEnemy =
-    !tacticalViewActive && presCfg.enabled && Boolean(cue.targetId) && !state.cutInStarted;
+  const impactDelay = isAcid && attackerArch === 'spitter' ? 0.28 : isHeadspaceLaser ? 0.18 : 0.085;
 
   if (willKiraDodge) {
     state.kiraDodgeScheduled = true;
-    if (!useCutInForEnemy && enemyClassification.projectileProfile) {
-      const spawnX = isSpitterBile ? attackerPos.x - 42 : attackerPos.x - 36;
-      const spawnY = isSpitterBile ? attackerPos.groundY - 116 : attackerPos.groundY - 98;
-      spawnStyledProjectileVolley(sim, {
-        profile: enemyClassification.projectileProfile,
-        sx: spawnX,
-        sy: spawnY,
-        tx: heroX + 18,
-        ty: groundY - 90,
-        isCrit: false,
-        flightSec: Math.max(0.14, impactDelay),
-      });
-    }
+  }
+
+  if (!useCutInForEnemy && enemyClassification.projectileProfile) {
+    const liveAttackerX = cue.targetId
+      ? sim.actionSequencer.getLiveActorX(cue.targetId, attackerPos.x)
+      : attackerPos.x;
+    const liveHeroX = sim.actionSequencer.getLiveActorX('hero', heroX);
+    const spawnX = isSpitterBile ? liveAttackerX - 42 : liveAttackerX - 36;
+    const spawnY = isSpitterBile
+      ? attackerPos.groundY - 116
+      : isHeadspaceLaser
+        ? attackerPos.groundY - 122
+        : attackerPos.groundY - 98;
+    spawnStyledProjectileVolley(sim, {
+      profile: enemyClassification.projectileProfile,
+      sx: spawnX,
+      sy: spawnY,
+      tx: liveHeroX + 18,
+      ty: groundY - 90,
+      isCrit: isCritEnemy && !willKiraDodge,
+      flightSec: Math.max(0.14, impactDelay),
+    });
   }
 
   if (useCutInForEnemy && cue.targetId) {
     state.cutInStarted = true;
-    const isCritEnemy =
-      !willKiraDodge &&
-      (Boolean(cue.heavySmash) ||
-        (isMutdogMaul && hpDamage >= 10) ||
-        attackerArch === 'boss' ||
-        isStalkerAmbush ||
-        isLethal ||
-        hpDamage >= 12);
     const enemyActionKind: CutInActionKind = isCritEnemy ? 'crit' : 'normal';
     const enemyStagingMode: CutInStagingMode = enemyClassification.stagingMode;
     const flightSec = Math.max(0.11, presCfg.rangedWhipPanSec * tempoScale);
@@ -212,15 +238,21 @@ export function dispatchEnemyAttackCue(
           onProjectileSpawn: enemyClassification.projectileProfile
             ? () => {
                 const projProfile = enemyClassification.projectileProfile!;
-                const spawnX = isSpitterBile ? attackerPos.x - 42 : attackerPos.x - 36;
+                const liveAttackerX = cue.targetId
+                  ? sim.actionSequencer.getLiveActorX(cue.targetId, attackerPos.x)
+                  : attackerPos.x;
+                const liveHeroX = sim.actionSequencer.getLiveActorX('hero', heroX);
+                const spawnX = isSpitterBile ? liveAttackerX - 42 : liveAttackerX - 36;
                 const spawnY = isSpitterBile
                   ? attackerPos.groundY - 116
-                  : attackerPos.groundY - 98;
+                  : isHeadspaceLaser
+                    ? attackerPos.groundY - 122
+                    : attackerPos.groundY - 98;
                 spawnStyledProjectileVolley(sim, {
                   profile: projProfile,
                   sx: spawnX,
                   sy: spawnY,
-                  tx: heroX + 18,
+                  tx: liveHeroX + 18,
                   ty: groundY - 90,
                   isCrit: isCritEnemy,
                   flightSec,
@@ -300,6 +332,33 @@ export function dispatchEnemyAttackCue(
           spawnBurst(sim, liveAttackerX, attackerPos.groundY - 92, 8, '#FFC700', 1, 0.7);
           spawnFloatingText(sim, liveAttackerX, attackerPos.y - 42, cue.textLabel, '#BEF264', 0.98);
         }
+      }
+      if (attackerArch === 'wirehead') {
+        spawnBurst(sim, liveHeroX + 18, groundY - 90, 16, '#00F0FF', 1, 1.12);
+        spawnBurst(sim, liveHeroX + 12, groundY - 86, 12, '#A3E635', 0, 0.96);
+      } else if (isHeadspaceLaser) {
+        spawnBurst(sim, liveHeroX + 16, groundY - 92, 18, '#FF2E97', 1, 1.15);
+        spawnBurst(sim, liveHeroX + 14, groundY - 90, 14, '#00F0FF', 0, 1.04);
+      } else if (attackerArch === 'venus_99') {
+        spawnBurst(sim, liveHeroX + 20, groundY - 94, 16, '#EC4899', 1, 1.12);
+        spawnBurst(sim, liveHeroX + 14, groundY - 88, 12, '#F472B6', 1, 1.02);
+      } else if (attackerArch === 'cranium_bot') {
+        spawnBurst(sim, liveHeroX + 18, groundY - 92, 16, '#A855F7', 1, 1.12);
+        spawnBurst(sim, liveHeroX + 14, groundY - 86, 12, '#38BDF8', 0, 0.98);
+        if (cue.heavySmash) {
+          addGroundFissure(sim, liveHeroX + 28, groundY + 1, 0.95, 0.9);
+        }
+      } else if (attackerArch === 'chad_frame') {
+        spawnBurst(sim, liveHeroX + 20, groundY - 90, 18, '#F59E0B', 1, 1.18);
+        spawnBurst(sim, liveHeroX + 16, groundY - 84, 12, '#FEF08A', 0, 1.05);
+        if (cue.heavySmash) {
+          addGroundFissure(sim, liveHeroX + 30, groundY + 1, 1.1, 1.0);
+          spawnBruteKineticShards(sim, liveHeroX + 28, groundY - 10, groundY + 2, 14, 'seismic', -1);
+        }
+      } else if (attackerArch === 'lucian_boss') {
+        const isP2 = (attacker?.bossPhase ?? 1) >= 2;
+        spawnBurst(sim, liveHeroX + 18, groundY - 92, 20, isP2 ? '#10B981' : '#FACC15', 1, 1.2);
+        spawnBurst(sim, liveHeroX + 14, groundY - 88, 14, isP2 ? '#34D399' : '#FEF08A', 0, 1.05);
       }
       if (!isLethal) {
         if (willKiraDodge) {

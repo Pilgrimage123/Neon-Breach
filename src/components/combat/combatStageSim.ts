@@ -386,6 +386,12 @@ export function createCombatStageSim(): CombatStageSim {
     zuriDroneFrames: null,
     enemyCutouts: new Map(),
     crawlerFrames: new Map(),
+    crawlerJuiceStates: new Map(),
+    crawlerJuiceSamples: new Map(),
+    transhumanFrames: new Map(),
+    transhumanJuiceStates: new Map(),
+    transhumanJuiceSamples: new Map(),
+    ouroborosSnakeCanvas: null,
     stalkerFrames: null,
     stalkerJuiceStates: new Map(),
     stalkerSamples: new Map(),
@@ -503,6 +509,10 @@ export function resetCombatStageSim(sim: CombatStageSim): void {
   sim.enemyWoundOrigins.clear();
   sim.prevEnemySlots.clear();
   sim.enemyInitialArmor.clear();
+  sim.crawlerJuiceStates.clear();
+  sim.crawlerJuiceSamples?.clear();
+  sim.transhumanJuiceStates.clear();
+  sim.transhumanJuiceSamples?.clear();
   sim.stalkerJuiceStates.clear();
   sim.stalkerSamples?.clear();
   sim.stalkerJuiceSamples?.clear();

@@ -173,7 +173,7 @@ export function EnemyIntelPanel({
                 >
                   TR {ARCHETYPE_THREAT_RATING[enemy.archetype]}
                 </span>
-                {enemy.archetype === 'brute' && (
+                {(enemy.archetype === 'brute' || enemy.archetype === 'chad_frame') && (
                   <span
                     data-testid="enemy-intel-two-slot"
                     className="rounded-md border border-[#FFC700]/65 bg-amber-500/20 px-1.5 py-0.5 font-mono-tabular text-[12.5px] font-black text-[#FFE066]"

@@ -1,6 +1,7 @@
 import type { EnemyUnit, TurnPreview } from '../../engine/types';
 import { BRUTE_CANONICAL_HEIGHT } from '../../utils/bruteSpriteSheet';
 import {
+  CRAWLER_CANONICAL_HEIGHT,
   isCrawlerArchetype,
   sampleCrawlerFrame,
 } from '../../utils/crawlerSpriteSheet';
@@ -26,8 +27,14 @@ import {
 import { renderFeralNurseEnemySprite } from './combatFeralNurseSpritePass';
 import { renderMatriarchEnemySprite } from './combatMatriarchSpritePass';
 import { renderMutdogEnemySprite } from './combatMutdogSpritePass';
+import {
+  TRANSHUMAN_CANONICAL_HEIGHT,
+  isTranshumanArchetype,
+  sampleTranshumanFrame,
+} from '../../utils/transhumanSpriteSheet';
 import { renderStalkerEnemySprite } from './combatStalkerSpritePass';
 import { type CombatStageSim, ENEMY_FOOT_DEFAULTS } from './combatStageTypes';
+import { renderTranshumanEnemySprite } from './combatTranshumanSpritePass';
 import { renderEnemySelectionAndUnderfootBar } from './combatTacticalOverlayRenderer';
 import {
   getBloodBiologyProfile,
@@ -57,6 +64,7 @@ export function renderEnemySpritePass(params: {
   h: number;
   elapsed: number;
   tacticalViewActive: boolean;
+  reducedMotion?: boolean;
   dimmerAlpha: number;
   worldUiAlpha: number;
   activePreview: TurnPreview | null;
@@ -83,6 +91,7 @@ export function renderEnemySpritePass(params: {
     h,
     elapsed,
     tacticalViewActive,
+    reducedMotion,
     dimmerAlpha,
     worldUiAlpha,
     activePreview,
@@ -106,8 +115,23 @@ export function renderEnemySpritePass(params: {
     const isFeralNurse = arch === 'feral_nurse';
     const isBrute = arch === 'brute';
     const isBoss = arch === 'boss';
+    const isTranshuman = isTranshumanArchetype(arch);
+    const crawlerJuiceForPos = isCrawler ? sim.crawlerJuiceSamples?.get(enemy.id) : undefined;
+    const transhumanJuiceForPos = isTranshuman
+      ? sim.transhumanJuiceSamples?.get(enemy.id)
+      : undefined;
     const crawlerSample = isCrawler
       ? sampleCrawlerFrame(arch, ea, elapsed, idx, enemyCutIn.poseOverride)
+      : null;
+    const transhumanSample = isTranshuman
+      ? sampleTranshumanFrame(
+          enemy,
+          ea,
+          elapsed,
+          idx,
+          enemyCutIn.poseOverride,
+          tacticalViewActive || Boolean(reducedMotion),
+        )
       : null;
     const stalkerSample = isStalker ? sim.stalkerSamples?.get(enemy.id) : undefined;
     const spitterSample = isSpitter ? sim.spitterSamples?.get(enemy.id) : undefined;
@@ -118,21 +142,27 @@ export function renderEnemySpritePass(params: {
     const koAlpha = isDead
       ? ea
         ? ea.dead
-          ? crawlerSample
-            ? crawlerSample.alpha
-            : stalkerSample
-              ? stalkerSample.alpha
-              : spitterSample
-                ? spitterSample.alpha
-                : mutdogSample
-                  ? mutdogSample.alpha
-                  : feralNurseSample
-                    ? feralNurseSample.alpha
-                    : bruteSample
-                      ? bruteSample.alpha
-                      : matriarchSample
-                        ? matriarchSample.alpha
-                        : Math.max(0, 1 - ea.koProgress)
+          ? crawlerJuiceForPos
+            ? crawlerJuiceForPos.alpha
+            : crawlerSample
+              ? crawlerSample.alpha
+              : transhumanJuiceForPos
+                ? transhumanJuiceForPos.alpha
+                : transhumanSample
+                  ? transhumanSample.alpha
+                  : stalkerSample
+                    ? stalkerSample.alpha
+                    : spitterSample
+                      ? spitterSample.alpha
+                      : mutdogSample
+                        ? mutdogSample.alpha
+                        : feralNurseSample
+                          ? feralNurseSample.alpha
+                          : bruteSample
+                            ? bruteSample.alpha
+                            : matriarchSample
+                              ? matriarchSample.alpha
+                              : Math.max(0, 1 - ea.koProgress)
           : 1
         : 0
       : 1;
@@ -144,6 +174,7 @@ export function renderEnemySpritePass(params: {
     const size = baseEnemySize * archScale;
     const hasSheetSample =
       (isCrawler && Boolean(crawlerSample)) ||
+      (isTranshuman && Boolean(transhumanSample)) ||
       (isStalker && Boolean(stalkerSample)) ||
       (isSpitter && Boolean(spitterSample)) ||
       (isMutdog && Boolean(mutdogSample)) ||
@@ -157,6 +188,8 @@ export function renderEnemySpritePass(params: {
     const lunge =
       ea &&
       !suppressNativeShift &&
+      !(isCrawler && crawlerJuiceForPos) &&
+      !(isTranshuman && transhumanJuiceForPos) &&
       !(isStalker && stalkerSample) &&
       !(isSpitter && spitterSample) &&
       !(isMutdog && mutdogSample) &&
@@ -188,31 +221,37 @@ export function renderEnemySpritePass(params: {
       cutInShiftX +
       (suppressNativeShift
         ? 0
-        : stalkerJuiceForPos
-          ? stalkerJuiceForPos.offsetX * (size / STALKER_CANONICAL_HEIGHT)
-          : stalkerSample
-            ? stalkerSample.xOffsetRatio * size
-            : spitterJuiceForPos
-              ? spitterJuiceForPos.offsetX * (size / SPITTER_CANONICAL_HEIGHT)
-              : spitterSample
-                ? spitterSample.xOffsetRatio * size
-                : mutdogJuiceForPos
-                  ? mutdogJuiceForPos.offsetX * (size / MUTDOG_CANONICAL_HEIGHT)
-                  : mutdogSample
-                    ? mutdogSample.xOffsetRatio * size
-                    : feralNurseJuiceForPos
-                      ? feralNurseJuiceForPos.xShiftPx * (size / FERAL_NURSE_CANONICAL_HEIGHT)
-                      : feralNurseSample
-                        ? feralNurseSample.xShiftPx * (size / FERAL_NURSE_CANONICAL_HEIGHT)
-                        : bruteJuiceForPos
-                          ? bruteJuiceForPos.offsetX * (size / BRUTE_CANONICAL_HEIGHT)
-                          : bruteSample
-                            ? bruteSample.xOffsetRatio * size
-                            : matriarchJuiceForPos
-                              ? matriarchJuiceForPos.offsetX * (size / MATRIARCH_CANONICAL_HEIGHT)
-                              : matriarchSample
-                                ? matriarchSample.xOffsetRatio * size
-                                : 0);
+        : crawlerJuiceForPos
+          ? crawlerJuiceForPos.offsetX * (size / CRAWLER_CANONICAL_HEIGHT)
+          : transhumanJuiceForPos
+            ? transhumanJuiceForPos.offsetX *
+              (size / TRANSHUMAN_CANONICAL_HEIGHT) *
+              transhumanJuiceForPos.scaleBoost
+            : stalkerJuiceForPos
+              ? stalkerJuiceForPos.offsetX * (size / STALKER_CANONICAL_HEIGHT)
+              : stalkerSample
+                ? stalkerSample.xOffsetRatio * size
+                : spitterJuiceForPos
+                  ? spitterJuiceForPos.offsetX * (size / SPITTER_CANONICAL_HEIGHT)
+                  : spitterSample
+                    ? spitterSample.xOffsetRatio * size
+                    : mutdogJuiceForPos
+                      ? mutdogJuiceForPos.offsetX * (size / MUTDOG_CANONICAL_HEIGHT)
+                      : mutdogSample
+                        ? mutdogSample.xOffsetRatio * size
+                        : feralNurseJuiceForPos
+                          ? feralNurseJuiceForPos.xShiftPx * (size / FERAL_NURSE_CANONICAL_HEIGHT)
+                          : feralNurseSample
+                            ? feralNurseSample.xShiftPx * (size / FERAL_NURSE_CANONICAL_HEIGHT)
+                            : bruteJuiceForPos
+                              ? bruteJuiceForPos.offsetX * (size / BRUTE_CANONICAL_HEIGHT)
+                              : bruteSample
+                                ? bruteSample.xOffsetRatio * size
+                                : matriarchJuiceForPos
+                                  ? matriarchJuiceForPos.offsetX * (size / MATRIARCH_CANONICAL_HEIGHT)
+                                  : matriarchSample
+                                    ? matriarchSample.xOffsetRatio * size
+                                    : 0);
     const enemyGroundY = groundY - (idx % 2 === 1 ? 6 : 0);
     const breathPhase = Math.sin(elapsed * 2.4 + idx * 1.5);
     const breathScaleY =
@@ -239,7 +278,7 @@ export function renderEnemySpritePass(params: {
     baseCtx.save();
     baseCtx.globalAlpha = koAlpha * feralShadowMul;
 
-    const isHeavyBody = isBrute || isBoss;
+    const isHeavyBody = isBrute || isBoss || arch === 'chad_frame' || arch === 'lucian_boss';
     const shadowHalfW = isHeavyBody ? size * 0.44 : size * 0.32;
     const ringHalfW = isHeavyBody ? size * 0.46 : size * 0.34;
     const footSpread = isHeavyBody ? 0.18 : 0.13;
@@ -298,7 +337,7 @@ export function renderEnemySpritePass(params: {
       baseCtx.save();
       baseCtx.globalAlpha *= worldUiAlpha;
       baseCtx.strokeStyle = roleStroke;
-      baseCtx.lineWidth = arch === 'boss' || arch === 'brute' ? 2.2 : 1.5;
+      baseCtx.lineWidth = isHeavyBody ? 2.2 : 1.5;
       baseCtx.beginPath();
       baseCtx.ellipse(
         spriteX,
@@ -432,6 +471,8 @@ export function renderEnemySpritePass(params: {
 
     if (isCrawlerArchetype(arch) && crawlerSample) {
       renderCrawlerEnemySprite(spriteCtx, arch, crawlerSample);
+    } else if (isTranshumanArchetype(arch) && transhumanSample && sim.transhumanFrames.has(arch)) {
+      renderTranshumanEnemySprite(spriteCtx, arch, transhumanSample);
     } else if (isStalker && stalkerSample && sim.stalkerFrames) {
       renderStalkerEnemySprite(spriteCtx, stalkerSample);
     } else if (isSpitter && spitterSample && sim.spitterFrames) {
@@ -469,7 +510,7 @@ export function renderEnemySpritePass(params: {
       bottomRatio,
       farFootOffsetPx,
       isCrawler,
-      isBrute,
+      isBrute: isHeavyBody,
       isDead,
       hoveredEnemyId,
       inspectedEnemyId,

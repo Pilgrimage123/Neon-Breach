@@ -8,8 +8,10 @@ import {
   getPreloadedHeroFrames,
   getPreloadedMatriarchFrames,
   getPreloadedMutdogFrames,
+  getPreloadedOuroborosSnake,
   getPreloadedSpitterFrames,
   getPreloadedStalkerFrames,
+  getPreloadedTranshumanFrames,
   getPreloadedZuriDroneFrames,
 } from '../../assets/assetPreloader';
 import type { CharacterId } from '../../engine/types';
@@ -17,6 +19,7 @@ import { AURALINE_SHEET_FRAMES } from '../../utils/auralineSpriteSheet';
 import { BOZENA_SHEET_FRAMES } from '../../utils/bozenaSpriteSheet';
 import { KIRA_SHEET_FRAMES } from '../../utils/kiraSpriteSheet';
 import { LEOPOLD_SHEET_FRAMES } from '../../utils/leopoldSpriteSheet';
+import { TRANSHUMAN_ARCHETYPES } from '../../utils/transhumanSpriteSheet';
 import { ZURI_SHEET_FRAMES } from '../../utils/zuriSpriteSheet';
 import type { CombatStageSim } from './combatStageTypes';
 
@@ -100,7 +103,33 @@ export function hydrateSimFromPreload(sim: CombatStageSim): boolean {
     sim.matriarchFrames = cachedMatriarch;
     addedNewCutout = true;
   }
-  for (const arch of ['stalker', 'spitter', 'mutdog', 'feral_nurse', 'brute', 'boss'] as const) {
+  for (let i = 0; i < TRANSHUMAN_ARCHETYPES.length; i++) {
+    const arch = TRANSHUMAN_ARCHETYPES[i];
+    const cachedTh = getPreloadedTranshumanFrames(arch);
+    if (cachedTh && !sim.transhumanFrames.has(arch)) {
+      sim.transhumanFrames.set(arch, cachedTh);
+      addedNewCutout = true;
+    }
+  }
+  const cachedSnake = getPreloadedOuroborosSnake();
+  if (cachedSnake && !sim.ouroborosSnakeCanvas) {
+    sim.ouroborosSnakeCanvas = cachedSnake;
+    addedNewCutout = true;
+  }
+  for (const arch of [
+    'stalker',
+    'spitter',
+    'mutdog',
+    'feral_nurse',
+    'brute',
+    'boss',
+    'wirehead',
+    'headspace',
+    'venus_99',
+    'cranium_bot',
+    'chad_frame',
+    'lucian_boss',
+  ] as const) {
     const cachedEnemy = getPreloadedEnemyCutout(arch);
     if (cachedEnemy && !sim.enemyCutouts.has(arch)) {
       sim.enemyCutouts.set(arch, cachedEnemy);

@@ -622,6 +622,24 @@ export function spawnStyledProjectileVolley(
     return;
   }
 
+  if (profile === 'visor_laser') {
+    spawnBolt(sim, sx, sy, tx, ty, '#F43F5E', onPrimaryImpact, 'visor_laser', flightSec);
+    spawnBolt(
+      sim,
+      sx - 4,
+      sy + 3,
+      tx,
+      ty + 2,
+      '#00F0FF',
+      undefined,
+      'visor_laser',
+      flightSec !== undefined ? flightSec * 1.05 : undefined,
+    );
+    spawnBurst(sim, sx - 6, sy, isCrit ? 16 : 12, '#EC4899', 1, 1.08);
+    spawnBurst(sim, sx - 4, sy, 8, '#00F0FF', 0, 0.95);
+    return;
+  }
+
   spawnBolt(
     sim,
     sx,
@@ -854,6 +872,7 @@ export function stepCombatSimulation(
       mutdogLabActive: options.mutdogLabActive,
       feralNurseJuiceConfig: options.feralNurseJuiceConfig,
       feralNurseLabActive: options.feralNurseLabActive,
+      reducedMotion: options.reducedMotion,
       emitSideEffects: true,
     });
   }

@@ -813,10 +813,40 @@ test('classifyEnemyAttackStaging routes Spitter acid and Stinger darts to ranged
   assert.equal(stingerDart.stagingMode, 'ranged_fast');
   assert.equal(stingerDart.projectileProfile, 'stinger_dart');
 
-  for (const arch of ['larva', 'skitter', 'stalker', 'brute', 'boss'] as const) {
+  const headspaceLaser = classifyEnemyAttackStaging({ archetype: 'headspace', cueKind: 'enemy_attack' });
+  assert.equal(headspaceLaser.stagingMode, 'ranged_fast');
+  assert.equal(headspaceLaser.projectileProfile, 'visor_laser');
+
+  for (const arch of [
+    'larva',
+    'skitter',
+    'stalker',
+    'brute',
+    'boss',
+    'wirehead',
+    'venus_99',
+    'cranium_bot',
+    'chad_frame',
+    'lucian_boss',
+  ] as const) {
     const res = classifyEnemyAttackStaging({ archetype: arch, cueKind: 'enemy_attack' });
     assert.equal(res.stagingMode, 'melee', `${arch} must use nose-to-nose melee clash`);
   }
+
+  // Wide melee enemies (e.g. Chad-Frame / Brute / Lucian) still close tightly to the Hero
+  const wideEnemy = { id: 'chad', x: 760, groundY: 300, widthPx: 200, heightPx: 240 };
+  const hero = { id: 'hero', x: 210, groundY: 300, widthPx: 145, heightPx: 190 };
+  const widePlan = computeNoseToNoseMeleeSlides({
+    attackerBounds: wideEnemy,
+    targetBounds: [hero],
+    viewportW: 1000,
+    clashGapVw: 0.105,
+    strikeDirX: -1,
+  });
+  assert.ok(
+    widePlan.finalGapPx <= 115,
+    `wide melee attacker should close to <= 115px nose-to-nose contact (got ${widePlan.finalGapPx.toFixed(1)}px)`,
+  );
 });
 
 test('computeNoseToNoseMeleeSlides guarantees tight contact gap across Slots 1-5 without crossing', () => {

@@ -210,7 +210,7 @@ export function SectorMapView({
           ),
         ]),
       ),
-    [run.mapNodes, run.seed, lang, difficultyTier],
+    [run.mapNodes, run.seed, lang, difficultyTier, run.villainRoute],
   );
 
   const layers = useMemo(

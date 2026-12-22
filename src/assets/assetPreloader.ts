@@ -33,6 +33,16 @@ import {
 import { MUTDOG_SHEET_FRAMES } from '../utils/mutdogSpriteSheet';
 import { SPITTER_SHEET_FRAMES } from '../utils/spitterSpriteSheet';
 import {
+  TRANSHUMAN_CHAD_FRAMES,
+  TRANSHUMAN_CRANIUM_FRAMES,
+  TRANSHUMAN_HEADSPACE_FRAMES,
+  TRANSHUMAN_LUCIAN_ALL_FRAMES,
+  TRANSHUMAN_VENUS_FRAMES,
+  TRANSHUMAN_WIREHEAD_FRAMES,
+  type TranshumanArchetype,
+  isTranshumanArchetype,
+} from '../utils/transhumanSpriteSheet';
+import {
   ZURI_COMBAT_FRAMES,
   ZURI_DRONE_FRAMES,
   ZURI_EMOTE_FRAMES,
@@ -104,6 +114,12 @@ const SHEET_SPECS = {
   feralNurseA: { url: GAME_ASSETS.feralNurseSheetA, frames: FERAL_NURSE_SHEET_A_FRAMES },
   feralNurseB: { url: GAME_ASSETS.feralNurseSheetB, frames: FERAL_NURSE_SHEET_B_FRAMES },
   brute: { url: GAME_ASSETS.bruteSheet, frames: BRUTE_SHEET_FRAMES },
+  wirehead: { url: GAME_ASSETS.transhumanWireheadSheet, frames: TRANSHUMAN_WIREHEAD_FRAMES },
+  headspace: { url: GAME_ASSETS.transhumanHeadspaceSheet, frames: TRANSHUMAN_HEADSPACE_FRAMES },
+  venus_99: { url: GAME_ASSETS.transhumanVenusSheet, frames: TRANSHUMAN_VENUS_FRAMES },
+  cranium_bot: { url: GAME_ASSETS.transhumanCraniumSheet, frames: TRANSHUMAN_CRANIUM_FRAMES },
+  chad_frame: { url: GAME_ASSETS.transhumanChadFrameSheet, frames: TRANSHUMAN_CHAD_FRAMES },
+  lucian_boss: { url: GAME_ASSETS.transhumanLucianOuroborosSheet, frames: TRANSHUMAN_LUCIAN_ALL_FRAMES },
 } as const satisfies Record<string, SheetSpec>;
 
 function getSheet(spec: SheetSpec): HTMLCanvasElement[] | null {
@@ -280,6 +296,14 @@ export function getPreloadedBruteFrames(): HTMLCanvasElement[] | null {
   return getSheet(SHEET_SPECS.brute);
 }
 
+export function getPreloadedTranshumanFrames(arch: TranshumanArchetype): HTMLCanvasElement[] | null {
+  return getSheet(SHEET_SPECS[arch]);
+}
+
+export function getPreloadedOuroborosSnake(): HTMLCanvasElement | null {
+  return getCachedSpriteCutout(GAME_ASSETS.ouroborosSnake);
+}
+
 export function getPreloadedEnemyPortrait(arch: EnemyArchetype): PreloadedEnemyCutout | null {
   const portraitUrl = GAME_ASSETS.enemyPortraits[arch];
   if (!portraitUrl) return getPreloadedEnemyCutout(arch);
@@ -305,6 +329,9 @@ export function getPreloadedEnemyCutout(arch: EnemyArchetype): PreloadedEnemyCut
   if (arch === 'mutdog') return getFirstFrameCutout(getPreloadedMutdogFrames(), bounds);
   if (arch === 'feral_nurse') return getFirstFrameCutout(getPreloadedFeralNurseFrames(), bounds);
   if (arch === 'brute') return getFirstFrameCutout(getPreloadedBruteFrames(), bounds);
+  if (isTranshumanArchetype(arch)) {
+    return getFirstFrameCutout(getPreloadedTranshumanFrames(arch), bounds);
+  }
   if (arch === 'boss') {
     return (
       getFirstFrameCutout(getPreloadedMatriarchFrames(), bounds) ??
@@ -377,6 +404,9 @@ export function areCriticalCombatAssetsReady(
       if (!getPreloadedBruteFrames()) return false;
     } else if (arch === 'boss') {
       if (!getPreloadedMatriarchFrames()) return false;
+    } else if (isTranshumanArchetype(arch)) {
+      if (!getPreloadedTranshumanFrames(arch)) return false;
+      if (arch === 'lucian_boss' && !getPreloadedOuroborosSnake()) return false;
     } else if (!getPreloadedEnemyCutout(arch)) {
       return false;
     }
@@ -418,6 +448,16 @@ function loadEnemyAssets(arch: EnemyArchetype): Promise<unknown> {
   }
   if (arch === 'brute') return Promise.all([loadSheet(SHEET_SPECS.brute), loadEnemyPortrait('brute')]);
   if (arch === 'boss') return Promise.all([loadMatriarchFrames(), loadEnemyPortrait('boss')]);
+  if (isTranshumanArchetype(arch)) {
+    const tasks: Promise<unknown>[] = [
+      loadSheet(SHEET_SPECS[arch]),
+      loadEnemyPortrait(arch),
+    ];
+    if (arch === 'lucian_boss') {
+      tasks.push(loadSpriteCutout(GAME_ASSETS.ouroborosSnake));
+    }
+    return Promise.all(tasks);
+  }
   return loadSpriteCutout(GAME_ASSETS.bossPortrait);
 }
 

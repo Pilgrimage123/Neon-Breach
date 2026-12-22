@@ -312,6 +312,25 @@ export function renderCombatStage(
         (feralNurseLabActive && !sim.feralNurseJuiceSamples?.has('feral_nurse_lab_specimen')))) ||
     (sim.matriarchFrames &&
       enemies.some((e) => e.archetype === 'boss' && e.hp > 0 && !sim.matriarchSamples?.has(e.id))) ||
+    (sim.crawlerFrames.size > 0 &&
+      enemies.some(
+        (e) =>
+          (e.archetype === 'larva' || e.archetype === 'skitter' || e.archetype === 'stinger') &&
+          e.hp > 0 &&
+          !sim.crawlerJuiceSamples?.has(e.id),
+      )) ||
+    (sim.transhumanFrames.size > 0 &&
+      enemies.some(
+        (e) =>
+          (e.archetype === 'wirehead' ||
+            e.archetype === 'headspace' ||
+            e.archetype === 'venus_99' ||
+            e.archetype === 'cranium_bot' ||
+            e.archetype === 'chad_frame' ||
+            e.archetype === 'lucian_boss') &&
+          e.hp > 0 &&
+          !sim.transhumanJuiceSamples?.has(e.id),
+      )) ||
     sim.lastFrameDt === 0;
   if (needsLazySample) {
     stepEnemyAnimationSamples(sim, 0, {
@@ -322,6 +341,7 @@ export function renderCombatStage(
       projectedShield,
       elapsed,
       tacticalViewActive,
+      reducedMotion,
       spitterJuiceConfig,
       spitterLabActive,
       bruteJuiceConfig,
@@ -520,6 +540,7 @@ export function renderCombatStage(
     h,
     elapsed,
     tacticalViewActive,
+    reducedMotion,
     reflDimmerAlpha,
     getActorJuice,
   });
@@ -595,6 +616,7 @@ export function renderCombatStage(
     h,
     elapsed,
     tacticalViewActive,
+    reducedMotion,
     dimmerAlpha,
     worldUiAlpha,
     activePreview,

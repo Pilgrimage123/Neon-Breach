@@ -474,18 +474,18 @@ export function stepMatriarchJuice(
       // Explosive forward scythe lunge toward hero (-X = left)
       const k = (p - 0.24) / 0.32;
       const surge = Math.sin(k * Math.PI * 0.5);
-      targetPosX = (36 - 196 * surge) * rageAmp;
-      hopYPx = -42 * Math.sin(k * Math.PI) * rageAmp;
-      rotationRad = 0.085 - 0.2 * surge;
+      targetPosX = (36 - 216 * surge) * rageAmp;
+      hopYPx = -60 * Math.sin(k * Math.PI) * rageAmp;
+      rotationRad = 0.085 - 0.24 * surge;
       clawSlashProgress = k * 0.54;
-      deform.pelvis.dx = -10 * surge;
-      deform.pelvis.dy = -5 * surge;
-      deform.waist.dx = -26 * surge;
-      deform.waist.dy = -10 * surge;
-      deform.waist.scaleX = 1.05 - 0.08 * surge;
-      deform.head.dx = -40 * surge;
-      deform.head.dy = -8 * surge;
-      deform.head.rotRad = -0.15 * surge;
+      deform.pelvis.dx = -13 * surge;
+      deform.pelvis.dy = -7 * surge;
+      deform.waist.dx = -33 * surge;
+      deform.waist.dy = -13 * surge;
+      deform.waist.scaleX = 1.07 - 0.11 * surge;
+      deform.head.dx = -48 * surge;
+      deform.head.dy = -11 * surge;
+      deform.head.rotRad = -0.20 * surge;
       if (k > 0.72 && k < 0.86) {
         slashImpactTriggered = true;
         slimeBurstTriggered = true;
@@ -560,19 +560,19 @@ export function stepMatriarchJuice(
     // - Phase 1: regal, heavy towering breath + pulsing egg sacs + predatory head scan
     // - Phase 2: hunched, faster ragged rage breathing + feral twitching
     mode = 'idle';
-    const amp = isBackExploded ? 1.28 : 1.0;
-    const breathLift = -breath * (isBackExploded ? 9.2 : 7.5);
-    const prowlShift = stalkWave * (isBackExploded ? 7.2 : 5.4);
+    const amp = isBackExploded ? 1.38 : 1.15;
+    const breathLift = -breath * (isBackExploded ? 11.8 : 9.8);
+    const prowlShift = stalkWave * (isBackExploded ? 9.5 : 7.2);
 
-    deform.pelvis.dx = prowlShift * 0.35;
-    deform.pelvis.dy = breathLift * 0.28;
-    deform.waist.dx = prowlShift * 0.85 - breath * 2.8 * amp;
-    deform.waist.dy = breathLift * 0.78;
-    deform.waist.rotRad = -stalkWave * 0.024 + breath * 0.018 * amp;
-    deform.waist.scaleX = 1 + breath * (isBackExploded ? 0.042 : 0.032);
-    deform.head.dx = prowlShift * 1.45 - breath * 4.8 * amp + headSnarl * 6.2;
-    deform.head.dy = breathLift * 1.22 + Math.abs(stalkWave) * 2.6;
-    deform.head.rotRad = -stalkWave * 0.038 + breath * 0.028 * amp + headSnarl * 0.052;
+    deform.pelvis.dx = prowlShift * 0.4;
+    deform.pelvis.dy = breathLift * 0.32;
+    deform.waist.dx = prowlShift * 0.95 - breath * 3.6 * amp;
+    deform.waist.dy = breathLift * 0.85;
+    deform.waist.rotRad = -stalkWave * 0.032 + breath * 0.024 * amp;
+    deform.waist.scaleX = 1 + breath * (isBackExploded ? 0.056 : 0.044);
+    deform.head.dx = prowlShift * 1.65 - breath * 6.2 * amp + headSnarl * 8.2;
+    deform.head.dy = breathLift * 1.35 + Math.abs(stalkWave) * 3.4;
+    deform.head.rotRad = -stalkWave * 0.05 + breath * 0.038 * amp + headSnarl * 0.07;
 
     if (cue.staggeredStatus) {
       const dizzy = Math.sin(elapsed * 5.8 + idx);

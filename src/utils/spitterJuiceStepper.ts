@@ -206,15 +206,15 @@ export function stepSpitterJuice(
     } else {
       ctx.frameIndex = state.flipActive ? 2 : 0;
     }
-    const breath = Math.sin(ctx.swayPhase);
-    ctx.deform.pelvis.dx = breath * 0.45;
-    ctx.deform.waist.dx = breath * 1.05;
-    ctx.deform.waist.dy = -breath * 1.15;
-    ctx.deform.waist.scaleX = 1 + breath * 0.018;
-    ctx.deform.head.dx = breath * 1.65;
-    ctx.deform.head.dy = -breath * 1.75;
-    ctx.deform.head.rotRad = breath * 0.012;
-    ctx.swayAmpPx = 0.45;
+    const breath = Math.sin(ctx.swayPhase * 1.35);
+    ctx.deform.pelvis.dx = breath * 1.1;
+    ctx.deform.waist.dx = breath * 2.5;
+    ctx.deform.waist.dy = -breath * 2.6;
+    ctx.deform.waist.scaleX = 1 + breath * 0.04;
+    ctx.deform.head.dx = breath * 3.9;
+    ctx.deform.head.dy = -breath * 3.8;
+    ctx.deform.head.rotRad = breath * 0.03;
+    ctx.swayAmpPx = 1.25;
   }
 
   if (combatSync?.staggeredStatus && !isDead) {

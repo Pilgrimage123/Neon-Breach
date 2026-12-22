@@ -73,6 +73,24 @@ import {
   stepMatriarchJuice,
 } from '../../utils/matriarchJuiceController';
 import {
+  type CrawlerJuiceSample,
+  createCrawlerJuiceState,
+  stepCrawlerJuice,
+} from '../../utils/crawlerJuiceController';
+import {
+  CRAWLER_CANONICAL_HEIGHT,
+  isCrawlerArchetype,
+} from '../../utils/crawlerSpriteSheet';
+import {
+  type TranshumanJuiceSample,
+  createTranshumanJuiceState,
+  stepTranshumanJuice,
+} from '../../utils/transhumanJuiceController';
+import {
+  TRANSHUMAN_CANONICAL_HEIGHT,
+  isTranshumanArchetype,
+} from '../../utils/transhumanSpriteSheet';
+import {
   computeBaseEnemySize,
   getMutantArchScale,
 } from '../../utils/mutantAnimationRegistry';
@@ -154,6 +172,7 @@ export interface StepEnemyAnimationOptions {
   projectedShield?: number;
   elapsed: number;
   tacticalViewActive?: boolean;
+  reducedMotion?: boolean;
   spitterJuiceConfig?: SpitterJuiceConfig;
   spitterLabActive?: boolean;
   bruteJuiceConfig?: BruteJuiceConfig;
@@ -179,6 +198,7 @@ export function stepEnemyAnimationSamples(
     projectedShield = hero.shield,
     elapsed,
     tacticalViewActive = false,
+    reducedMotion = false,
     spitterJuiceConfig = DEFAULT_SPITTER_JUICE_CONFIG,
     spitterLabActive = false,
     bruteJuiceConfig = DEFAULT_BRUTE_JUICE_CONFIG,
@@ -224,6 +244,12 @@ export function stepEnemyAnimationSamples(
   if (!sim.matriarchJuiceSamples) {
     sim.matriarchJuiceSamples = new Map<string, MatriarchJuiceSample>();
   }
+  if (!sim.crawlerJuiceSamples) {
+    sim.crawlerJuiceSamples = new Map<string, CrawlerJuiceSample>();
+  }
+  if (!sim.transhumanJuiceSamples) {
+    sim.transhumanJuiceSamples = new Map<string, TranshumanJuiceSample>();
+  }
 
   sim.stalkerSamples.clear();
   sim.stalkerJuiceSamples.clear();
@@ -237,6 +263,8 @@ export function stepEnemyAnimationSamples(
   sim.feralNurseJuiceSamples.clear();
   sim.matriarchSamples.clear();
   sim.matriarchJuiceSamples.clear();
+  sim.crawlerJuiceSamples.clear();
+  sim.transhumanJuiceSamples.clear();
 
   if (sim.stalkerFrames) {
     for (let idx = 0; idx < enemies.length; idx++) {
@@ -423,7 +451,11 @@ export function stepEnemyAnimationSamples(
         if (spitterCutIn.isMeleeClash) {
           juiceSample.offsetX = 0;
         }
-        if (spitterCutIn.poseOverride !== 'none') {
+        const spitterAttackPlaying = (ea?.attackAnimTimer ?? 0) > 0;
+        if (
+          spitterCutIn.poseOverride !== 'none' &&
+          !(spitterCutIn.poseOverride === 'attack_pose' && spitterAttackPlaying)
+        ) {
           const overrideIdx =
             spitterCutIn.poseOverride === 'attack_pose'
               ? spitterCutIn.isMeleeClash
@@ -594,7 +626,11 @@ export function stepEnemyAnimationSamples(
         if (bruteCutIn.isMeleeClash) {
           juiceSample.offsetX = 0;
         }
-        if (bruteCutIn.poseOverride !== 'none') {
+        const bruteAttackPlaying = (ea?.attackAnimTimer ?? 0) > 0;
+        if (
+          bruteCutIn.poseOverride !== 'none' &&
+          !(bruteCutIn.poseOverride === 'attack_pose' && bruteAttackPlaying)
+        ) {
           const overrideIdx =
             bruteCutIn.poseOverride === 'attack_pose'
               ? ea?.bruteAttackKind === 'heavy' || heavyPrimed
@@ -844,21 +880,32 @@ export function stepEnemyAnimationSamples(
       };
 
       const mutdogCutIn = getActorJuice(enemy.id);
-      if (mutdogCutIn.active && mutdogCutIn.poseOverride && !isDead && !ea?.dead) {
-        const overrideIdx =
-          mutdogCutIn.poseOverride === 'attack_pose'
-            ? ea?.mutdogAttackKind === 'maul'
-              ? 10
-              : 11
-            : mutdogCutIn.poseOverride === 'recoil_pose'
-              ? 12
-              : mutdogCutIn.poseOverride === 'brace_pose'
-                ? 6
-                : null;
-        if (overrideIdx !== null) {
-          sample.frameIndex = overrideIdx;
-          sample.frame = MUTDOG_SHEET_FRAMES[overrideIdx] ?? sample.frame;
-          sample.frameBlendAlpha = 1;
+      if (mutdogCutIn.active && !mutdogLabActive && !isDead && !ea?.dead) {
+        juiceSample.facingScale = -1;
+        if (mutdogCutIn.isMeleeClash) {
+          juiceSample.offsetX = 0;
+        }
+        const mutdogAttackPlaying = (ea?.attackAnimTimer ?? 0) > 0;
+        if (
+          mutdogCutIn.poseOverride &&
+          mutdogCutIn.poseOverride !== 'none' &&
+          !(mutdogCutIn.poseOverride === 'attack_pose' && mutdogAttackPlaying)
+        ) {
+          const overrideIdx =
+            mutdogCutIn.poseOverride === 'attack_pose'
+              ? ea?.mutdogAttackKind === 'maul'
+                ? 10
+                : 11
+              : mutdogCutIn.poseOverride === 'recoil_pose'
+                ? 12
+                : mutdogCutIn.poseOverride === 'brace_pose'
+                  ? 6
+                  : null;
+          if (overrideIdx !== null) {
+            sample.frameIndex = overrideIdx;
+            sample.frame = MUTDOG_SHEET_FRAMES[overrideIdx] ?? sample.frame;
+            sample.frameBlendAlpha = 1;
+          }
         }
       }
 
@@ -1107,7 +1154,12 @@ export function stepEnemyAnimationSamples(
           juiceSample.xShiftPx = 0;
           sample.xShiftPx = 0;
         }
-        if (feralNurseCutIn.poseOverride && feralNurseCutIn.poseOverride !== 'none') {
+        const feralAttackPlaying = (ea?.attackAnimTimer ?? 0) > 0;
+        if (
+          feralNurseCutIn.poseOverride &&
+          feralNurseCutIn.poseOverride !== 'none' &&
+          !(feralNurseCutIn.poseOverride === 'attack_pose' && feralAttackPlaying)
+        ) {
           const overrideIdx =
             feralNurseCutIn.poseOverride === 'attack_pose'
               ? 23
@@ -1404,6 +1456,185 @@ export function stepEnemyAnimationSamples(
             if (juiceSample.slashImpactTriggered) {
               sim.trauma = Math.min(1, sim.trauma + 0.26);
             }
+          }
+        }
+      }
+    }
+  }
+
+  // Tier A Crawler Juice Controller (larva, skitter, stinger)
+  if (sim.crawlerFrames.size > 0) {
+    for (let idx = 0; idx < enemies.length; idx++) {
+      const enemy = enemies[idx];
+      if (!isCrawlerArchetype(enemy.archetype)) continue;
+      const ea = sim.enemyAnims.get(enemy.id);
+      const isDead = enemy.hp <= 0;
+      if (isDead && (!ea || !ea.dead || ea.koProgress >= 1)) continue;
+      const activeIntent = enemy.intentCycle[enemy.currentIntentIndex];
+      const primed =
+        !isDead &&
+        !enemy.staggered &&
+        (activeIntent?.kind === 'attack' ||
+          activeIntent?.kind === 'heavy' ||
+          activeIntent?.kind === 'acid' ||
+          activeIntent?.kind === 'charge');
+      const crawlerCutIn = getActorJuice(enemy.id);
+
+      let juiceState = sim.crawlerJuiceStates.get(enemy.id);
+      if (!juiceState) {
+        juiceState = createCrawlerJuiceState();
+        sim.crawlerJuiceStates.set(enemy.id, juiceState);
+      }
+
+      const juiceSample = stepCrawlerJuice(
+        juiceState,
+        tacticalViewActive ? 0 : dtStep,
+        tacticalViewActive ? 0 : elapsed,
+        {
+          variant: enemy.archetype,
+          dead: isDead || Boolean(ea?.dead),
+          koProgress: ea?.koProgress ?? (isDead ? 1 : 0),
+          attackAnimTimer: ea?.attackAnimTimer ?? 0,
+          attackAnimDuration: ea?.attackAnimDuration ?? 0.56,
+          staggerTimer: ea?.staggerTimer ?? 0,
+          staggerDuration: ea?.staggerDuration ?? 0.42,
+          bristleTimer: ea?.bristleTimer ?? 0,
+          bristleDuration: ea?.bristleDuration ?? 0.5,
+          primed,
+          staggered: Boolean(enemy.staggered),
+          poseOverride: crawlerCutIn.active ? crawlerCutIn.poseOverride : 'none',
+          reducedMotion: tacticalViewActive || reducedMotion,
+          instanceIndex: idx,
+        },
+      );
+
+      if (!ea?.dead && crawlerCutIn.active && crawlerCutIn.isMeleeClash) {
+        juiceSample.offsetX = 0;
+      }
+
+      sim.crawlerJuiceSamples.set(enemy.id, juiceSample);
+
+      if (emitSideEffects && dtStep > 0 && !ea?.dead && !tacticalViewActive && !reducedMotion) {
+        if (juiceSample.pounceImpactTriggered) {
+          const size = baseEnemySize * getMutantArchScale(enemy.archetype);
+          const drawScale = size / CRAWLER_CANONICAL_HEIGHT;
+          const ex = enemyBaseX + (slotCenters[idx] ?? idx) * enemyStepX;
+          const spriteX =
+            ex +
+            (crawlerCutIn.active ? crawlerCutIn.clashSlideX + crawlerCutIn.knockbackX : 0) +
+            (crawlerCutIn.isMeleeClash ? 0 : juiceSample.offsetX * drawScale);
+          const enemyGroundY = groundY - (idx % 2 === 1 ? 6 : 0);
+          const burstColor =
+            enemy.archetype === 'stinger'
+              ? '#FB923C'
+              : enemy.archetype === 'skitter'
+                ? '#38BDF8'
+                : '#A3E635';
+          sim.trauma = Math.min(1, sim.trauma + 0.22);
+          spawnBurst(sim, spriteX - 18, enemyGroundY - 6, 10, burstColor, -0.5, 0.9, 125, 0.34, 0.22, 2.2, 2.8);
+          spawnMutdogLeapDust(sim, spriteX - 10, enemyGroundY, 7, 0.78);
+        }
+      }
+    }
+  }
+
+  // Tier A Transhuman Juice Controller (wirehead, headspace, venus_99, cranium_bot, chad_frame, lucian_boss)
+  if (sim.transhumanFrames.size > 0) {
+    for (let idx = 0; idx < enemies.length; idx++) {
+      const enemy = enemies[idx];
+      if (!isTranshumanArchetype(enemy.archetype)) continue;
+      const ea = sim.enemyAnims.get(enemy.id);
+      const isDead = enemy.hp <= 0;
+      if (isDead && (!ea || !ea.dead || ea.koProgress >= 1)) continue;
+      const activeIntent = enemy.intentCycle[enemy.currentIntentIndex];
+      const thCutIn = getActorJuice(enemy.id);
+
+      let juiceState = sim.transhumanJuiceStates.get(enemy.id);
+      if (!juiceState) {
+        juiceState = createTranshumanJuiceState();
+        sim.transhumanJuiceStates.set(enemy.id, juiceState);
+      }
+
+      const juiceSample = stepTranshumanJuice(
+        juiceState,
+        tacticalViewActive ? 0 : dtStep,
+        tacticalViewActive ? 0 : elapsed,
+        {
+          archetype: enemy.archetype,
+          hp: enemy.hp,
+          armor: enemy.armor,
+          dead: isDead || Boolean(ea?.dead),
+          koProgress: ea?.koProgress ?? (isDead ? 1 : 0),
+          attackAnimTimer: ea?.attackAnimTimer ?? 0,
+          attackAnimDuration: ea?.attackAnimDuration ?? 0.56,
+          staggerTimer: ea?.staggerTimer ?? 0,
+          staggerDuration: ea?.staggerDuration ?? 0.42,
+          bristleTimer: ea?.bristleTimer ?? 0,
+          bristleDuration: ea?.bristleDuration ?? 0.52,
+          staggered: Boolean(enemy.staggered),
+          venusForm: enemy.venusForm,
+          bossPhase: enemy.bossPhase,
+          isProne: enemy.isProne,
+          enrageAtkBonus: enemy.enrageAtkBonus,
+          activeIntentKind: activeIntent?.kind,
+          poseOverride: thCutIn.active ? thCutIn.poseOverride : 'none',
+          reducedMotion: tacticalViewActive || reducedMotion,
+          instanceIndex: idx,
+        },
+      );
+
+      if (!ea?.dead && thCutIn.active) {
+        juiceSample.facingScale = 1;
+        if (thCutIn.isMeleeClash) {
+          juiceSample.offsetX = 0;
+        }
+      }
+
+      sim.transhumanJuiceSamples.set(enemy.id, juiceSample);
+
+      if (emitSideEffects && dtStep > 0 && !ea?.dead && !tacticalViewActive && !reducedMotion) {
+        if (
+          juiceSample.impactTriggered ||
+          juiceSample.seismicImpactTriggered ||
+          juiceSample.phaseTransformTriggered
+        ) {
+          const size = baseEnemySize * getMutantArchScale(enemy.archetype);
+          const drawScale = (size / TRANSHUMAN_CANONICAL_HEIGHT) * juiceSample.scaleBoost;
+          const ex = enemyBaseX + (slotCenters[idx] ?? idx) * enemyStepX;
+          const spriteX =
+            ex +
+            (thCutIn.active ? thCutIn.clashSlideX + thCutIn.knockbackX : 0) +
+            (thCutIn.isMeleeClash ? 0 : juiceSample.offsetX * drawScale);
+          const enemyGroundY = groundY - (idx % 2 === 1 ? 6 : 0);
+
+          if (juiceSample.phaseTransformTriggered) {
+            sim.trauma = Math.min(1, sim.trauma + 0.56);
+            sim.hitstop = Math.max(sim.hitstop, 0.075);
+            const burstColor = enemy.archetype === 'lucian_boss' ? '#10B981' : '#EC4899';
+            spawnBurst(sim, spriteX, enemyGroundY - size * 0.48, 22, burstColor, 0, 1.35, 200, 0.52, 0.34, 3.0, 4.2);
+            spawnBurst(sim, spriteX, enemyGroundY - size * 0.44, 14, '#FDE047', 0, 1.2, 175, 0.44, 0.28, 2.6, 3.6);
+          }
+
+          if (juiceSample.seismicImpactTriggered) {
+            sim.trauma = Math.min(1, sim.trauma + 0.42);
+            addGroundFissure(sim, spriteX - 24, enemyGroundY + 1, 1.05, 1.0);
+            spawnBurst(sim, spriteX - 22, enemyGroundY - 12, 16, '#F59E0B', -0.45, 1.15, 180, 0.44, 0.28, 2.8, 3.8);
+            spawnBruteKineticShards(sim, spriteX - 20, enemyGroundY - 10, enemyGroundY + 2, 12, 'seismic', -1);
+          } else if (juiceSample.impactTriggered) {
+            const fxColor =
+              enemy.archetype === 'wirehead'
+                ? '#38BDF8'
+                : enemy.archetype === 'headspace'
+                  ? '#F43F5E'
+                  : enemy.archetype === 'venus_99'
+                    ? '#F472B6'
+                    : enemy.archetype === 'cranium_bot'
+                      ? '#A855F7'
+                      : enemy.archetype === 'chad_frame'
+                        ? '#FACC15'
+                        : '#34D399';
+            sim.trauma = Math.min(1, sim.trauma + 0.24);
+            spawnBurst(sim, spriteX - 26, enemyGroundY - size * 0.42, 12, fxColor, -0.5, 1.0, 145, 0.36, 0.24, 2.4, 3.2);
           }
         }
       }

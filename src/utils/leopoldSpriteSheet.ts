@@ -44,17 +44,16 @@ export const LEOPOLD_UNIFORM_ROW_SCALE = 0.523;
  * oversized grimacing face, tangerine silk cravat, and chrome plastron.
  */
 export const LEOPOLD_PORTRAIT_BUST_CROP = {
-  x: 82,
-  y: 58,
-  w: 128,
-  h: 152,
+  x: 88,
+  y: 52,
+  w: 124,
+  h: 148,
 } as const;
 
 /**
  * All four `4×2` tall-portrait sheets (`leopold_sheet_a..d.png`, `1200×896`, `300×448` cells)
- * are authored on a pitch-black `#000000` background with Blazing Tangerine-Orange (left) and
- * Electric Cobalt-Blue (right) dual rim lighting so `cleanDarkBackgroundData` preserves
- * Leopold's white gloves, chrome plastron, and light-saber blade cleanly.
+ * have crisp transparent alpha with dark outlines lifted above black so `cleanDarkBackgroundData`
+ * preserves Leopold's white gloves, chrome plastron, and glowing light-saber cleanly.
  */
 export const LEOPOLD_SHEET_OPTIONS: SpriteCutoutOptions = {
   removeDarkBackground: true,
@@ -89,193 +88,193 @@ function makeCell(
 
 /**
  * Sheet A (`leopold_sheet_a.png` — `combat`, `sheetIndex: 0`, F0..F7):
- * - Row 0 (F0..F3): Cocky *En Garde* idle breathing loop (Δh <= 3px, sole-locked at bottomY = 441)
- * - Row 1 (F4..F7): *En-Pointe* advance (F4), coiled spring crouch (F5), Touché lunge (F6), flick recovery (F7)
+ * - Row 0 (F0..F3): Cocky *En Garde* idle breathing loop (Δh <= 4px, sole-locked at bottomY = 440)
+ * - Row 1 (F4..F7): Coiled spring advance (F4), deep coil (F5), Touché thrust lunge (F6), spring recovery (F7)
  */
 export const LEOPOLD_SHEET_A_FRAMES: readonly HeroFrameDef[] = [
-  makeCell('leopold_f0', 0, 0, 'combat', 0, 145.66, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.1, dy: -295 },
+  makeCell('leopold_f0', 0, 0, 'combat', 0, 151.86, 440, {
+    saberHiltRel: { dx: -51.8, dy: -208 },
+    saberTipRel: { dx: 103.2, dy: -332 },
+    monocleRel: { dx: 7.2, dy: -306 },
   }),
-  makeCell('leopold_f1', 0, 1, 'combat', 0, 145.69, 441, {
-    saberHiltRel: { dx: 23.3, dy: -223 },
-    saberTipRel: { dx: 142.3, dy: -244 },
-    monocleRel: { dx: -4.1, dy: -294 },
+  makeCell('leopold_f1', 0, 1, 'combat', 0, 151.38, 440, {
+    saberHiltRel: { dx: -51.4, dy: -206 },
+    saberTipRel: { dx: 103.6, dy: -330 },
+    monocleRel: { dx: 7.6, dy: -304 },
   }),
-  makeCell('leopold_f2', 0, 2, 'combat', 0, 145.81, 441, {
-    saberHiltRel: { dx: 23.2, dy: -222 },
-    saberTipRel: { dx: 142.2, dy: -243 },
-    monocleRel: { dx: -4.2, dy: -293 },
+  makeCell('leopold_f2', 0, 2, 'combat', 0, 151.9, 440, {
+    saberHiltRel: { dx: -51.9, dy: -205 },
+    saberTipRel: { dx: 103.1, dy: -328 },
+    monocleRel: { dx: 7.1, dy: -302 },
   }),
-  makeCell('leopold_f3', 0, 3, 'combat', 0, 145.7, 441, {
-    saberHiltRel: { dx: 23.3, dy: -221 },
-    saberTipRel: { dx: 142.3, dy: -242 },
-    monocleRel: { dx: -4.1, dy: -292 },
+  makeCell('leopold_f3', 0, 3, 'combat', 0, 151.38, 440, {
+    saberHiltRel: { dx: -51.4, dy: -206 },
+    saberTipRel: { dx: 103.6, dy: -330 },
+    monocleRel: { dx: 7.6, dy: -304 },
   }),
-  makeCell('leopold_f4', 1, 0, 'combat', 0, 145.66, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.1, dy: -295 },
+  makeCell('leopold_f4', 1, 0, 'combat', 0, 142.9, 440, {
+    saberHiltRel: { dx: -47.9, dy: -190 },
+    saberTipRel: { dx: 115.1, dy: -275 },
+    monocleRel: { dx: 14.1, dy: -288 },
   }),
-  makeCell('leopold_f5', 1, 1, 'combat', 0, 147.18, 441, {
-    saberHiltRel: { dx: 21.8, dy: -197 },
-    saberTipRel: { dx: 140.8, dy: -218 },
-    monocleRel: { dx: -4.6, dy: -268.1 },
+  makeCell('leopold_f5', 1, 1, 'combat', 0, 143.13, 440, {
+    saberHiltRel: { dx: -48.1, dy: -178 },
+    saberTipRel: { dx: 114.9, dy: -256 },
+    monocleRel: { dx: 13.9, dy: -268 },
   }),
-  makeCell('leopold_f6', 1, 2, 'combat', 0, 147.54, 441, {
-    saberHiltRel: { dx: 38.5, dy: -223 },
-    saberTipRel: { dx: 151.5, dy: -243 },
-    monocleRel: { dx: -1.5, dy: -292.8 },
+  makeCell('leopold_f6', 1, 2, 'combat', 0, 108.65, 440, {
+    saberHiltRel: { dx: 131.3, dy: -166 },
+    saberTipRel: { dx: 183.3, dy: -166 },
+    monocleRel: { dx: 36.4, dy: -186 },
   }),
-  makeCell('leopold_f7', 1, 3, 'combat', 0, 144.65, 441, {
-    saberHiltRel: { dx: 24.3, dy: -221 },
-    saberTipRel: { dx: 143.3, dy: -242 },
-    monocleRel: { dx: -3.6, dy: -292 },
+  makeCell('leopold_f7', 1, 3, 'combat', 0, 142.98, 440, {
+    saberHiltRel: { dx: -48.0, dy: -186 },
+    saberTipRel: { dx: 115.0, dy: -270 },
+    monocleRel: { dx: 14.0, dy: -282 },
   }),
 ];
 
 /**
  * Sheet B (`leopold_sheet_b.png` — `surge`, `sheetIndex: 1`, F8..F15):
- * - Row 0 (F8..F11): *En-pointe* spring (F8), tucked somersault (F9), heel-landing coil (F10), saber-back windup (F11)
- * - Row 1 (F12..F15): Forward Flèche sprint (F12..F13), Split-Leg Flèche (F14), coat-flourish recovery (F15)
+ * - Row 0 (F8..F11): Coiled spring (F8), inverted heel-thruster vault flip (F9), landing coil (F10), lunge prep (F11)
+ * - Row 1 (F12..F15): Touché Flèche dash (F12), Riposte burst (F13), Split-Leg Flèche blitz (F14), shoulder-saber recovery (F15)
  */
 export const LEOPOLD_SHEET_B_FRAMES: readonly HeroFrameDef[] = [
-  makeCell('leopold_f8', 0, 0, 'surge', 1, 145.66, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.1, dy: -295 },
+  makeCell('leopold_f8', 0, 0, 'surge', 1, 142.9, 440, {
+    saberHiltRel: { dx: -47.9, dy: -190 },
+    saberTipRel: { dx: 115.1, dy: -275 },
+    monocleRel: { dx: 14.1, dy: -288 },
   }),
-  makeCell('leopold_f9', 0, 1, 'surge', 1, 137.62, 441, {
-    saberHiltRel: { dx: 31.0, dy: -253 },
-    saberTipRel: { dx: 150.0, dy: -279 },
-    monocleRel: { dx: 0, dy: -327.7 },
+  makeCell('leopold_f9', 0, 1, 'surge', 1, 152.57, 440, {
+    saberHiltRel: { dx: -118.6, dy: -184 },
+    saberTipRel: { dx: -28.6, dy: -342 },
+    monocleRel: { dx: 3.4, dy: -104 },
   }),
-  makeCell('leopold_f10', 0, 2, 'surge', 1, 147.31, 441, {
-    saberHiltRel: { dx: 21.7, dy: -196 },
-    saberTipRel: { dx: 140.7, dy: -217 },
-    monocleRel: { dx: -4.8, dy: -267.1 },
+  makeCell('leopold_f10', 0, 2, 'surge', 1, 143.21, 440, {
+    saberHiltRel: { dx: -48.2, dy: -176 },
+    saberTipRel: { dx: 114.8, dy: -254 },
+    monocleRel: { dx: 13.8, dy: -266 },
   }),
-  makeCell('leopold_f11', 0, 3, 'surge', 1, 145.7, 441, {
-    saberHiltRel: { dx: 23.3, dy: -221 },
-    saberTipRel: { dx: 142.3, dy: -242 },
-    monocleRel: { dx: -4.1, dy: -292 },
+  makeCell('leopold_f11', 0, 3, 'surge', 1, 110.4, 440, {
+    saberHiltRel: { dx: 126.6, dy: -166 },
+    saberTipRel: { dx: 176.6, dy: -166 },
+    monocleRel: { dx: 34.6, dy: -186 },
   }),
-  makeCell('leopold_f12', 1, 0, 'surge', 1, 147.37, 441, {
-    saberHiltRel: { dx: 38.6, dy: -225 },
-    saberTipRel: { dx: 151.6, dy: -245 },
-    monocleRel: { dx: -1.3, dy: -294.8 },
+  makeCell('leopold_f12', 1, 0, 'surge', 1, 108.65, 440, {
+    saberHiltRel: { dx: 131.3, dy: -166 },
+    saberTipRel: { dx: 183.3, dy: -166 },
+    monocleRel: { dx: 36.4, dy: -186 },
   }),
-  makeCell('leopold_f13', 1, 1, 'surge', 1, 146.34, 441, {
-    saberHiltRel: { dx: 39.7, dy: -224 },
-    saberTipRel: { dx: 152.7, dy: -244 },
-    monocleRel: { dx: -0.8, dy: -293.8 },
+  makeCell('leopold_f13', 1, 1, 'surge', 1, 142.32, 440, {
+    saberHiltRel: { dx: 89.7, dy: -190 },
+    saberTipRel: { dx: 149.7, dy: -188 },
+    monocleRel: { dx: 23.7, dy: -255 },
   }),
-  makeCell('leopold_f14', 1, 2, 'surge', 1, 149.16, 441, {
-    saberHiltRel: { dx: 36.8, dy: -197 },
-    saberTipRel: { dx: 149.8, dy: -217 },
-    monocleRel: { dx: -2.1, dy: -266.9 },
+  makeCell('leopold_f14', 1, 2, 'surge', 1, 162.82, 440, {
+    saberHiltRel: { dx: 95.2, dy: -154 },
+    saberTipRel: { dx: 129.2, dy: -154 },
+    monocleRel: { dx: 1.2, dy: -200 },
   }),
-  makeCell('leopold_f15', 1, 3, 'surge', 1, 144.65, 441, {
-    saberHiltRel: { dx: 24.3, dy: -221 },
-    saberTipRel: { dx: 143.3, dy: -242 },
-    monocleRel: { dx: -3.6, dy: -292 },
+  makeCell('leopold_f15', 1, 3, 'surge', 1, 148.88, 440, {
+    saberHiltRel: { dx: 71.1, dy: -275 },
+    saberTipRel: { dx: -86.9, dy: -322 },
+    monocleRel: { dx: 17.1, dy: -306 },
   }),
 ];
 
 /**
  * Sheet C (`leopold_sheet_c.png` — `guard`, `sheetIndex: 2`, F16..F23):
- * - Row 0 (F16..F19): Guard raise (F16), snooty vertical parry (F17), 30° lean evade (F18), Riposte counter-thrust (F19)
- * - Row 1 (F20..F23): Hat-tip bow salute (F20), vault launch (F21), corkscrew Grand Fleche (F22), En Garde landing (F23)
+ * - Row 0 (F16..F19): Guard raise (F16), snooty vertical parry (F17), Matrix-lean evade (F18), Riposte counter-thrust (F19)
+ * - Row 1 (F20..F23): Hat-tip bow salute (F20), vault launch flip (F21), corkscrew Grand Fleche (F22), En Garde landing (F23)
  */
 export const LEOPOLD_SHEET_C_FRAMES: readonly HeroFrameDef[] = [
-  makeCell('leopold_f16', 0, 0, 'guard', 2, 133.32, 441, {
-    saberHiltRel: { dx: 21.7, dy: -215 },
-    saberTipRel: { dx: 67.7, dy: -337 },
-    monocleRel: { dx: 2.5, dy: -294.8 },
+  makeCell('leopold_f16', 0, 0, 'guard', 2, 163.43, 440, {
+    saberHiltRel: { dx: 20.6, dy: -222 },
+    saberTipRel: { dx: 22.6, dy: -380 },
+    monocleRel: { dx: -5.4, dy: -306 },
   }),
-  makeCell('leopold_f17', 0, 1, 'guard', 2, 133.43, 441, {
-    saberHiltRel: { dx: 21.6, dy: -214 },
-    saberTipRel: { dx: 67.6, dy: -336 },
-    monocleRel: { dx: 2.4, dy: -293.8 },
+  makeCell('leopold_f17', 0, 1, 'guard', 2, 163.49, 440, {
+    saberHiltRel: { dx: 20.5, dy: -226 },
+    saberTipRel: { dx: 22.5, dy: -388 },
+    monocleRel: { dx: -5.5, dy: -312 },
   }),
-  makeCell('leopold_f18', 0, 2, 'guard', 2, 145.81, 441, {
-    saberHiltRel: { dx: 23.2, dy: -222 },
-    saberTipRel: { dx: 142.2, dy: -243 },
-    monocleRel: { dx: -4.2, dy: -293 },
+  makeCell('leopold_f18', 0, 2, 'guard', 2, 158.55, 440, {
+    saberHiltRel: { dx: -32.6, dy: -208 },
+    saberTipRel: { dx: 46.4, dy: -245 },
+    monocleRel: { dx: -20.6, dy: -288 },
   }),
-  makeCell('leopold_f19', 0, 3, 'guard', 2, 147.43, 441, {
-    saberHiltRel: { dx: 38.6, dy: -222 },
-    saberTipRel: { dx: 151.6, dy: -242 },
-    monocleRel: { dx: -1.4, dy: -291.8 },
+  makeCell('leopold_f19', 0, 3, 'guard', 2, 142.32, 440, {
+    saberHiltRel: { dx: 89.7, dy: -190 },
+    saberTipRel: { dx: 149.7, dy: -188 },
+    monocleRel: { dx: 23.7, dy: -255 },
   }),
-  makeCell('leopold_f20', 1, 0, 'guard', 2, 145.66, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.1, dy: -295 },
+  makeCell('leopold_f20', 1, 0, 'guard', 2, 112.47, 440, {
+    saberHiltRel: { dx: 35.5, dy: -220 },
+    saberTipRel: { dx: 72.5, dy: -240 },
+    monocleRel: { dx: 97.5, dy: -280 },
   }),
-  makeCell('leopold_f21', 1, 1, 'guard', 2, 137.62, 441, {
-    saberHiltRel: { dx: 31.0, dy: -253 },
-    saberTipRel: { dx: 150.0, dy: -279 },
-    monocleRel: { dx: 0, dy: -327.7 },
+  makeCell('leopold_f21', 1, 1, 'guard', 2, 152.57, 440, {
+    saberHiltRel: { dx: -118.6, dy: -184 },
+    saberTipRel: { dx: -28.6, dy: -342 },
+    monocleRel: { dx: 3.4, dy: -104 },
   }),
-  makeCell('leopold_f22', 1, 2, 'guard', 2, 132.84, 441, {
-    saberHiltRel: { dx: 36.0, dy: -252 },
-    saberTipRel: { dx: 146.0, dy: -307 },
-    monocleRel: { dx: 2.6, dy: -326.8 },
+  makeCell('leopold_f22', 1, 2, 'guard', 2, 119.89, 440, {
+    saberHiltRel: { dx: 64.1, dy: -216 },
+    saberTipRel: { dx: 172.1, dy: -208 },
+    monocleRel: { dx: 16.1, dy: -244 },
   }),
-  makeCell('leopold_f23', 1, 3, 'guard', 2, 145.7, 441, {
-    saberHiltRel: { dx: 23.3, dy: -221 },
-    saberTipRel: { dx: 142.3, dy: -242 },
-    monocleRel: { dx: -4.1, dy: -292 },
+  makeCell('leopold_f23', 1, 3, 'guard', 2, 151.86, 440, {
+    saberHiltRel: { dx: -51.8, dy: -208 },
+    saberTipRel: { dx: 103.2, dy: -332 },
+    monocleRel: { dx: 7.2, dy: -306 },
   }),
 ];
 
 /**
  * Sheet D (`leopold_sheet_d.png` — `emote`, `sheetIndex: 3`, F24..F31):
- * - Row 0 (F24..F27): Hit monocle/hat pop (F24), catching hat (F25), Shakespearean swoon (F26), collapsed sprawl (F27)
- * - Row 1 (F28..F31): TECH monocle/blade inspect (F28), mustache twirl (F29), deep bow (F30), skyward victory (F31)
+ * - Row 0 (F24..F27): Hit monocle/hat pop (F24), frantic hat grab (F25), Shakespearean swoon (F26), collapsed sprawl (F27)
+ * - Row 1 (F28..F31): TECH blade inspect (F28), swagger saber-shoulder rest (F29), deep hat-tip bow (F30), double-saber victory salute (F31)
  */
 export const LEOPOLD_SHEET_D_FRAMES: readonly HeroFrameDef[] = [
-  makeCell('leopold_f24', 0, 0, 'emote', 3, 145.72, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.6, dy: -307 },
+  makeCell('leopold_f24', 0, 0, 'emote', 3, 134.09, 440, {
+    saberHiltRel: { dx: -30.0, dy: -195 },
+    saberTipRel: { dx: 55.0, dy: -225 },
+    monocleRel: { dx: 41.9, dy: -288 },
   }),
-  makeCell('leopold_f25', 0, 1, 'emote', 3, 145.82, 441, {
-    saberHiltRel: { dx: 23.2, dy: -223 },
-    saberTipRel: { dx: 142.2, dy: -244 },
-    monocleRel: { dx: -4.7, dy: -306 },
+  makeCell('leopold_f25', 0, 1, 'emote', 3, 129.79, 440, {
+    saberHiltRel: { dx: -28.0, dy: -192 },
+    saberTipRel: { dx: 52.0, dy: -222 },
+    monocleRel: { dx: 24.2, dy: -288 },
   }),
-  makeCell('leopold_f26', 0, 2, 'emote', 3, 134.66, 442, {
-    saberHiltRel: { dx: 21.3, dy: -118 },
-    saberTipRel: { dx: 153.3, dy: -49 },
-    monocleRel: { dx: 8.7, dy: -124.7 },
+  makeCell('leopold_f26', 0, 2, 'emote', 3, 151.82, 441, {
+    saberHiltRel: { dx: 15.0, dy: -120 },
+    saberTipRel: { dx: 95.0, dy: -90 },
+    monocleRel: { dx: -23.8, dy: -176 },
   }),
-  makeCell('leopold_f27', 0, 3, 'emote', 3, 134.66, 442, {
-    saberHiltRel: { dx: 21.3, dy: -118 },
-    saberTipRel: { dx: 153.3, dy: -49 },
-    monocleRel: { dx: 8.7, dy: -124.7 },
+  makeCell('leopold_f27', 0, 3, 'emote', 3, 151.84, 441, {
+    saberHiltRel: { dx: 15.0, dy: -115 },
+    saberTipRel: { dx: 95.0, dy: -85 },
+    monocleRel: { dx: -23.8, dy: -168 },
   }),
-  makeCell('leopold_f28', 1, 0, 'emote', 3, 145.66, 441, {
-    saberHiltRel: { dx: 23.3, dy: -224 },
-    saberTipRel: { dx: 142.3, dy: -245 },
-    monocleRel: { dx: -4.1, dy: -295 },
+  makeCell('leopold_f28', 1, 0, 'emote', 3, 137.6, 440, {
+    saberHiltRel: { dx: -17.6, dy: -208 },
+    saberTipRel: { dx: 102.4, dy: -332 },
+    monocleRel: { dx: 18.4, dy: -304 },
   }),
-  makeCell('leopold_f29', 1, 1, 'emote', 3, 145.69, 441, {
-    saberHiltRel: { dx: 23.3, dy: -223 },
-    saberTipRel: { dx: 142.3, dy: -244 },
-    monocleRel: { dx: -4.1, dy: -294 },
+  makeCell('leopold_f29', 1, 1, 'emote', 3, 148.88, 440, {
+    saberHiltRel: { dx: 71.1, dy: -275 },
+    saberTipRel: { dx: -86.9, dy: -322 },
+    monocleRel: { dx: 17.1, dy: -306 },
   }),
-  makeCell('leopold_f30', 1, 2, 'emote', 3, 145.81, 441, {
-    saberHiltRel: { dx: 23.2, dy: -222 },
-    saberTipRel: { dx: 142.2, dy: -243 },
-    monocleRel: { dx: -4.2, dy: -293 },
+  makeCell('leopold_f30', 1, 2, 'emote', 3, 112.47, 440, {
+    saberHiltRel: { dx: 35.5, dy: -220 },
+    saberTipRel: { dx: 72.5, dy: -240 },
+    monocleRel: { dx: 97.5, dy: -280 },
   }),
-  makeCell('leopold_f31', 1, 3, 'emote', 3, 133.4, 441, {
-    saberHiltRel: { dx: 21.6, dy: -213 },
-    saberTipRel: { dx: 48.6, dy: -338 },
-    monocleRel: { dx: 2.4, dy: -291.8 },
+  makeCell('leopold_f31', 1, 3, 'emote', 3, 157.92, 440, {
+    saberHiltRel: { dx: -31.9, dy: -286 },
+    saberTipRel: { dx: -33.9, dy: -406 },
+    monocleRel: { dx: 6.1, dy: -228 },
   }),
 ];
 

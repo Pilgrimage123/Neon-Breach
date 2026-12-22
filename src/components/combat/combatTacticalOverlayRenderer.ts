@@ -141,22 +141,24 @@ export function renderEnemySelectionAndUnderfootBar(params: {
       ctx.restore();
     }
 
+    const isBossSized = enemy.archetype === 'boss' || enemy.archetype === 'lucian_boss';
+    const isBruteSized = enemy.archetype === 'brute' || enemy.archetype === 'chad_frame';
     const barW =
       w < 460
-        ? enemy.archetype === 'boss'
+        ? isBossSized
           ? 70
-          : enemy.archetype === 'brute'
+          : isBruteSized
             ? 64
             : 56
         : h < 220
-          ? enemy.archetype === 'boss'
+          ? isBossSized
             ? 82
-            : enemy.archetype === 'brute'
+            : isBruteSized
               ? 78
               : 66
-          : enemy.archetype === 'boss'
+          : isBossSized
             ? 96
-            : enemy.archetype === 'brute'
+            : isBruteSized
               ? 88
               : 76;
     const barH = rawPreviewDmg > 0 ? 7 : 5;
@@ -627,9 +629,19 @@ export function renderTacticalViewPlaquesPass(params: {
                   ? '✦'
                   : enemy.archetype === 'feral_nurse'
                     ? '✚'
-                    : enemy.archetype === 'brute'
+                    : enemy.archetype === 'brute' || enemy.archetype === 'chad_frame'
                       ? '■'
-                      : '◉';
+                      : enemy.archetype === 'wirehead'
+                        ? '⚡'
+                        : enemy.archetype === 'headspace'
+                          ? '◈'
+                          : enemy.archetype === 'venus_99'
+                            ? '✿'
+                            : enemy.archetype === 'cranium_bot'
+                              ? '⚙'
+                              : enemy.archetype === 'lucian_boss'
+                                ? '❖'
+                                : '◉';
 
     ctx.fillStyle = '#020617';
     ctx.fillRect(epx - 2, epy - 2, ePlaqueW + 4, ePlaqueH + 4);

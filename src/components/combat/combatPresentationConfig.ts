@@ -99,7 +99,7 @@ export const DEFAULT_COMBAT_PRESENTATION_CONFIG: CombatPresentationConfig = {
   shakeNormalVw: 0.011,
   shakeCritVw: 0.022,
   meleeClashSlideRatio: 0.34,
-  meleeClashGapVw: 0.125,
+  meleeClashGapVw: 0.105,
   meleeForegroundScale: 1.07,
   rangedSlotLungeRatio: 0.08,
   knockbackNormalVw: 0.045,

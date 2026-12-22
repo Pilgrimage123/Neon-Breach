@@ -734,6 +734,45 @@ export function renderForegroundWorldFxPass(params: {
       continue;
     }
 
+    if (style === 'visor_laser') {
+      const tailP = Math.max(0, p - 0.62);
+      const tx = b.startX + (b.targetX - b.startX) * tailP;
+      const ty = b.startY + (b.targetY - b.startY) * tailP;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.42;
+      ctx.strokeStyle = b.color || '#EC4899';
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.96;
+      ctx.strokeStyle = b.color === '#00F0FF' ? '#00F0FF' : '#FF2E97';
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      continue;
+    }
+
     const tailSpan = style === 'scattergun' ? 0.34 : style === 'drone_plasma' ? 0.48 : 0.42;
     const outerWidth = style === 'scattergun' ? 12 : style === 'drone_plasma' ? 11 : 13;
     const midWidth = style === 'scattergun' ? 5.4 : style === 'drone_plasma' ? 5.2 : 6.2;

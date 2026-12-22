@@ -206,8 +206,8 @@
       "output": "src/assets/sprites/baked/leopold_sheet_a.png",
       "width": 1200,
       "height": 896,
-      "sourceSha256": "4e28acde151f835ce213e6ea30f8b0774246234f94ab944ce57df394e3e3ea82",
-      "outputSha256": "146bdd7a943f7d7f56ee41828240091302c1a0afec6bcd2ba4466dc3588da030"
+      "sourceSha256": "d8cc33ef35ca8046a38789b60fc646d2d96639f66ee844d0fc8c155dad319954",
+      "outputSha256": "f385dd277104f51c79af1b455233c58b58420c0eb0deafb631ea36ebefeaa496"
     },
     {
       "id": "leopoldSheetB",
@@ -215,8 +215,8 @@
       "output": "src/assets/sprites/baked/leopold_sheet_b.png",
       "width": 1200,
       "height": 896,
-      "sourceSha256": "10dc2d03fadddbcd4b827ba3ade8aa2bd00f096822dceae63f623ebb79f957c9",
-      "outputSha256": "a28da424b5a5fe5a4bd290a0292ac02e3d8508dfaf81e9a7773f9e62de003562"
+      "sourceSha256": "b99718c0795041948440fb61680c7a1f1c108186e21d1046986ece0c806905ac",
+      "outputSha256": "b586f3ef89b5d5f7e4147e8bb77bde246e3aa95446303911c11d2d022b33905f"
     },
     {
       "id": "leopoldSheetC",
@@ -224,8 +224,8 @@
       "output": "src/assets/sprites/baked/leopold_sheet_c.png",
       "width": 1200,
       "height": 896,
-      "sourceSha256": "e91aaa3004a8964a014aae7200ad065368fe23fab043cf17776bb3c2aab9cbee",
-      "outputSha256": "cb538bda5ef56deb0b3337e4e9e936e8ed3e56d9aabeed95b0c684bb415ed70e"
+      "sourceSha256": "ba451dca04a6541c046b5cfac7c6429f8606a6894cf569136462183640bb4d6d",
+      "outputSha256": "8bd1e5ed76600727122eaac78e8ccef2ad4602d8a4a01da51dc0f238f9821e22"
     },
     {
       "id": "leopoldSheetD",
@@ -233,8 +233,8 @@
       "output": "src/assets/sprites/baked/leopold_sheet_d.png",
       "width": 1200,
       "height": 896,
-      "sourceSha256": "d3be3b200976c8596d1059a69f56857140f199f2b1cf3d1f0567eb214d045685",
-      "outputSha256": "9c3c01604e2d205c007bf7b9e27d02495ff294e858c5f06f3b5950f5eb151d14"
+      "sourceSha256": "bf2ad782bf442377f7dea7c3aad85e19b36297423216e69191f30be51248e804",
+      "outputSha256": "a17a3e13abcd1e853d9b1e739c6ece3cf7460b568d14ff01601c20cd470f200a"
     },
     {
       "id": "kiraSheetA",
@@ -343,6 +343,60 @@
       "height": 1024,
       "sourceSha256": "2587db31c92d606cda5c09388329bf4f0592769d93aa4b45fdfcecd923acf735",
       "outputSha256": "d522088a01bffddc84182ae50f908a78d29f2a6256f39f7d20b3dde94f76bac4"
+    },
+    {
+      "id": "transhumanWirehead",
+      "source": "assets-src/mutants/transhuman_wirehead_full.png",
+      "output": "src/assets/sprites/baked/transhuman_wirehead_full.png",
+      "width": 1280,
+      "height": 1152,
+      "sourceSha256": "be8e6dedea68366be8185658d55201899ff4f2cea62af6cfd3ceb40701d37152",
+      "outputSha256": "be8e6dedea68366be8185658d55201899ff4f2cea62af6cfd3ceb40701d37152"
+    },
+    {
+      "id": "transhumanHeadspace",
+      "source": "assets-src/mutants/transhuman_headspace_full.png",
+      "output": "src/assets/sprites/baked/transhuman_headspace_full.png",
+      "width": 1280,
+      "height": 1152,
+      "sourceSha256": "a98c0cadd8d0ca4b7d91134cc51569f28886d30b4c0a2ecf92f2dab3b0502b93",
+      "outputSha256": "14a3f3373421dd4613e3db852f3e6d3a0649fe56aa3556d914dbc7d6db11db65"
+    },
+    {
+      "id": "transhumanVenus",
+      "source": "assets-src/mutants/transhuman_venus_full.png",
+      "output": "src/assets/sprites/baked/transhuman_venus_full.png",
+      "width": 1280,
+      "height": 1152,
+      "sourceSha256": "40e38a6d01c4d27412fc7aa29d409a272ae0068341fa8fc4f7bfa16fe3f72ecd",
+      "outputSha256": "b9de14a1ffeeffe5d9246cea00d1390427f501c249469ff824d4904bd0b7207a"
+    },
+    {
+      "id": "transhumanCranium",
+      "source": "assets-src/mutants/transhuman_cranium_full.png",
+      "output": "src/assets/sprites/baked/transhuman_cranium_full.png",
+      "width": 1280,
+      "height": 1152,
+      "sourceSha256": "aa2198a947593d513a9335b72652ef3aef76f10d3632a3b43430ce7e47530dd2",
+      "outputSha256": "aa2198a947593d513a9335b72652ef3aef76f10d3632a3b43430ce7e47530dd2"
+    },
+    {
+      "id": "transhumanChadFrame",
+      "source": "assets-src/mutants/transhuman_chad_full.png",
+      "output": "src/assets/sprites/baked/transhuman_chad_full.png",
+      "width": 1920,
+      "height": 1408,
+      "sourceSha256": "9c37496d340b6195f3ccda18dab70aced06acdb9388d7d453001cd2a5678735d",
+      "outputSha256": "9c37496d340b6195f3ccda18dab70aced06acdb9388d7d453001cd2a5678735d"
+    },
+    {
+      "id": "transhumanLucianOuroboros",
+      "source": "assets-src/mutants/transhuman_lucian_full.png",
+      "output": "src/assets/sprites/baked/transhuman_lucian_full.png",
+      "width": 1920,
+      "height": 1408,
+      "sourceSha256": "dbbb18c73d7cf9f2e6eac6feaba77506020318dfc7c4ebb6dd7214a424ef79e5",
+      "outputSha256": "dbbb18c73d7cf9f2e6eac6feaba77506020318dfc7c4ebb6dd7214a424ef79e5"
     }
   ],
   "singles": [
@@ -426,6 +480,69 @@
       "height": 512,
       "sourceSha256": "79f0aab77a2c15509703c803d416ee36053e5d6a3e86ee747300a83020615b07",
       "outputSha256": "425273ab7ff2ac24a40f52645ea53e9c720980d74aed61e6d216b44edf0d76ce"
+    },
+    {
+      "id": "ouroborosSnake",
+      "source": "assets-src/key-art/ouroboros_snake_key_art.png",
+      "output": "src/assets/sprites/baked/ouroboros_snake.png",
+      "width": 512,
+      "height": 512,
+      "sourceSha256": "fb0e3b102e8d93296479453023457c91693ccc58a22dc1be415ce3c4a7e7e0c7",
+      "outputSha256": "78757a9b257a402ed0e3c781161c05699bc27dcc5b7aa7f13e781ffbed911f16"
+    },
+    {
+      "id": "wireheadPortrait",
+      "source": "assets-src/key-art/wirehead_key_art.png",
+      "output": "src/assets/sprites/baked/wirehead_portrait.png",
+      "width": 286,
+      "height": 512,
+      "sourceSha256": "9c33619f886ed204e6a2333f13e8cabe8d6d852ce1096fd96655b296a7e4f8e7",
+      "outputSha256": "ecc7543bb5a7a4e965afc975ff4c46a15e680742b682daddfd77a9cba17567a1"
+    },
+    {
+      "id": "headspacePortrait",
+      "source": "assets-src/key-art/headspace_key_art.png",
+      "output": "src/assets/sprites/baked/headspace_portrait.png",
+      "width": 382,
+      "height": 512,
+      "sourceSha256": "1534a4f032fdd765be263abe69d934a7b285794269eb3ee36cb77abca0e4d181",
+      "outputSha256": "53451736d4b8cd331e55116b3f9bf766597dbc6fe91a0feb939e139d8123a3ee"
+    },
+    {
+      "id": "venus99Portrait",
+      "source": "assets-src/key-art/venus_99_key_art.png",
+      "output": "src/assets/sprites/baked/venus_99_portrait.png",
+      "width": 286,
+      "height": 512,
+      "sourceSha256": "1d70954d8626444371bdec8299304a3b14d7449c74fba10b7eb1b4d9f0d60e0e",
+      "outputSha256": "a42f854767e64d7444895379e762c42fbd72347088c92493b829f4ad0720b86e"
+    },
+    {
+      "id": "craniumBotPortrait",
+      "source": "assets-src/key-art/cranium_bot_key_art.png",
+      "output": "src/assets/sprites/baked/cranium_bot_portrait.png",
+      "width": 382,
+      "height": 512,
+      "sourceSha256": "aea848984419e4bbff82522bf3bb9962dac4954a4079f10cf91fa363ccfc47c4",
+      "outputSha256": "96ece6c77fcfe7c196b069429a9ec4a011b30a071e757c3323448d2e62f0487d"
+    },
+    {
+      "id": "chadFramePortrait",
+      "source": "assets-src/key-art/chad_frame_key_art.png",
+      "output": "src/assets/sprites/baked/chad_frame_portrait.png",
+      "width": 382,
+      "height": 512,
+      "sourceSha256": "6ac812bec2c57153ef94647795a8ea87eefd134d014f16433a57e6578726243e",
+      "outputSha256": "c5afdee4692294bc671341f662dac0c760c6a21a64c55dca7fdeff39aaa3bdca"
+    },
+    {
+      "id": "lucianBossPortrait",
+      "source": "assets-src/key-art/lucian_boss_key_art.png",
+      "output": "src/assets/sprites/baked/lucian_boss_portrait.png",
+      "width": 286,
+      "height": 512,
+      "sourceSha256": "3316d2595255499bc9764cd6b9a3ec5a42f94a19a55b0fae4ed7b07db77b6c7b",
+      "outputSha256": "72f441aa0256a1363047d8d11083bf668f83efbce96436f25e38214c61992359"
     }
   ],
   "bounds": {
@@ -492,6 +609,48 @@
         "leftRatio": 0.003418803418803419,
         "rightRatio": 0.9982905982905983,
         "centerXRatio": 0.5
+      },
+      "wirehead": {
+        "topRatio": 0.07291666666666667,
+        "bottomRatio": 0.9635416666666666,
+        "leftRatio": 0.178125,
+        "rightRatio": 0.81875,
+        "centerXRatio": 0.496875
+      },
+      "headspace": {
+        "topRatio": 0.109375,
+        "bottomRatio": 0.9322916666666666,
+        "leftRatio": 0.13125,
+        "rightRatio": 0.865625,
+        "centerXRatio": 0.496875
+      },
+      "venus_99": {
+        "topRatio": 0.0625,
+        "bottomRatio": 0.9791666666666666,
+        "leftRatio": 0.184375,
+        "rightRatio": 0.8125,
+        "centerXRatio": 0.496875
+      },
+      "cranium_bot": {
+        "topRatio": 0.11458333333333333,
+        "bottomRatio": 0.9791666666666666,
+        "leftRatio": 0.065625,
+        "rightRatio": 0.93125,
+        "centerXRatio": 0.496875
+      },
+      "chad_frame": {
+        "topRatio": 0.05113636363636364,
+        "bottomRatio": 0.9772727272727273,
+        "leftRatio": 0.09375,
+        "rightRatio": 0.903125,
+        "centerXRatio": 0.496875
+      },
+      "lucian_boss": {
+        "topRatio": 0.05113636363636364,
+        "bottomRatio": 0.9772727272727273,
+        "leftRatio": 0.209375,
+        "rightRatio": 0.790625,
+        "centerXRatio": 0.4984375
       }
     },
     "enemyPortraits": {
@@ -557,6 +716,48 @@
         "leftRatio": 0.002136752136752137,
         "rightRatio": 0.9978632478632479,
         "centerXRatio": 0.49893162393162394
+      },
+      "wirehead": {
+        "topRatio": 0.1171875,
+        "bottomRatio": 0.8828125,
+        "leftRatio": 0.08741258741258741,
+        "rightRatio": 0.9125874125874126,
+        "centerXRatio": 0.4982517482517482
+      },
+      "headspace": {
+        "topRatio": 0.087890625,
+        "bottomRatio": 0.91015625,
+        "leftRatio": 0.09162303664921466,
+        "rightRatio": 0.9083769633507853,
+        "centerXRatio": 0.4986910994764398
+      },
+      "venus_99": {
+        "topRatio": 0.09765625,
+        "bottomRatio": 0.90234375,
+        "leftRatio": 0.09090909090909091,
+        "rightRatio": 0.9125874125874126,
+        "centerXRatio": 0.5
+      },
+      "cranium_bot": {
+        "topRatio": 0.125,
+        "bottomRatio": 0.875,
+        "leftRatio": 0.08900523560209424,
+        "rightRatio": 0.9109947643979057,
+        "centerXRatio": 0.4986910994764398
+      },
+      "chad_frame": {
+        "topRatio": 0.11328125,
+        "bottomRatio": 0.888671875,
+        "leftRatio": 0.08900523560209424,
+        "rightRatio": 0.9109947643979057,
+        "centerXRatio": 0.4986910994764398
+      },
+      "lucian_boss": {
+        "topRatio": 0.099609375,
+        "bottomRatio": 0.900390625,
+        "leftRatio": 0.0944055944055944,
+        "rightRatio": 0.9090909090909091,
+        "centerXRatio": 0.5
       }
     }
   }

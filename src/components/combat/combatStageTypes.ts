@@ -45,6 +45,12 @@ import type { MatriarchFrameSample } from '../../utils/matriarchSpriteSheet';
 import type { StalkerFrameSample } from '../../utils/stalkerSpriteSheet';
 import type { StalkerJuiceSample, StalkerJuiceState } from '../../utils/stalkerJuiceController';
 import type { SpriteBounds } from '../../utils/spriteCutout';
+import type { CrawlerJuiceSample, CrawlerJuiceState } from '../../utils/crawlerJuiceController';
+import type {
+  TranshumanJuiceSample,
+  TranshumanJuiceState,
+} from '../../utils/transhumanJuiceController';
+import type { TranshumanArchetype } from '../../utils/transhumanSpriteSheet';
 import type { CombatActionSequencer, SequencerFrameState } from './CombatActionSequencer';
 import type { ProjectileVisualProfile } from './combatStagingClassifier';
 import type { BloodOwnerKind, BloodShapeKind } from './mutantBlood';
@@ -417,6 +423,12 @@ export interface CombatStageSim {
   zuriDroneFrames: HTMLCanvasElement[] | null;
   enemyCutouts: Map<EnemyArchetype, EnemyCutoutEntry>;
   crawlerFrames: Map<CrawlerVariant, HTMLCanvasElement[]>;
+  crawlerJuiceStates: Map<string, CrawlerJuiceState>;
+  crawlerJuiceSamples?: Map<string, CrawlerJuiceSample>;
+  transhumanFrames: Map<TranshumanArchetype, HTMLCanvasElement[]>;
+  transhumanJuiceStates: Map<string, TranshumanJuiceState>;
+  transhumanJuiceSamples?: Map<string, TranshumanJuiceSample>;
+  ouroborosSnakeCanvas: HTMLCanvasElement | null;
   stalkerFrames: HTMLCanvasElement[] | null;
   stalkerJuiceStates: Map<string, StalkerJuiceState>;
   stalkerSamples?: Map<string, StalkerFrameSample>;

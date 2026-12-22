@@ -78,8 +78,8 @@ export function applyBruteAttackBranch(
     ctx.mode = 'heavySmash';
     if (prevU < 0.48 && u >= 0.48) {
       const s = Math.max(0.5, config.seismicImpactStrength);
-      applyBruteSquash(state, 1 + 0.28 * s, 1 - 0.26 * s, 2.4 * s, -2.2 * s);
-      state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.12);
+      applyBruteSquash(state, 1 + 0.34 * s, 1 - 0.30 * s, 2.9 * s, -2.7 * s);
+      state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.14);
       ctx.seismicImpactTriggered = true;
     }
 
@@ -87,38 +87,38 @@ export function applyBruteAttackBranch(
       // Beat 1: High-tension backward & downward coil
       const a = 0.5 - 0.5 * Math.cos((u / 0.24) * Math.PI);
       ctx.frameIndex = 8;
-      ctx.targetPosX = a * 20;
-      ctx.hopYPx += a * 3;
-      ctx.rotationRad = a * 0.062;
-      ctx.deform.pelvis.dx = -a * 3.5;
-      ctx.deform.pelvis.dy = a * 1.8;
-      ctx.deform.pelvis.scaleX = 1 + a * 0.07;
-      ctx.deform.waist.dx = -a * 7.5;
-      ctx.deform.waist.dy = a * 3.8;
-      ctx.deform.waist.scaleX = 1 + a * 0.05;
-      ctx.deform.head.dx = -a * 12.0;
-      ctx.deform.head.dy = a * 2.5;
-      ctx.deform.head.rotRad = -a * 0.082;
-      ctx.shellGlowIntensity = 0.62 + a * 0.32;
-      ctx.vialGlowIntensity = 0.66;
+      ctx.targetPosX = a * 28;
+      ctx.hopYPx += a * 4;
+      ctx.rotationRad = a * 0.088;
+      ctx.deform.pelvis.dx = -a * 5.0;
+      ctx.deform.pelvis.dy = a * 2.8;
+      ctx.deform.pelvis.scaleX = 1 + a * 0.10;
+      ctx.deform.waist.dx = -a * 11.0;
+      ctx.deform.waist.dy = a * 5.8;
+      ctx.deform.waist.scaleX = 1 + a * 0.08;
+      ctx.deform.head.dx = -a * 17.5;
+      ctx.deform.head.dy = a * 4.0;
+      ctx.deform.head.rotRad = -a * 0.115;
+      ctx.shellGlowIntensity = 0.66 + a * 0.32;
+      ctx.vialGlowIntensity = 0.70;
     } else if (u < 0.48) {
       // Beat 2: Explosive leap with quartic apex hang-time curve
       const s = (u - 0.24) / 0.24;
       const thrust = Math.sin(s * (Math.PI * 0.5));
       const hangArc = 1 - Math.pow(2 * s - 1, 4);
       ctx.frameIndex = 9;
-      ctx.targetPosX = 20 * (1 - thrust) - thrust * 76;
-      ctx.hopYPx -= hangArc * 34;
-      ctx.rotationRad = (0.04 * (1 - s) - 0.055 * s) * thrust;
-      ctx.deform.pelvis.dx = 3.8 * thrust;
-      ctx.deform.waist.dx = 8.2 * thrust;
-      ctx.deform.waist.dy = -5.5 * hangArc;
-      ctx.deform.waist.scaleX = 0.93;
-      ctx.deform.head.dx = 13.5 * thrust;
-      ctx.deform.head.dy = -11.0 * hangArc;
-      ctx.deform.head.rotRad = 0.072 * thrust;
-      ctx.shellGlowIntensity = 0.96;
-      ctx.vialGlowIntensity = 0.76;
+      ctx.targetPosX = 28 * (1 - thrust) - thrust * 104;
+      ctx.hopYPx -= hangArc * 52;
+      ctx.rotationRad = (0.06 * (1 - s) - 0.085 * s) * thrust;
+      ctx.deform.pelvis.dx = 5.5 * thrust;
+      ctx.deform.waist.dx = 12.5 * thrust;
+      ctx.deform.waist.dy = -8.5 * hangArc;
+      ctx.deform.waist.scaleX = 0.90;
+      ctx.deform.head.dx = 20.5 * thrust;
+      ctx.deform.head.dy = -16.0 * hangArc;
+      ctx.deform.head.rotRad = 0.11 * thrust;
+      ctx.shellGlowIntensity = 0.98;
+      ctx.vialGlowIntensity = 0.80;
     } else if (u < 0.80) {
       // Beat 3: Ground-locked impact crunch hold & expanding seismic shockwave
       const f = (u - 0.48) / 0.32;
@@ -158,32 +158,32 @@ export function applyBruteAttackBranch(
 
   ctx.mode = 'clawMaw';
   if (prevU < 0.26 && u >= 0.26) {
-    applyBruteSquash(state, 1.20, 0.83, 1.6, -1.3);
+    applyBruteSquash(state, 1.26, 0.78, 2.1, -1.8);
   }
   if (u < 0.26) {
     const a = 0.5 - 0.5 * Math.cos((u / 0.26) * Math.PI);
     ctx.frameIndex = 8;
-    ctx.targetPosX = a * 18;
-    ctx.hopYPx -= a * 4;
-    ctx.rotationRad = a * 0.048;
-    ctx.deform.waist.dx = -a * 6.0;
-    ctx.deform.head.dx = -a * 10.0;
-    ctx.vialGlowIntensity = 0.62;
-    ctx.shellGlowIntensity = 0.48;
+    ctx.targetPosX = a * 24;
+    ctx.hopYPx -= a * 6;
+    ctx.rotationRad = a * 0.068;
+    ctx.deform.waist.dx = -a * 9.0;
+    ctx.deform.head.dx = -a * 15.0;
+    ctx.vialGlowIntensity = 0.66;
+    ctx.shellGlowIntensity = 0.52;
   } else if (u < 0.74) {
     const s = (u - 0.26) / 0.48;
     const thrust = Math.sin(s * (Math.PI * 0.5));
     ctx.frameIndex = 11;
-    ctx.targetPosX = 18 * (1 - thrust) - thrust * 72;
-    ctx.hopYPx -= Math.sin(s * Math.PI) * 7;
-    ctx.rotationRad = -0.08 * thrust;
-    ctx.deform.pelvis.dx = 4.5 * thrust;
-    ctx.deform.waist.dx = 10.0 * thrust;
-    ctx.deform.head.dx = 16.0 * thrust;
-    ctx.deform.head.rotRad = 0.075 * thrust;
+    ctx.targetPosX = 24 * (1 - thrust) - thrust * 98;
+    ctx.hopYPx -= Math.sin(s * Math.PI) * 16;
+    ctx.rotationRad = -0.115 * thrust;
+    ctx.deform.pelvis.dx = 6.5 * thrust;
+    ctx.deform.waist.dx = 14.5 * thrust;
+    ctx.deform.head.dx = 23.0 * thrust;
+    ctx.deform.head.rotRad = 0.11 * thrust;
     ctx.clawSlashProgress = Math.max(0.01, Math.min(1, s));
-    ctx.vialGlowIntensity = 0.74;
-    ctx.shellGlowIntensity = 0.58;
+    ctx.vialGlowIntensity = 0.78;
+    ctx.shellGlowIntensity = 0.64;
   } else {
     const r = (u - 0.74) / 0.26;
     const ease = 0.5 + 0.5 * Math.cos(r * Math.PI);

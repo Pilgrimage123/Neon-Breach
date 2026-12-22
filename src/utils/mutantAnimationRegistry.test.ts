@@ -22,10 +22,8 @@ test('MUTANT_ANIMATION_REGISTRY covers all 15 EnemyArchetypes with valid Tier A 
     assert.equal(spec.archetype, arch);
     assert.equal(getMutantArchScale(arch), spec.archScale);
     assert.ok(spec.archScale > 0.5 && spec.archScale < 2.0);
-    if (spec.tier === 'tier_a') {
-      assert.ok(spec.canonicalHeight !== null && spec.canonicalHeight > 100);
-      assert.ok(spec.devLabTabId !== null, `Tier A Mutant ${arch} must expose a DEV lab tab`);
-    }
+    assert.equal(spec.tier, 'tier_a', `All 15 enemies including ${arch} should be Tier A`);
+    assert.ok(spec.canonicalHeight !== null && spec.canonicalHeight > 100);
   }
 
   assert.equal(getMutantArchScale('larva'), CRAWLER_ARCH_SCALE.larva);

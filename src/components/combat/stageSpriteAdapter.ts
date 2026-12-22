@@ -10,8 +10,10 @@ import type {
   SpitterJuiceConfig,
   SpitterJuiceSample,
 } from '../../utils/spitterJuiceController';
+import type { CrawlerJuiceSample } from '../../utils/crawlerJuiceController';
 import type { MatriarchJuiceSample } from '../../utils/matriarchJuiceController';
 import type { StalkerJuiceSample } from '../../utils/stalkerJuiceController';
+import type { TranshumanJuiceSample } from '../../utils/transhumanJuiceController';
 import type { SequencerFrameState } from './CombatActionSequencer';
 import type { CombatPresentationConfig } from './combatPresentationConfig';
 import type { ActorAnim } from './combatStageTypes';
@@ -358,8 +360,10 @@ export function deriveEnemyDeformAndUniforms(params: {
   feralNurseJuice?: FeralNurseJuiceSample;
   stalkerJuice?: StalkerJuiceSample;
   matriarchJuice?: MatriarchJuiceSample;
+  transhumanJuice?: TranshumanJuiceSample;
+  crawlerJuice?: CrawlerJuiceSample;
   cutIn?: ActorJuiceSnapshot;
-  /** Sprite facing sign (+1 for native left-facing Crawlers/Stalker/Boss, -1 for mirrored right-facing Spitter/MutDog/FeralNurse/Brute) */
+  /** Sprite facing sign (+1 for native left-facing Crawlers/Stalker/Boss/Transhumans, -1 for mirrored right-facing Spitter/MutDog/FeralNurse/Brute) */
   facingSign?: number;
 }): { deform: ControlPointDeform; uniforms: CharacterShaderUniforms } {
   const deform = createIdentityControlPoints();
@@ -387,6 +391,8 @@ export function deriveEnemyDeformAndUniforms(params: {
     feralNurseJuice,
     stalkerJuice,
     matriarchJuice,
+    transhumanJuice,
+    crawlerJuice,
     cutIn,
     facingSign,
   } = params;
@@ -407,12 +413,16 @@ export function deriveEnemyDeformAndUniforms(params: {
               ? stalkerJuice.facingScale
               : matriarchJuice
                 ? matriarchJuice.facingScale
-                : archetype === 'spitter' ||
-                    archetype === 'mutdog' ||
-                    archetype === 'feral_nurse' ||
-                    archetype === 'brute'
-                  ? -1
-                  : 1);
+                : transhumanJuice
+                  ? transhumanJuice.facingScale
+                  : crawlerJuice
+                    ? crawlerJuice.facingScale
+                    : archetype === 'spitter' ||
+                        archetype === 'mutdog' ||
+                        archetype === 'feral_nurse' ||
+                        archetype === 'brute'
+                      ? -1
+                      : 1);
   const fwdSign = effectiveFacing < 0 ? 1 : -1;
 
   const cutInScaleX = cutIn ? cutIn.scaleX : 1;
@@ -783,6 +793,135 @@ export function deriveEnemyDeformAndUniforms(params: {
       uniforms.flashRgba = [1.0, 1.0, 1.0, whiteFlash];
     } else if (matriarchJuice.flashRgba) {
       uniforms.flashRgba = matriarchJuice.flashRgba;
+    } else if (staggerBioFlashAlpha > 0.03) {
+      uniforms.flashRgba = [
+        bioEmissiveRgb[0],
+        bioEmissiveRgb[1],
+        bioEmissiveRgb[2],
+        Math.min(0.6, staggerBioFlashAlpha * 1.15),
+      ];
+    }
+
+    return { deform, uniforms };
+  }
+
+  // If this unit is driven by the 4-Layer Transhuman Juice Controller, compose all 4 layers directly
+  if (transhumanJuice) {
+    uniforms.squashStretch = [
+      breathScaleX * transhumanJuice.springScaleX * cutInScaleX,
+      breathScaleY * transhumanJuice.springScaleY * cutInScaleY,
+    ];
+    uniforms.shearPx = [transhumanJuice.shearXPx + staggerShearPx * 0.42, 0];
+    uniforms.swayAmpPx = transhumanJuice.swayAmpPx;
+    uniforms.swayFreq = transhumanJuice.swayFreq;
+    uniforms.swayPhase = transhumanJuice.swayPhase;
+    uniforms.uvDistortAmp = transhumanJuice.uvDistortAmp;
+    uniforms.uvDistortFreq = transhumanJuice.uvDistortFreq;
+    uniforms.uvDistortPhase = transhumanJuice.uvDistortPhase;
+    const ct = cutIn ? cutIn.tintRgba : [1, 1, 1, 1];
+    uniforms.tintRgba = [
+      transhumanJuice.tintRgba[0] * ct[0],
+      transhumanJuice.tintRgba[1] * ct[1],
+      transhumanJuice.tintRgba[2] * ct[2],
+      transhumanJuice.tintRgba[3] * ct[3],
+    ];
+
+    copyJuiceDeformToControlPoints(
+      deform,
+      transhumanJuice.deform,
+      -staggerShearPx,
+      [0.2, 0.52, 0.88],
+    );
+
+    if (cutIn && cutIn.poseOverride === 'attack_pose') {
+      const bossBoost = archetype === 'lucian_boss' || archetype === 'chad_frame' ? 1.25 : 1.0;
+      deform.pelvis.dx += 6.5 * fwdSign * bossBoost;
+      deform.waist.dx += 14.0 * fwdSign * bossBoost;
+      deform.waist.rotRad += 0.08 * fwdSign * bossBoost;
+      deform.head.dx += 20.5 * fwdSign * bossBoost;
+      deform.head.rotRad += 0.12 * fwdSign * bossBoost;
+    } else if (cutIn && cutIn.poseOverride === 'brace_pose') {
+      deform.pelvis.dy += 4.5;
+      deform.waist.dy += 8.5;
+      deform.waist.scaleX *= 1.06;
+      deform.waist.rotRad -= 0.06 * fwdSign;
+    } else if (cutIn && cutIn.poseOverride === 'recoil_pose') {
+      deform.pelvis.dx -= 5.5 * fwdSign;
+      deform.waist.dx -= 13.5 * fwdSign;
+      deform.waist.dy += 3.0;
+      deform.waist.rotRad -= 0.11 * fwdSign;
+      deform.head.dx -= 20.0 * fwdSign;
+      deform.head.dy += 4.4;
+      deform.head.rotRad -= 0.16 * fwdSign;
+    }
+
+    const whiteFlash = ea && ea.flashTimer > 0 ? Math.min(0.72, ea.flashTimer * 3.6) : 0;
+    if (cutIn?.flashRgba) {
+      uniforms.flashRgba = cutIn.flashRgba;
+    } else if (transhumanJuice.mode === 'transform' && transhumanJuice.flashRgba) {
+      uniforms.flashRgba = transhumanJuice.flashRgba;
+    } else if (whiteFlash > 0.05) {
+      uniforms.flashRgba = [1.0, 1.0, 1.0, whiteFlash];
+    } else if (transhumanJuice.flashRgba) {
+      uniforms.flashRgba = transhumanJuice.flashRgba;
+    } else if (staggerBioFlashAlpha > 0.03) {
+      uniforms.flashRgba = [
+        bioEmissiveRgb[0],
+        bioEmissiveRgb[1],
+        bioEmissiveRgb[2],
+        Math.min(0.6, staggerBioFlashAlpha * 1.15),
+      ];
+    }
+
+    return { deform, uniforms };
+  }
+
+  // If this unit is driven by the 4-Layer Crawler Juice Controller, compose all 4 layers directly
+  if (crawlerJuice) {
+    uniforms.squashStretch = [
+      breathScaleX * crawlerJuice.springScaleX * cutInScaleX,
+      breathScaleY * crawlerJuice.springScaleY * cutInScaleY,
+    ];
+    uniforms.shearPx = [crawlerJuice.shearXPx + staggerShearPx * 0.44, 0];
+    uniforms.swayAmpPx = crawlerJuice.swayAmpPx;
+    uniforms.swayFreq = crawlerJuice.swayFreq;
+    uniforms.swayPhase = crawlerJuice.swayPhase;
+    uniforms.uvDistortAmp = crawlerJuice.uvDistortAmp;
+    uniforms.uvDistortFreq = crawlerJuice.uvDistortFreq;
+    uniforms.uvDistortPhase = crawlerJuice.uvDistortPhase;
+    const ct = cutIn ? cutIn.tintRgba : [1, 1, 1, 1];
+    uniforms.tintRgba = [
+      crawlerJuice.tintRgba[0] * ct[0],
+      crawlerJuice.tintRgba[1] * ct[1],
+      crawlerJuice.tintRgba[2] * ct[2],
+      crawlerJuice.tintRgba[3] * ct[3],
+    ];
+
+    copyJuiceDeformToControlPoints(deform, crawlerJuice.deform, -staggerShearPx, [0.22, 0.54, 0.9]);
+
+    if (cutIn && cutIn.poseOverride === 'attack_pose') {
+      deform.pelvis.dx += 5.5 * fwdSign;
+      deform.waist.dx += 11.5 * fwdSign;
+      deform.waist.rotRad += 0.07 * fwdSign;
+      deform.head.dx += 17.5 * fwdSign;
+      deform.head.rotRad += 0.11 * fwdSign;
+    } else if (cutIn && cutIn.poseOverride === 'recoil_pose') {
+      deform.pelvis.dx -= 5.0 * fwdSign;
+      deform.waist.dx -= 11.5 * fwdSign;
+      deform.waist.dy += 2.6;
+      deform.waist.rotRad -= 0.1 * fwdSign;
+      deform.head.dx -= 17.0 * fwdSign;
+      deform.head.dy += 4.0;
+      deform.head.rotRad -= 0.15 * fwdSign;
+    }
+
+    const whiteFlash = ea && ea.flashTimer > 0 ? Math.min(0.7, ea.flashTimer * 3.6) : 0;
+    if (cutIn?.flashRgba) {
+      uniforms.flashRgba = cutIn.flashRgba;
+    } else if (whiteFlash > 0.05) {
+      uniforms.flashRgba = [1.0, 1.0, 1.0, whiteFlash];
+    } else if (crawlerJuice.flashRgba) {
+      uniforms.flashRgba = crawlerJuice.flashRgba;
     } else if (staggerBioFlashAlpha > 0.03) {
       uniforms.flashRgba = [
         bioEmissiveRgb[0],

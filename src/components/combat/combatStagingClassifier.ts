@@ -8,7 +8,8 @@ export type ProjectileVisualProfile =
   | 'scattergun'
   | 'drone_plasma'
   | 'acid_bile'
-  | 'stinger_dart';
+  | 'stinger_dart'
+  | 'visor_laser';
 
 export interface HeroAttackClassification {
   heroAnimMode: Extract<HeroAnimMode, 'dash_kick' | 'shoot' | 'overdrive'>;
@@ -157,6 +158,14 @@ export function classifyEnemyAttackStaging(params: {
     };
   }
 
+  if (archetype === 'headspace') {
+    return {
+      stagingMode: 'ranged_fast',
+      projectileProfile: 'visor_laser',
+      isMelee: false,
+    };
+  }
+
   return {
     stagingMode: 'melee',
     projectileProfile: null,
@@ -198,7 +207,7 @@ export function computeNoseToNoseMeleeSlides(params: {
 
   // Target center-to-center distance scales with viewport width and sprite widths
   // so fighters clash right in each other's faces without clipping centroids.
-  const minSilhouetteGap = (attackerBounds.widthPx + primaryTarget.widthPx) * 0.42;
+  const minSilhouetteGap = (attackerBounds.widthPx + primaryTarget.widthPx) * 0.32;
   const desiredGapPx = w * Math.max(0.08, Math.min(0.24, clashGapVw));
   const rawDist = Math.abs(primaryTarget.x - attackerBounds.x);
   const targetGapPx = Math.min(

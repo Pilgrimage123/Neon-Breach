@@ -289,13 +289,13 @@ export function stepStalkerJuice(
   // Detect fresh combat state edges for spring squash/stretch impulses & burst slime flinging
   if (safeDt > 0) {
     if (staggerActive && !state.prevStaggerActive) {
-      applySpringSquashImpulse(state.spring, 0.86, 1.14, 0.78, 1.24, -1.6, 2.2);
+      applySpringSquashImpulse(state.spring, 0.80, 1.22, 0.74, 1.28, -2.2, 2.8);
       slimeBurstTriggered = true;
     } else if (bristleActive && !state.prevBristleActive) {
-      applySpringSquashImpulse(state.spring, 1.12, 0.88, 0.78, 1.24, 1.8, -1.5);
+      applySpringSquashImpulse(state.spring, 1.18, 0.84, 0.74, 1.28, 2.3, -2.0);
       slimeBurstTriggered = true;
     } else if (attackActive && !state.prevAttackActive) {
-      applySpringSquashImpulse(state.spring, 1.10, 0.90, 0.78, 1.24, 1.4, -1.4);
+      applySpringSquashImpulse(state.spring, 1.16, 0.84, 0.74, 1.28, 2.0, -2.0);
       slimeBurstTriggered = true;
     }
   }
@@ -395,18 +395,18 @@ export function stepStalkerJuice(
       // Phase 2: Explosive forward scythe pounce leap toward Kira (negative X = left)
       const k = (modeProgress - 0.24) / 0.30;
       const surge = Math.sin(k * Math.PI * 0.5);
-      targetPosX = 32 - 178 * surge;
-      hopYPx = -46 * Math.sin(k * Math.PI);
-      rotationRad = 0.08 - 0.19 * surge;
+      targetPosX = 32 - 204 * surge;
+      hopYPx = -62 * Math.sin(k * Math.PI);
+      rotationRad = 0.08 - 0.24 * surge;
       clawSlashProgress = k * 0.52;
-      deform.pelvis.dx = -8 * surge;
-      deform.pelvis.dy = -4 * surge;
-      deform.waist.dx = -22 * surge;
-      deform.waist.dy = -8 * surge;
-      deform.waist.scaleX = 1.04 - 0.07 * surge;
-      deform.head.dx = -34 * surge;
-      deform.head.dy = -6 * surge;
-      deform.head.rotRad = -0.14 * surge;
+      deform.pelvis.dx = -11 * surge;
+      deform.pelvis.dy = -6 * surge;
+      deform.waist.dx = -28 * surge;
+      deform.waist.dy = -11 * surge;
+      deform.waist.scaleX = 1.06 - 0.10 * surge;
+      deform.head.dx = -44 * surge;
+      deform.head.dy = -9 * surge;
+      deform.head.rotRad = -0.19 * surge;
       if (k > 0.72 && k < 0.86) {
         slashImpactTriggered = true;
         slimeBurstTriggered = true;
@@ -478,17 +478,17 @@ export function stepStalkerJuice(
   } else {
     // Organic living predator idle: breathing ribcage, stalking prowler sway, subtle head scan & neck bob
     mode = 'idle';
-    const breathLift = -breath * 6.5;
-    const stalkShift = prowl * 5.5;
-    deform.pelvis.dx = stalkShift * 0.35;
-    deform.pelvis.dy = breathLift * 0.28;
-    deform.waist.dx = stalkShift * 0.85 - breath * 2.4;
-    deform.waist.dy = breathLift * 0.78;
-    deform.waist.rotRad = -prowl * 0.022 + breath * 0.015;
-    deform.waist.scaleX = 1 + breath * 0.028;
-    deform.head.dx = stalkShift * 1.45 - breath * 4.2 + headTwitch * 5.0;
-    deform.head.dy = breathLift * 1.25 + Math.abs(prowl) * 2.5;
-    deform.head.rotRad = -prowl * 0.036 + breath * 0.024 + headTwitch * 0.045;
+    const breathLift = -breath * 9.5;
+    const stalkShift = prowl * 8.5;
+    deform.pelvis.dx = stalkShift * 0.42;
+    deform.pelvis.dy = breathLift * 0.34;
+    deform.waist.dx = stalkShift * 1.0 - breath * 3.4;
+    deform.waist.dy = breathLift * 0.88;
+    deform.waist.rotRad = -prowl * 0.032 + breath * 0.022;
+    deform.waist.scaleX = 1 + breath * 0.042;
+    deform.head.dx = stalkShift * 1.7 - breath * 5.8 + headTwitch * 7.5;
+    deform.head.dy = breathLift * 1.4 + Math.abs(prowl) * 3.8;
+    deform.head.rotRad = -prowl * 0.052 + breath * 0.036 + headTwitch * 0.068;
 
     if (cue?.staggeredStatus) {
       const dizzy = Math.sin(elapsed * 5.6 + idx);

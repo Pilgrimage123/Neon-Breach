@@ -260,15 +260,15 @@ export function stepMutdogJuice(
       const respSlot = Math.floor(Math.max(0, elapsed * 2.15 + idx * 0.9)) % 2;
       ctx.frameIndex = state.flipActive ? 7 : respSlot;
     }
-    const breath = Math.sin(ctx.swayPhase);
-    ctx.deform.pelvis.dx = breath * 0.5;
-    ctx.deform.waist.dx = breath * 1.2;
-    ctx.deform.waist.dy = -breath * 1.5;
-    ctx.deform.waist.scaleX = 1 + breath * 0.025;
-    ctx.deform.head.dx = breath * 1.8;
-    ctx.deform.head.dy = -breath * 2.2;
-    ctx.deform.head.rotRad = breath * 0.016;
-    ctx.swayAmpPx = 0.52;
+    const breath = Math.sin(ctx.swayPhase * 1.35);
+    ctx.deform.pelvis.dx = breath * 1.1;
+    ctx.deform.waist.dx = breath * 2.6;
+    ctx.deform.waist.dy = -breath * 3.0;
+    ctx.deform.waist.scaleX = 1 + breath * 0.045;
+    ctx.deform.head.dx = breath * 4.0;
+    ctx.deform.head.dy = -breath * 4.2;
+    ctx.deform.head.rotRad = breath * 0.036;
+    ctx.swayAmpPx = 1.3;
   }
 
   if (combatSync?.staggeredStatus && !isDead) {

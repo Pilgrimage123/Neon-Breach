@@ -455,7 +455,7 @@ export function TitleScreen({
                 onSelectCharacter={onSelectCharacter}
               />
               {onSelectVillainRoute && (
-                <div className="flex items-center gap-1.5" role="group" aria-label={t.villainRouteLabel}>
+                <div className="mt-2 mb-0.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={t.villainRouteLabel}>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mr-1">
                     {t.villainRouteLabel}:
                   </span>
@@ -501,7 +501,7 @@ export function TitleScreen({
               <TitleEmblemStage
                 className={
                   isNarrowPortrait
-                    ? 'w-[100%] max-w-[360px] max-h-[28dvh]'
+                    ? 'w-[100%] max-w-[276px] max-h-[18dvh]'
                     : 'h-[clamp(210px,38dvh,375px)] w-auto max-w-[92vw]'
                 }
               />
@@ -510,7 +510,7 @@ export function TitleScreen({
             <div
               className={`chrome-glass relative z-10 w-full rounded-2xl ${
                 isNarrowPortrait
-                  ? '-mt-2.5 max-h-[calc(100dvh-210px)] overflow-y-auto px-3 pb-3 pt-4.5'
+                  ? '-mt-2 flex flex-col max-h-[calc(100dvh-165px)] px-3 pb-2.5 pt-3.5'
                   : '-mt-3 sm:-mt-4 max-h-[calc(100dvh-255px)] overflow-y-auto px-5 pb-4 pt-5 sm:px-6 sm:pb-5 sm:pt-6'
               }`}
             >
@@ -531,98 +531,108 @@ export function TitleScreen({
                 }}
               />
 
-              <div className="relative min-w-0">
-                <div>
-                  <div
-                    className={`relative z-30 flex justify-between gap-2 ${
-                      isNarrowPortrait
-                        ? 'mb-2 flex-wrap items-center'
-                        : 'mb-2.5 sm:mb-3 items-center'
-                    }`}
-                  >
-                    <span className="pb-0.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-widest text-cyan-200/95 whitespace-nowrap">
-                      {t.selectHeroLabel}
-                    </span>
-                    {onOpenCodex && (
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          data-testid="title-open-hero-dossier"
-                          onClick={() => onOpenCodex('heroes', selectedCharacter)}
-                          className="chrome-pill rounded-md px-2.5 py-1 text-[12px] sm:text-[12.5px] font-bold text-[#00F0FF] transition-colors hover:border-cyan-300 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-                        >
-                          {codexT.inspectHeroDossierBtn}
-                        </button>
-                        <button
-                          type="button"
-                          data-testid="title-open-glossary"
-                          onClick={() => onOpenCodex('glossary', selectedCharacter)}
-                          className="chrome-pill rounded-md px-2.5 py-1 text-[12px] sm:text-[12.5px] font-bold text-[#FFC700] transition-colors hover:border-amber-300 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-                        >
-                          {codexT.viewGlossaryBtn}
-                        </button>
-                      </div>
-                    )}
+              <div className={`relative min-w-0 ${isNarrowPortrait ? 'flex flex-1 min-h-0 flex-col' : ''}`}>
+                <div className={isNarrowPortrait ? 'min-h-0 flex-1 overflow-y-auto pr-0.5' : ''}>
+                  <div>
+                    <div
+                      className={`relative z-30 flex justify-between gap-2 ${
+                        isNarrowPortrait
+                          ? 'mb-1.5 flex-wrap items-center'
+                          : 'mb-2.5 sm:mb-3 items-center'
+                      }`}
+                    >
+                      <span className="pb-0.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-widest text-cyan-200/95 whitespace-nowrap">
+                        {t.selectHeroLabel}
+                      </span>
+                      {onOpenCodex && (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            data-testid="title-open-hero-dossier"
+                            onClick={() => onOpenCodex('heroes', selectedCharacter)}
+                            className="chrome-pill rounded-md px-2.5 py-1 text-[12px] sm:text-[12.5px] font-bold text-[#00F0FF] transition-colors hover:border-cyan-300 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                          >
+                            {codexT.inspectHeroDossierBtn}
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="title-open-glossary"
+                            onClick={() => onOpenCodex('glossary', selectedCharacter)}
+                            className="chrome-pill rounded-md px-2.5 py-1 text-[12px] sm:text-[12.5px] font-bold text-[#FFC700] transition-colors hover:border-amber-300 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                          >
+                            {codexT.viewGlossaryBtn}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="relative z-20">
+                      <TitleHeroSelector
+                        lang={lang}
+                        selectedCharacter={selectedCharacter}
+                        selectedDifficultyTier={selectedDifficultyTier}
+                        compactCards={isNarrowPortrait}
+                        onSelectCharacter={onSelectCharacter}
+                      />
+                    </div>
                   </div>
-                  <div className="relative z-20">
-                    <TitleHeroSelector
-                      lang={lang}
-                      selectedCharacter={selectedCharacter}
-                      selectedDifficultyTier={selectedDifficultyTier}
-                      compactCards={false}
-                      onSelectCharacter={onSelectCharacter}
-                    />
-                  </div>
+
+                  {onSelectVillainRoute && (
+                    <div
+                      className={`${isNarrowPortrait ? 'mt-2' : 'mt-3'} flex flex-wrap items-center gap-2`}
+                      role="group"
+                      aria-label={t.villainRouteLabel}
+                    >
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                        {t.villainRouteLabel}:
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="villain-route-lindqvist"
+                        aria-pressed={selectedVillainRoute === 'dr_lindqvist'}
+                        onClick={() => onSelectVillainRoute('dr_lindqvist')}
+                        title={t.villainRouteLindqvistTag}
+                        className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                          selectedVillainRoute === 'dr_lindqvist'
+                            ? 'border-emerald-400 text-emerald-200 bg-emerald-950/60'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {t.villainRouteLindqvist}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="villain-route-lucian"
+                        aria-pressed={selectedVillainRoute === 'lucian_kestrel'}
+                        onClick={() => onSelectVillainRoute('lucian_kestrel')}
+                        title={t.villainRouteLucianTag}
+                        className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                          selectedVillainRoute === 'lucian_kestrel'
+                            ? 'border-sky-400 text-sky-200 bg-sky-950/60'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {t.villainRouteLucian}
+                      </button>
+                    </div>
+                  )}
+
+                  <TitleDifficultySelector
+                    lang={lang}
+                    selectedDifficultyTier={selectedDifficultyTier}
+                    compact={isNarrowPortrait}
+                    onSelectDifficultyTier={onSelectDifficultyTier}
+                  />
                 </div>
 
-                {onSelectVillainRoute && (
-                  <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.villainRouteLabel}>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                      {t.villainRouteLabel}:
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="villain-route-lindqvist"
-                      aria-pressed={selectedVillainRoute === 'dr_lindqvist'}
-                      onClick={() => onSelectVillainRoute('dr_lindqvist')}
-                      title={t.villainRouteLindqvistTag}
-                      className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                        selectedVillainRoute === 'dr_lindqvist'
-                          ? 'border-emerald-400 text-emerald-200 bg-emerald-950/60'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      {t.villainRouteLindqvist}
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="villain-route-lucian"
-                      aria-pressed={selectedVillainRoute === 'lucian_kestrel'}
-                      onClick={() => onSelectVillainRoute('lucian_kestrel')}
-                      title={t.villainRouteLucianTag}
-                      className={`chrome-pill rounded-md px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                        selectedVillainRoute === 'lucian_kestrel'
-                          ? 'border-sky-400 text-sky-200 bg-sky-950/60'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      {t.villainRouteLucian}
-                    </button>
-                  </div>
-                )}
-
-                <TitleDifficultySelector
-                  lang={lang}
-                  selectedDifficultyTier={selectedDifficultyTier}
-                  compact={false}
-                  onSelectDifficultyTier={onSelectDifficultyTier}
-                />
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  {renderPrimaryActions(false)}
+                <div
+                  className={`flex flex-wrap items-center justify-between gap-2.5 ${
+                    isNarrowPortrait ? 'mt-2 shrink-0 border-t border-white/10 pt-2' : ''
+                  }`}
+                >
+                  {renderPrimaryActions(isNarrowPortrait)}
 
                   {bestScore > 0 && (
-                    <div className="mt-3.5 sm:mt-4 flex items-center gap-2.5 text-[13px] font-mono-tabular font-semibold text-[#FFC700]">
+                    <div className={`${isNarrowPortrait ? '' : 'mt-3.5 sm:mt-4'} flex items-center gap-2.5 text-[13px] font-mono-tabular font-semibold text-[#FFC700]`}>
                       <span>
                         {t.bestScoreLabel}: {bestScore}
                       </span>

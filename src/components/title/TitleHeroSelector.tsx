@@ -73,7 +73,7 @@ export function TitleHeroSelector({
             onClick={() => onSelectCharacter(charId)}
             onKeyDown={(e) => handleRadioKeyDown(index, e)}
             className={`chrome-pill flex h-full items-center overflow-hidden rounded-xl ${
-              compactCards ? 'gap-1.5 p-1.5' : 'gap-2.5 p-2.5 sm:p-3'
+              compactCards ? 'gap-1.5 p-1.5' : 'gap-2 p-2 xl:p-2.5'
             } text-left transition-all cursor-pointer ${
               isSelected
                 ? theme.titleCardSelectedClass
@@ -87,19 +87,19 @@ export function TitleHeroSelector({
               compact={compactCards}
             />
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-1 gap-y-0.5">
                 <span
-                  className={`font-display font-extrabold whitespace-nowrap shrink-0 ${
-                    compactCards ? 'text-[11.5px] tracking-normal' : 'text-[13px] sm:text-sm tracking-wider'
+                  className={`font-display font-extrabold whitespace-nowrap ${
+                    compactCards ? 'text-[11px] tracking-normal' : 'text-[12px] xl:text-[13px] tracking-normal'
                   } ${theme.codeTextClass}`}
                 >
                   {meta.code}
                 </span>
                 <span
                   title={hpDelta > 0 ? `${spec.maxHp} + ${hpDelta} HP` : undefined}
-                  className={`font-mono-tabular font-bold whitespace-nowrap shrink-0 ${
+                  className={`font-mono-tabular font-bold whitespace-nowrap ${
                     hpDelta > 0 ? 'text-emerald-300' : 'text-amber-200'
-                  } ${compactCards ? 'text-[10.5px]' : 'text-[11.5px] sm:text-[12px]'}`}
+                  } ${compactCards ? 'text-[10px]' : 'text-[11px] xl:text-[11.5px]'}`}
                 >
                   {effectiveMaxHp} HP · {spec.memoryCapacity} {t.sizeLabel.toUpperCase()}
                 </span>

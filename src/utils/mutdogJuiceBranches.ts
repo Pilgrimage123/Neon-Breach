@@ -72,8 +72,8 @@ export function applyMutdogAttackBranch(
     ctx.mode = 'pounceMaul';
     if (prevU < 0.48 && u >= 0.48) {
       const s = Math.max(0.5, config.feralVfxStrength);
-      applyMutdogSquash(state, 1 + 0.28 * s, 1 - 0.26 * s, 2.5 * s, -2.3 * s);
-      state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.11);
+      applyMutdogSquash(state, 1 + 0.34 * s, 1 - 0.30 * s, 3.0 * s, -2.8 * s);
+      state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.13);
       ctx.pounceImpactTriggered = true;
       ctx.droolBurstTriggered = true;
     }
@@ -82,36 +82,36 @@ export function applyMutdogAttackBranch(
       // Beat 1: High-tension coiled haunches & head reared back
       const a = 0.5 - 0.5 * Math.cos((u / 0.22) * Math.PI);
       ctx.frameIndex = 8;
-      ctx.targetPosX = a * 22;
-      ctx.hopYPx += a * 3;
-      ctx.rotationRad = a * 0.072;
-      ctx.deform.pelvis.dx = -a * 4.2;
-      ctx.deform.pelvis.dy = a * 2.2;
-      ctx.deform.pelvis.scaleX = 1 + a * 0.08;
-      ctx.deform.waist.dx = -a * 8.4;
-      ctx.deform.waist.dy = a * 4.0;
-      ctx.deform.waist.scaleX = 1 + a * 0.06;
-      ctx.deform.head.dx = -a * 12.5;
-      ctx.deform.head.dy = -a * 2.4;
-      ctx.deform.head.rotRad = -a * 0.095;
-      ctx.lureGlowIntensity = 0.78 + a * 0.22;
-      ctx.droolIntensity = 0.82;
+      ctx.targetPosX = a * 28;
+      ctx.hopYPx += a * 4;
+      ctx.rotationRad = a * 0.095;
+      ctx.deform.pelvis.dx = -a * 5.8;
+      ctx.deform.pelvis.dy = a * 3.0;
+      ctx.deform.pelvis.scaleX = 1 + a * 0.11;
+      ctx.deform.waist.dx = -a * 11.5;
+      ctx.deform.waist.dy = a * 5.5;
+      ctx.deform.waist.scaleX = 1 + a * 0.09;
+      ctx.deform.head.dx = -a * 17.5;
+      ctx.deform.head.dy = -a * 3.6;
+      ctx.deform.head.rotRad = -a * 0.125;
+      ctx.lureGlowIntensity = 0.80 + a * 0.20;
+      ctx.droolIntensity = 0.86;
     } else if (u < 0.48) {
       // Beat 2: Explosive airborne feral pounce with quartic hang-time arc
       const s = (u - 0.22) / 0.26;
       const thrust = Math.sin(s * (Math.PI * 0.5));
       const hangArc = 1 - Math.pow(2 * s - 1, 4);
       ctx.frameIndex = 9;
-      ctx.targetPosX = 22 * (1 - thrust) - thrust * 88;
-      ctx.hopYPx -= hangArc * 38;
-      ctx.rotationRad = (0.045 * (1 - s) - 0.068 * s) * thrust;
-      ctx.deform.pelvis.dx = 4.5 * thrust;
-      ctx.deform.waist.dx = 9.5 * thrust;
-      ctx.deform.waist.dy = -6.0 * hangArc;
-      ctx.deform.waist.scaleX = 0.91;
-      ctx.deform.head.dx = 15.5 * thrust;
-      ctx.deform.head.dy = -10.5 * hangArc;
-      ctx.deform.head.rotRad = 0.088 * thrust;
+      ctx.targetPosX = 28 * (1 - thrust) - thrust * 118;
+      ctx.hopYPx -= hangArc * 54;
+      ctx.rotationRad = (0.06 * (1 - s) - 0.095 * s) * thrust;
+      ctx.deform.pelvis.dx = 6.2 * thrust;
+      ctx.deform.waist.dx = 13.5 * thrust;
+      ctx.deform.waist.dy = -8.5 * hangArc;
+      ctx.deform.waist.scaleX = 0.88;
+      ctx.deform.head.dx = 22.0 * thrust;
+      ctx.deform.head.dy = -14.5 * hangArc;
+      ctx.deform.head.rotRad = 0.12 * thrust;
       ctx.lureGlowIntensity = 1.0;
       ctx.droolIntensity = 1.0;
     } else if (u < 0.78) {
@@ -155,39 +155,39 @@ export function applyMutdogAttackBranch(
   // Fast Feral Pounce + Triple Claw Rend (`pounce`)
   ctx.mode = 'clawRend';
   if (prevU < 0.38 && u >= 0.38) {
-    applyMutdogSquash(state, 1.22, 0.82, 1.8, -1.4);
+    applyMutdogSquash(state, 1.28, 0.76, 2.3, -2.0);
     ctx.droolBurstTriggered = true;
   }
   if (u < 0.20) {
     const a = 0.5 - 0.5 * Math.cos((u / 0.20) * Math.PI);
     ctx.frameIndex = 3;
-    ctx.targetPosX = a * 18;
-    ctx.hopYPx += a * 3;
-    ctx.rotationRad = a * 0.052;
-    ctx.deform.waist.dx = -a * 6.5;
-    ctx.deform.waist.dy = a * 3.5;
-    ctx.deform.head.dx = -a * 11.0;
-    ctx.lureGlowIntensity = 0.72;
-    ctx.droolIntensity = 0.72;
+    ctx.targetPosX = a * 24;
+    ctx.hopYPx += a * 4;
+    ctx.rotationRad = a * 0.072;
+    ctx.deform.waist.dx = -a * 9.5;
+    ctx.deform.waist.dy = a * 5.0;
+    ctx.deform.head.dx = -a * 16.0;
+    ctx.lureGlowIntensity = 0.76;
+    ctx.droolIntensity = 0.76;
   } else if (u < 0.44) {
     const s = (u - 0.20) / 0.24;
     const thrust = Math.sin(s * (Math.PI * 0.5));
     ctx.frameIndex = 9;
-    ctx.targetPosX = 18 * (1 - thrust) - thrust * 76;
-    ctx.hopYPx -= Math.sin(s * Math.PI) * 24;
-    ctx.rotationRad = -0.072 * thrust;
-    ctx.deform.pelvis.dx = 4.2 * thrust;
-    ctx.deform.waist.dx = 9.2 * thrust;
-    ctx.deform.head.dx = 15.0 * thrust;
-    ctx.deform.head.rotRad = 0.078 * thrust;
-    ctx.lureGlowIntensity = 0.94;
-    ctx.droolIntensity = 0.92;
+    ctx.targetPosX = 24 * (1 - thrust) - thrust * 102;
+    ctx.hopYPx -= Math.sin(s * Math.PI) * 38;
+    ctx.rotationRad = -0.10 * thrust;
+    ctx.deform.pelvis.dx = 5.8 * thrust;
+    ctx.deform.waist.dx = 13.0 * thrust;
+    ctx.deform.head.dx = 21.0 * thrust;
+    ctx.deform.head.rotRad = 0.11 * thrust;
+    ctx.lureGlowIntensity = 0.96;
+    ctx.droolIntensity = 0.95;
   } else if (u < 0.78) {
     const s = (u - 0.44) / 0.34;
     const thrust = Math.sin(s * (Math.PI * 0.5));
     ctx.frameIndex = 11;
-    ctx.targetPosX = -76 - thrust * 10;
-    ctx.hopYPx -= Math.sin(s * Math.PI) * 7;
+    ctx.targetPosX = -102 - thrust * 14;
+    ctx.hopYPx -= Math.sin(s * Math.PI) * 12;
     ctx.rotationRad = -0.092 * (1 - s * 0.35);
     ctx.deform.pelvis.dx = 4.8;
     ctx.deform.waist.dx = 10.8;

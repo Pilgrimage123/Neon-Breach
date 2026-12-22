@@ -6,6 +6,7 @@ import {
   sampleCrawlerFrame,
 } from '../../utils/crawlerSpriteSheet';
 import {
+  MUTANT_ANIMATION_REGISTRY,
   computeBaseEnemySize,
   getMutantArchScale,
 } from '../../utils/mutantAnimationRegistry';
@@ -14,8 +15,14 @@ import { MATRIARCH_CANONICAL_HEIGHT } from '../../utils/matriarchSpriteSheet';
 import { MUTDOG_CANONICAL_HEIGHT } from '../../utils/mutdogSpriteSheet';
 import { SPITTER_CANONICAL_HEIGHT } from '../../utils/spitterSpriteSheet';
 import { STALKER_CANONICAL_HEIGHT } from '../../utils/stalkerSpriteSheet';
+import {
+  TRANSHUMAN_CANONICAL_HEIGHT,
+  isTranshumanArchetype,
+  sampleTranshumanFrame,
+} from '../../utils/transhumanSpriteSheet';
 import { getEnemyStaggerKinematics } from './combatEnemyAnimationSim';
 import type { CombatStageSim } from './combatStageTypes';
+import { computeStaticCutoutDrawMetrics } from './combatStaticCutoutMetrics';
 import type { ActorJuiceSnapshot } from './SpriteJuiceFeedbackHandler';
 import {
   type ICharacterStageRenderer,
@@ -37,6 +44,7 @@ export function renderEnemyReflectionsPass(params: {
   h: number;
   elapsed: number;
   tacticalViewActive: boolean;
+  reducedMotion?: boolean;
   reflDimmerAlpha: number;
   getActorJuice: (actorId: string) => ActorJuiceSnapshot;
 }): void {
@@ -54,6 +62,7 @@ export function renderEnemyReflectionsPass(params: {
     h,
     elapsed,
     tacticalViewActive,
+    reducedMotion,
     reflDimmerAlpha,
     getActorJuice,
   } = params;
@@ -66,8 +75,24 @@ export function renderEnemyReflectionsPass(params: {
     const ea = sim.enemyAnims.get(enemy.id);
     const enemyCutIn = getActorJuice(enemy.id);
     const isDead = enemy.hp <= 0;
+    const crawlerJuice = isCrawlerArchetype(arch)
+      ? sim.crawlerJuiceSamples?.get(enemy.id)
+      : undefined;
+    const transhumanJuice = isTranshumanArchetype(arch)
+      ? sim.transhumanJuiceSamples?.get(enemy.id)
+      : undefined;
     const crawlerSample = isCrawlerArchetype(arch)
       ? sampleCrawlerFrame(arch, ea, elapsed, idx, enemyCutIn.poseOverride)
+      : null;
+    const transhumanSample = isTranshumanArchetype(arch)
+      ? sampleTranshumanFrame(
+          enemy,
+          ea,
+          elapsed,
+          idx,
+          enemyCutIn.poseOverride,
+          tacticalViewActive || Boolean(reducedMotion),
+        )
       : null;
     const stalkerSample = arch === 'stalker' ? sim.stalkerSamples?.get(enemy.id) : undefined;
     const spitterSample = arch === 'spitter' ? sim.spitterSamples?.get(enemy.id) : undefined;
@@ -79,21 +104,27 @@ export function renderEnemyReflectionsPass(params: {
     const koAlpha = isDead
       ? ea
         ? ea.dead
-          ? crawlerSample
-            ? crawlerSample.alpha
-            : stalkerSample
-              ? stalkerSample.alpha
-              : spitterSample
-                ? spitterSample.alpha
-                : mutdogSample
-                  ? mutdogSample.alpha
-                  : feralNurseSample
-                    ? feralNurseSample.alpha
-                    : bruteSample
-                      ? bruteSample.alpha
-                      : matriarchSample
-                        ? matriarchSample.alpha
-                        : Math.max(0, 1 - ea.koProgress)
+          ? crawlerJuice
+            ? crawlerJuice.alpha
+            : crawlerSample
+              ? crawlerSample.alpha
+              : transhumanJuice
+                ? transhumanJuice.alpha
+                : transhumanSample
+                  ? transhumanSample.alpha
+                  : stalkerSample
+                    ? stalkerSample.alpha
+                    : spitterSample
+                      ? spitterSample.alpha
+                      : mutdogSample
+                        ? mutdogSample.alpha
+                        : feralNurseSample
+                          ? feralNurseSample.alpha
+                          : bruteSample
+                            ? bruteSample.alpha
+                            : matriarchSample
+                              ? matriarchSample.alpha
+                              : Math.max(0, 1 - ea.koProgress)
           : 1
         : 0
       : 1;
@@ -104,6 +135,8 @@ export function renderEnemyReflectionsPass(params: {
     const archScale = getMutantArchScale(arch);
     const size = baseEnemySize * archScale;
     const hasCustomSheetMotion =
+      Boolean(crawlerJuice) ||
+      Boolean(transhumanJuice) ||
       (arch === 'stalker' && Boolean(stalkerSample)) ||
       (arch === 'spitter' && Boolean(spitterSample)) ||
       (arch === 'mutdog' && Boolean(mutdogSample)) ||
@@ -142,25 +175,35 @@ export function renderEnemyReflectionsPass(params: {
 
     if (isCrawlerArchetype(arch) && crawlerSample) {
       const cFrames = sim.crawlerFrames.get(arch);
-      const cCanvas = cFrames?.[crawlerSample.frameIndex] ?? cFrames?.[0];
+      const frameIndex = crawlerJuice ? crawlerJuice.frameIndex : crawlerSample.frameIndex;
+      const cCanvas = cFrames?.[frameIndex] ?? cFrames?.[0];
       if (!cCanvas) continue;
-      const cf = crawlerSample.frame;
+      const cf = crawlerJuice ? crawlerJuice.frame : crawlerSample.frame;
       const drawScale = size / CRAWLER_CANONICAL_HEIGHT;
-      const sx = breathScaleX * enemyCutIn.scaleX;
-      const sy = breathScaleY * enemyCutIn.scaleY;
+      const rx =
+        ex + (suppressNativeShift || !crawlerJuice ? 0 : crawlerJuice.offsetX * drawScale);
+      const reflY =
+        enemyGroundY + 1 - (crawlerJuice && !ea?.dead ? crawlerJuice.hopYPx * drawScale * 0.3 : 0);
+      const sx =
+        (crawlerJuice ? stagger.scaleXMul * crawlerJuice.springScaleX : breathScaleX) *
+        enemyCutIn.scaleX;
+      const sy =
+        (crawlerJuice ? stagger.scaleYMul * crawlerJuice.springScaleY : breathScaleY) *
+        enemyCutIn.scaleY;
+      const rot = crawlerJuice && !ea?.dead ? -crawlerJuice.rotationRad * 0.4 : 0;
       if (webglRenderer) {
         webglRenderer.drawSprite({
           id: `refl:enemy:${enemy.id}`,
           primarySource: cCanvas,
-          worldX: ex,
-          worldY: enemyGroundY + 1,
+          worldX: rx,
+          worldY: reflY,
           widthPx: cf.w * drawScale * sx,
           heightPx: cf.h * drawScale,
           anchorOffsetXPx: cf.anchorX * drawScale * sx,
           anchorOffsetYPx: cf.bottomY * drawScale,
           facingSign: 1,
           verticalScaleSign: -0.3 * sy,
-          rotationRad: 0,
+          rotationRad: rot,
           alpha: 0.12 * koAlpha * reflDimMul,
           isReflection: true,
           deform: createIdentityControlPoints(),
@@ -169,7 +212,8 @@ export function renderEnemyReflectionsPass(params: {
       } else {
         ctx.save();
         ctx.globalAlpha = 0.12 * koAlpha * reflDimMul;
-        ctx.translate(ex, enemyGroundY + 1);
+        ctx.translate(rx, reflY);
+        ctx.rotate(rot);
         ctx.scale(sx, -0.3 * sy);
         ctx.drawImage(
           cCanvas,
@@ -177,6 +221,66 @@ export function renderEnemyReflectionsPass(params: {
           -cf.bottomY * drawScale,
           cf.w * drawScale,
           cf.h * drawScale,
+        );
+        ctx.restore();
+      }
+      continue;
+    }
+
+    if (isTranshumanArchetype(arch) && transhumanSample) {
+      const thFrames = sim.transhumanFrames.get(arch);
+      const frameIndex = transhumanJuice ? transhumanJuice.frameIndex : transhumanSample.frameIndex;
+      const thCanvas = thFrames?.[frameIndex] ?? thFrames?.[0];
+      if (!thCanvas) continue;
+      const tf = transhumanJuice ? transhumanJuice.frame : transhumanSample.frame;
+      const scaleBoost = transhumanJuice ? transhumanJuice.scaleBoost : transhumanSample.scaleBoost;
+      const drawScale = (size / TRANSHUMAN_CANONICAL_HEIGHT) * scaleBoost;
+      const rx =
+        ex + (suppressNativeShift || !transhumanJuice ? 0 : transhumanJuice.offsetX * drawScale);
+      const facing = transhumanJuice ? transhumanJuice.facingScale : 1;
+      const sx =
+        (transhumanJuice
+          ? stagger.scaleXMul * transhumanJuice.springScaleX
+          : breathScaleX * transhumanSample.scaleXMul) * enemyCutIn.scaleX;
+      const sy =
+        (transhumanJuice
+          ? stagger.scaleYMul * transhumanJuice.springScaleY
+          : breathScaleY * transhumanSample.scaleYMul) * enemyCutIn.scaleY;
+      const hoverHopScreen = transhumanJuice
+        ? (transhumanJuice.hoverOffsetYPx + (ea?.dead ? 0 : transhumanJuice.hopYPx)) * drawScale
+        : transhumanSample.hoverOffsetYPx;
+      const reflY = enemyGroundY + 1 - hoverHopScreen * 0.3;
+      const rot = -(transhumanJuice ? transhumanJuice.rotationRad : transhumanSample.tiltRad) * 0.45;
+      if (webglRenderer) {
+        webglRenderer.drawSprite({
+          id: `refl:enemy:${enemy.id}`,
+          primarySource: thCanvas,
+          worldX: rx,
+          worldY: reflY,
+          widthPx: tf.w * drawScale * sx,
+          heightPx: tf.h * drawScale,
+          anchorOffsetXPx: tf.anchorX * drawScale * sx,
+          anchorOffsetYPx: tf.bottomY * drawScale,
+          facingSign: facing,
+          verticalScaleSign: -0.3 * sy,
+          rotationRad: rot,
+          alpha: 0.12 * koAlpha * reflDimMul,
+          isReflection: true,
+          deform: createIdentityControlPoints(),
+          uniforms: createDefaultShaderUniforms(),
+        });
+      } else {
+        ctx.save();
+        ctx.globalAlpha = 0.12 * koAlpha * reflDimMul;
+        ctx.translate(rx, reflY);
+        ctx.rotate(rot);
+        ctx.scale(facing * sx, -0.3 * sy);
+        ctx.drawImage(
+          thCanvas,
+          -tf.anchorX * drawScale,
+          -tf.bottomY * drawScale,
+          tf.w * drawScale,
+          tf.h * drawScale,
         );
         ctx.restore();
       }
@@ -532,6 +636,19 @@ export function renderEnemyReflectionsPass(params: {
     const entry = sim.enemyCutouts.get(enemy.archetype);
     if (!entry) continue;
 
+    const facingSign =
+      MUTANT_ANIMATION_REGISTRY[enemy.archetype]?.nativeFacingSign ??
+      (enemy.archetype === 'brute' ? -1 : 1);
+    const proneRot = enemy.isProne && !isDead ? 0.38 : 0;
+    const proneDropY = enemy.isProne && !isDead ? size * 0.1 : 0;
+    const metrics = computeStaticCutoutDrawMetrics(
+      entry.canvas.width || size,
+      entry.canvas.height || size,
+      size,
+      entry.bounds.centerXRatio,
+      entry.bounds.bottomRatio,
+    );
+
     if (webglRenderer) {
       const sx = breathScaleX * enemyCutIn.scaleX;
       const sy = breathScaleY * enemyCutIn.scaleY;
@@ -539,14 +656,14 @@ export function renderEnemyReflectionsPass(params: {
         id: `refl:enemy:${enemy.id}`,
         primarySource: entry.canvas,
         worldX: ex,
-        worldY: enemyGroundY + 1,
-        widthPx: size * sx,
-        heightPx: size,
-        anchorOffsetXPx: size * entry.bounds.centerXRatio * sx,
-        anchorOffsetYPx: size * entry.bounds.bottomRatio,
-        facingSign: enemy.archetype === 'brute' ? -1 : 1,
+        worldY: enemyGroundY + 1 - proneDropY * 0.3,
+        widthPx: metrics.drawW * sx,
+        heightPx: metrics.drawH,
+        anchorOffsetXPx: metrics.anchorX * sx,
+        anchorOffsetYPx: metrics.anchorY,
+        facingSign,
         verticalScaleSign: -0.3 * sy,
-        rotationRad: -stagger.rot * 0.45,
+        rotationRad: -(stagger.rot + proneRot) * 0.45,
         alpha: 0.12 * koAlpha * reflDimMul,
         isReflection: true,
         deform: createIdentityControlPoints(),
@@ -555,18 +672,18 @@ export function renderEnemyReflectionsPass(params: {
     } else {
       ctx.save();
       ctx.globalAlpha = 0.12 * koAlpha * reflDimMul;
-      ctx.translate(ex, enemyGroundY + 1);
-      ctx.rotate(-stagger.rot * 0.45);
+      ctx.translate(ex, enemyGroundY + 1 - proneDropY * 0.3);
+      ctx.rotate(-(stagger.rot + proneRot) * 0.45);
       ctx.scale(
-        (enemy.archetype === 'brute' ? -breathScaleX : breathScaleX) * enemyCutIn.scaleX,
+        facingSign * breathScaleX * enemyCutIn.scaleX,
         -0.3 * breathScaleY * enemyCutIn.scaleY,
       );
       ctx.drawImage(
         entry.canvas,
-        -size * entry.bounds.centerXRatio,
-        -size * entry.bounds.bottomRatio,
-        size,
-        size,
+        -metrics.anchorX,
+        -metrics.anchorY,
+        metrics.drawW,
+        metrics.drawH,
       );
       ctx.restore();
     }

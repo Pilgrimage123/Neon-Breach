@@ -48,8 +48,8 @@ export function applySpitterAttackBranch(
     : prevTriggerElapsed / Math.max(0.01, state.triggerDuration);
 
   if (prevU < 0.22 && u >= 0.22) {
-    applySpitterSquash(state, 1.22, 0.82, 1.8, -1.4);
-    state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.1);
+    applySpitterSquash(state, 1.28, 0.76, 2.3, -2.0);
+    state.hitFlashTimer = Math.max(state.hitFlashTimer, 0.12);
   }
 
   if (isClaw) {
@@ -57,30 +57,30 @@ export function applySpitterAttackBranch(
     if (u < 0.26) {
       const a = Math.sin((u / 0.26) * (Math.PI * 0.5));
       ctx.frameIndex = 8;
-      ctx.targetPosX = a * 20;
-      ctx.hopYPx -= a * 4;
-      ctx.deform.waist.dx = -a * 6.0;
-      ctx.deform.head.dx = -a * 10.0;
-      ctx.rotationRad = a * 0.05;
-      ctx.pustuleGlowIntensity = 0.65 + a * 0.2;
+      ctx.targetPosX = a * 28;
+      ctx.hopYPx -= a * 8;
+      ctx.deform.waist.dx = -a * 9.5;
+      ctx.deform.head.dx = -a * 15.5;
+      ctx.rotationRad = a * 0.075;
+      ctx.pustuleGlowIntensity = 0.70 + a * 0.22;
     } else if (u < 0.72) {
       const s = (u - 0.26) / 0.46;
       ctx.frameIndex = 9;
-      ctx.targetPosX = -Math.sin(s * (Math.PI * 0.5)) * 74;
-      ctx.hopYPx -= Math.sin(s * Math.PI) * 9;
-      ctx.deform.pelvis.dx = 4.0;
-      ctx.deform.waist.dx = 9.5;
-      ctx.deform.head.dx = 15.0;
-      ctx.rotationRad = -0.065;
-      ctx.pustuleGlowIntensity = 0.88;
+      ctx.targetPosX = -Math.sin(s * (Math.PI * 0.5)) * 104;
+      ctx.hopYPx -= Math.sin(s * Math.PI) * 24;
+      ctx.deform.pelvis.dx = 6.5;
+      ctx.deform.waist.dx = 14.5;
+      ctx.deform.head.dx = 22.5;
+      ctx.rotationRad = -0.105;
+      ctx.pustuleGlowIntensity = 0.94;
     } else {
       const r = (u - 0.72) / 0.28;
       const ease = 0.5 + 0.5 * Math.cos(r * Math.PI);
       ctx.frameIndex = 11;
-      ctx.targetPosX = -74 * ease;
-      ctx.deform.waist.dx = 5.0 * ease;
-      ctx.deform.head.dx = 8.0 * ease;
-      ctx.pustuleGlowIntensity = 0.52;
+      ctx.targetPosX = -104 * ease;
+      ctx.deform.waist.dx = 7.5 * ease;
+      ctx.deform.head.dx = 12.0 * ease;
+      ctx.pustuleGlowIntensity = 0.56;
     }
     return;
   }
@@ -89,32 +89,32 @@ export function applySpitterAttackBranch(
   if (u < 0.22) {
     const a = Math.sin((u / 0.22) * (Math.PI * 0.5));
     ctx.frameIndex = 4;
-    ctx.targetPosX = a * 20;
+    ctx.targetPosX = a * 28;
     ctx.spitWindupProgress = a;
-    ctx.deform.pelvis.dx = -a * 3.0;
-    ctx.deform.waist.dx = -a * 7.5;
-    ctx.deform.waist.dy = a * 2.2;
-    ctx.deform.waist.scaleX = 1 + a * 0.11;
-    ctx.deform.head.dx = -a * 12.0;
-    ctx.deform.head.dy = -a * 3.0;
-    ctx.deform.head.rotRad = -a * 0.09;
-    ctx.rotationRad = a * 0.045;
-    ctx.pustuleGlowIntensity = 0.58 + a * 0.36;
+    ctx.deform.pelvis.dx = -a * 5.0;
+    ctx.deform.waist.dx = -a * 11.5;
+    ctx.deform.waist.dy = a * 3.5;
+    ctx.deform.waist.scaleX = 1 + a * 0.16;
+    ctx.deform.head.dx = -a * 18.0;
+    ctx.deform.head.dy = -a * 5.0;
+    ctx.deform.head.rotRad = -a * 0.13;
+    ctx.rotationRad = a * 0.075;
+    ctx.pustuleGlowIntensity = 0.62 + a * 0.36;
   } else if (u < 0.52) {
     const s = (u - 0.22) / 0.3;
     const thrust = Math.sin(s * (Math.PI * 0.5));
     ctx.frameIndex = 5;
-    ctx.targetPosX = 20 * (1 - thrust) - thrust * 46;
-    ctx.hopYPx -= Math.sin(s * Math.PI) * 5;
+    ctx.targetPosX = 28 * (1 - thrust) - thrust * 68;
+    ctx.hopYPx -= Math.sin(s * Math.PI) * 14;
     ctx.spitStreamProgress = (u - 0.22) / 0.62;
-    ctx.deform.pelvis.dx = 3.5 * thrust;
-    ctx.deform.waist.dx = 8.5 * thrust;
-    ctx.deform.waist.scaleX = 1.07 - 0.06 * s;
-    ctx.deform.head.dx = 14.5 * thrust;
-    ctx.deform.head.dy = 2.0 * thrust;
-    ctx.deform.head.rotRad = 0.08 * thrust;
-    ctx.rotationRad = -0.05 * thrust;
-    ctx.pustuleGlowIntensity = 0.96;
+    ctx.deform.pelvis.dx = 5.5 * thrust;
+    ctx.deform.waist.dx = 13.0 * thrust;
+    ctx.deform.waist.scaleX = 1.10 - 0.09 * s;
+    ctx.deform.head.dx = 21.5 * thrust;
+    ctx.deform.head.dy = 3.5 * thrust;
+    ctx.deform.head.rotRad = 0.12 * thrust;
+    ctx.rotationRad = -0.085 * thrust;
+    ctx.pustuleGlowIntensity = 0.98;
   } else if (u < 0.84) {
     const f = (u - 0.52) / 0.32;
     ctx.frameIndex = 6;

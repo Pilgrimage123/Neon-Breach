@@ -243,15 +243,15 @@ export function stepBruteJuice(
       const respSlot = Math.floor(Math.max(0, elapsed * 1.65 + idx * 0.9)) % idleBreathFrames.length;
       ctx.frameIndex = state.flipActive ? 0 : idleBreathFrames[respSlot];
     }
-    const breath = Math.sin(ctx.swayPhase);
-    ctx.deform.pelvis.dx = breath * 0.35;
-    ctx.deform.waist.dx = breath * 1.05;
-    ctx.deform.waist.dy = -breath * 1.35;
-    ctx.deform.waist.scaleX = 1 + breath * 0.022;
-    ctx.deform.head.dx = breath * 1.55;
-    ctx.deform.head.dy = -breath * 1.95;
-    ctx.deform.head.rotRad = breath * 0.013;
-    ctx.swayAmpPx = 0.45;
+    const breath = Math.sin(ctx.swayPhase * 1.25);
+    ctx.deform.pelvis.dx = breath * 0.85;
+    ctx.deform.waist.dx = breath * 2.4;
+    ctx.deform.waist.dy = -breath * 2.8;
+    ctx.deform.waist.scaleX = 1 + breath * 0.042;
+    ctx.deform.head.dx = breath * 3.6;
+    ctx.deform.head.dy = -breath * 3.8;
+    ctx.deform.head.rotRad = breath * 0.028;
+    ctx.swayAmpPx = 1.15;
   }
 
   if (combatSync?.staggeredStatus && !isDead) {

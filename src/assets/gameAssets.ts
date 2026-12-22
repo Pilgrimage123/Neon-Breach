@@ -38,6 +38,19 @@ import titleLogo3Url from './sprites/baked/k3.png';
 import titleLogo3_5Url from './sprites/baked/k3_5.png';
 import titleLogo4Url from './sprites/baked/k4.png';
 import titleLockupUrl from './sprites/baked/lockup_plane0.png';
+import chadFramePortraitUrl from './sprites/baked/chad_frame_portrait.png';
+import craniumBotPortraitUrl from './sprites/baked/cranium_bot_portrait.png';
+import headspacePortraitUrl from './sprites/baked/headspace_portrait.png';
+import lucianBossPortraitUrl from './sprites/baked/lucian_boss_portrait.png';
+import ouroborosSnakeUrl from './sprites/baked/ouroboros_snake.png';
+import transhumanChadFrameSheetUrl from './sprites/baked/transhuman_chad_full.png';
+import transhumanCraniumSheetUrl from './sprites/baked/transhuman_cranium_full.png';
+import transhumanHeadspaceSheetUrl from './sprites/baked/transhuman_headspace_full.png';
+import transhumanLucianOuroborosSheetUrl from './sprites/baked/transhuman_lucian_full.png';
+import transhumanVenusSheetUrl from './sprites/baked/transhuman_venus_full.png';
+import transhumanWireheadSheetUrl from './sprites/baked/transhuman_wirehead_full.png';
+import venus99PortraitUrl from './sprites/baked/venus_99_portrait.png';
+import wireheadPortraitUrl from './sprites/baked/wirehead_portrait.png';
 import zuriDronesSheetUrl from './sprites/baked/zuri_drones_sheet.png';
 import zuriEmoteSheetUrl from './sprites/baked/zuri_emote_sheet.png';
 import zuriSheetUrl from './sprites/baked/zuri_spritesheet.png';
@@ -99,6 +112,13 @@ export const GAME_ASSETS = {
   bruteSheet: bruteSheetUrl,
   matriarchFrames: MATRIARCH_FRAME_URLS,
   bossPortrait: bossPortraitUrl,
+  transhumanWireheadSheet: transhumanWireheadSheetUrl,
+  transhumanHeadspaceSheet: transhumanHeadspaceSheetUrl,
+  transhumanVenusSheet: transhumanVenusSheetUrl,
+  transhumanCraniumSheet: transhumanCraniumSheetUrl,
+  transhumanChadFrameSheet: transhumanChadFrameSheetUrl,
+  transhumanLucianOuroborosSheet: transhumanLucianOuroborosSheetUrl,
+  ouroborosSnake: ouroborosSnakeUrl,
   enemyPortraits: {
     stalker: stalkerOpenUrl,
     spitter: spitterPortraitUrl,
@@ -106,5 +126,11 @@ export const GAME_ASSETS = {
     feral_nurse: feralNursePortraitUrl,
     brute: brutePortraitUrl,
     boss: bossPortraitUrl,
+    wirehead: wireheadPortraitUrl,
+    headspace: headspacePortraitUrl,
+    venus_99: venus99PortraitUrl,
+    cranium_bot: craniumBotPortraitUrl,
+    chad_frame: chadFramePortraitUrl,
+    lucian_boss: lucianBossPortraitUrl,
   } as Partial<Record<EnemyArchetype, string>>,
 } as const;

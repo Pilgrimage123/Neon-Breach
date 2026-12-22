@@ -45,6 +45,15 @@ import {
   type SpriteRect,
 } from '../src/utils/spriteCutoutAlgorithms';
 import {
+  TRANSHUMAN_CHAD_FRAMES,
+  TRANSHUMAN_CRANIUM_FRAMES,
+  TRANSHUMAN_HEADSPACE_FRAMES,
+  TRANSHUMAN_LUCIAN_ALL_FRAMES,
+  TRANSHUMAN_SHEET_OPTIONS,
+  TRANSHUMAN_VENUS_FRAMES,
+  TRANSHUMAN_WIREHEAD_FRAMES,
+} from '../src/utils/transhumanSpriteSheet';
+import {
   ZURI_COMBAT_FRAMES,
   ZURI_DRONES_OPTIONS,
   ZURI_DRONE_FRAMES,
@@ -243,6 +252,48 @@ const MULTI_FRAME_SPECS: readonly MultiFrameBakeSpec[] = [
     frames: BRUTE_SHEET_FRAMES,
     options: BRUTE_SHEET_OPTIONS,
   },
+  {
+    id: 'transhumanWirehead',
+    sourceRel: 'assets-src/mutants/transhuman_wirehead_full.png',
+    outputFile: 'transhuman_wirehead_full.png',
+    frames: TRANSHUMAN_WIREHEAD_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
+  {
+    id: 'transhumanHeadspace',
+    sourceRel: 'assets-src/mutants/transhuman_headspace_full.png',
+    outputFile: 'transhuman_headspace_full.png',
+    frames: TRANSHUMAN_HEADSPACE_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
+  {
+    id: 'transhumanVenus',
+    sourceRel: 'assets-src/mutants/transhuman_venus_full.png',
+    outputFile: 'transhuman_venus_full.png',
+    frames: TRANSHUMAN_VENUS_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
+  {
+    id: 'transhumanCranium',
+    sourceRel: 'assets-src/mutants/transhuman_cranium_full.png',
+    outputFile: 'transhuman_cranium_full.png',
+    frames: TRANSHUMAN_CRANIUM_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
+  {
+    id: 'transhumanChadFrame',
+    sourceRel: 'assets-src/mutants/transhuman_chad_full.png',
+    outputFile: 'transhuman_chad_full.png',
+    frames: TRANSHUMAN_CHAD_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
+  {
+    id: 'transhumanLucianOuroboros',
+    sourceRel: 'assets-src/mutants/transhuman_lucian_full.png',
+    outputFile: 'transhuman_lucian_full.png',
+    frames: TRANSHUMAN_LUCIAN_ALL_FRAMES,
+    options: TRANSHUMAN_SHEET_OPTIONS,
+  },
 ];
 
 interface SingleSpriteBakeSpec {
@@ -343,6 +394,48 @@ const SINGLE_SPRITE_SPECS: readonly SingleSpriteBakeSpec[] = [
       defringeStrength: 0.84,
       maxDimension: 512,
     },
+  },
+  {
+    id: 'ouroborosSnake',
+    sourceRel: 'assets-src/key-art/ouroboros_snake_key_art.png',
+    outputFile: 'ouroboros_snake.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'wireheadPortrait',
+    sourceRel: 'assets-src/key-art/wirehead_key_art.png',
+    outputFile: 'wirehead_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'headspacePortrait',
+    sourceRel: 'assets-src/key-art/headspace_key_art.png',
+    outputFile: 'headspace_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'venus99Portrait',
+    sourceRel: 'assets-src/key-art/venus_99_key_art.png',
+    outputFile: 'venus_99_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'craniumBotPortrait',
+    sourceRel: 'assets-src/key-art/cranium_bot_key_art.png',
+    outputFile: 'cranium_bot_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'chadFramePortrait',
+    sourceRel: 'assets-src/key-art/chad_frame_key_art.png',
+    outputFile: 'chad_frame_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
+  },
+  {
+    id: 'lucianBossPortrait',
+    sourceRel: 'assets-src/key-art/lucian_boss_key_art.png',
+    outputFile: 'lucian_boss_portrait.png',
+    options: { removeDarkBackground: true, maxDimension: 512 },
   },
 ];
 
@@ -593,6 +686,18 @@ async function bakeAllSprites(): Promise<void> {
         } else if (rect === CRAWLER_FRAMES_BY_VARIANT.stinger[0]) {
           firstFrameBoundsById.set('stinger', computeSpriteBoundsFromData(cell, rect.w, rect.h));
         }
+      } else if (spec.id === 'transhumanWirehead' && fIdx === 0) {
+        firstFrameBoundsById.set('wirehead', computeSpriteBoundsFromData(cell, rect.w, rect.h));
+      } else if (spec.id === 'transhumanHeadspace' && fIdx === 0) {
+        firstFrameBoundsById.set('headspace', computeSpriteBoundsFromData(cell, rect.w, rect.h));
+      } else if (spec.id === 'transhumanVenus' && fIdx === 0) {
+        firstFrameBoundsById.set('venus_99', computeSpriteBoundsFromData(cell, rect.w, rect.h));
+      } else if (spec.id === 'transhumanCranium' && fIdx === 0) {
+        firstFrameBoundsById.set('cranium_bot', computeSpriteBoundsFromData(cell, rect.w, rect.h));
+      } else if (spec.id === 'transhumanChadFrame' && fIdx === 0) {
+        firstFrameBoundsById.set('chad_frame', computeSpriteBoundsFromData(cell, rect.w, rect.h));
+      } else if (spec.id === 'transhumanLucianOuroboros' && fIdx === 0) {
+        firstFrameBoundsById.set('lucian_boss', computeSpriteBoundsFromData(cell, rect.w, rect.h));
       }
 
       for (let ly = 0; ly < rect.h; ly++) {
@@ -670,6 +775,41 @@ async function bakeAllSprites(): Promise<void> {
           }
         : spec.options;
     applyCutoutOptions(rgba, info.width, info.height, scaledOpts);
+    if (spec.id === 'ouroborosSnake') {
+      // Flood-fill the enclosed pitch-black center hole of the circular Ouroboros snake ring
+      // so the Phase 2 Ouroboros Brain shines cleanly inside the rotating metallic ring.
+      const total = info.width * info.height;
+      const visited = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      const cx = Math.floor(info.width * 0.5);
+      const cy = Math.floor(info.height * 0.5);
+      const seed = cy * info.width + cx;
+      let head = 0;
+      let tail = 0;
+      if (Math.max(rgba[seed * 4], rgba[seed * 4 + 1], rgba[seed * 4 + 2]) <= 36) {
+        visited[seed] = 1;
+        queue[tail++] = seed;
+      }
+      while (head < tail) {
+        const u = queue[head++];
+        rgba[u * 4 + 3] = 0;
+        const ux = u % info.width;
+        const uy = (u - ux) / info.width;
+        const tryN = (n: number) => {
+          if (visited[n]) return;
+          const p = n * 4;
+          const maxC = Math.max(rgba[p], rgba[p + 1], rgba[p + 2]);
+          if (rgba[p + 3] > 0 && maxC <= 32) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          }
+        };
+        if (ux > 0) tryN(u - 1);
+        if (ux < info.width - 1) tryN(u + 1);
+        if (uy > 0) tryN(u - info.width);
+        if (uy < info.height - 1) tryN(u + info.width);
+      }
+    }
     singleBoundsById.set(spec.id, computeSpriteBoundsFromData(rgba, info.width, info.height));
 
     const outPng = await encodeRgbaPng(rgba, info.width, info.height);
@@ -686,14 +826,6 @@ async function bakeAllSprites(): Promise<void> {
     console.log(`[bake:sprites] single/${spec.id}: ${info.width}x${info.height} -> ${spec.outputFile} (${outPng.length} B)`);
   }
 
-  const fallbackBounds: SpriteBounds = {
-    topRatio: 0,
-    bottomRatio: 1,
-    leftRatio: 0,
-    rightRatio: 1,
-    centerXRatio: 0.5,
-  };
-
   const enemyCutoutBounds: Record<EnemyArchetype, SpriteBounds> = {
     larva: firstFrameBoundsById.get('larva')!,
     skitter: firstFrameBoundsById.get('skitter')!,
@@ -704,12 +836,12 @@ async function bakeAllSprites(): Promise<void> {
     feral_nurse: firstFrameBoundsById.get('feralNurseA')!,
     brute: firstFrameBoundsById.get('brute')!,
     boss: singleBoundsById.get('matriarchIntact')!,
-    wirehead: fallbackBounds,
-    headspace: fallbackBounds,
-    venus_99: fallbackBounds,
-    cranium_bot: fallbackBounds,
-    chad_frame: fallbackBounds,
-    lucian_boss: fallbackBounds,
+    wirehead: firstFrameBoundsById.get('wirehead')!,
+    headspace: firstFrameBoundsById.get('headspace')!,
+    venus_99: firstFrameBoundsById.get('venus_99')!,
+    cranium_bot: firstFrameBoundsById.get('cranium_bot')!,
+    chad_frame: firstFrameBoundsById.get('chad_frame')!,
+    lucian_boss: firstFrameBoundsById.get('lucian_boss')!,
   };
 
   const enemyPortraitBounds: Record<EnemyArchetype, SpriteBounds> = {
@@ -722,12 +854,12 @@ async function bakeAllSprites(): Promise<void> {
     feral_nurse: singleBoundsById.get('feralNursePortrait')!,
     brute: singleBoundsById.get('brutePortrait')!,
     boss: singleBoundsById.get('bossPortrait')!,
-    wirehead: fallbackBounds,
-    headspace: fallbackBounds,
-    venus_99: fallbackBounds,
-    cranium_bot: fallbackBounds,
-    chad_frame: fallbackBounds,
-    lucian_boss: fallbackBounds,
+    wirehead: singleBoundsById.get('wireheadPortrait')!,
+    headspace: singleBoundsById.get('headspacePortrait')!,
+    venus_99: singleBoundsById.get('venus99Portrait')!,
+    cranium_bot: singleBoundsById.get('craniumBotPortrait')!,
+    chad_frame: singleBoundsById.get('chadFramePortrait')!,
+    lucian_boss: singleBoundsById.get('lucianBossPortrait')!,
   };
 
   const boundsTs = `// Auto-generated by scripts/bakeSprites.ts — do not edit manually.

@@ -66,12 +66,48 @@ export const BAKED_ENEMY_CUTOUT_BOUNDS: Record<EnemyArchetype, SpriteBounds> = {
     "rightRatio": 0.9982905982905983,
     "centerXRatio": 0.5
   },
-  "wirehead": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "headspace": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "venus_99": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "cranium_bot": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "chad_frame": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "lucian_boss": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 }
+  "wirehead": {
+    "topRatio": 0.07291666666666667,
+    "bottomRatio": 0.9635416666666666,
+    "leftRatio": 0.178125,
+    "rightRatio": 0.81875,
+    "centerXRatio": 0.496875
+  },
+  "headspace": {
+    "topRatio": 0.109375,
+    "bottomRatio": 0.9322916666666666,
+    "leftRatio": 0.13125,
+    "rightRatio": 0.865625,
+    "centerXRatio": 0.496875
+  },
+  "venus_99": {
+    "topRatio": 0.0625,
+    "bottomRatio": 0.9791666666666666,
+    "leftRatio": 0.184375,
+    "rightRatio": 0.8125,
+    "centerXRatio": 0.496875
+  },
+  "cranium_bot": {
+    "topRatio": 0.11458333333333333,
+    "bottomRatio": 0.9791666666666666,
+    "leftRatio": 0.065625,
+    "rightRatio": 0.93125,
+    "centerXRatio": 0.496875
+  },
+  "chad_frame": {
+    "topRatio": 0.05113636363636364,
+    "bottomRatio": 0.9772727272727273,
+    "leftRatio": 0.09375,
+    "rightRatio": 0.903125,
+    "centerXRatio": 0.496875
+  },
+  "lucian_boss": {
+    "topRatio": 0.05113636363636364,
+    "bottomRatio": 0.9772727272727273,
+    "leftRatio": 0.209375,
+    "rightRatio": 0.790625,
+    "centerXRatio": 0.4984375
+  }
 };
 
 export const BAKED_ENEMY_PORTRAIT_BOUNDS: Record<EnemyArchetype, SpriteBounds> = {
@@ -138,10 +174,46 @@ export const BAKED_ENEMY_PORTRAIT_BOUNDS: Record<EnemyArchetype, SpriteBounds> =
     "rightRatio": 0.9978632478632479,
     "centerXRatio": 0.49893162393162394
   },
-  "wirehead": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "headspace": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "venus_99": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "cranium_bot": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "chad_frame": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 },
-  "lucian_boss": { "topRatio": 0, "bottomRatio": 1, "leftRatio": 0, "rightRatio": 1, "centerXRatio": 0.5 }
+  "wirehead": {
+    "topRatio": 0.1171875,
+    "bottomRatio": 0.8828125,
+    "leftRatio": 0.08741258741258741,
+    "rightRatio": 0.9125874125874126,
+    "centerXRatio": 0.4982517482517482
+  },
+  "headspace": {
+    "topRatio": 0.087890625,
+    "bottomRatio": 0.91015625,
+    "leftRatio": 0.09162303664921466,
+    "rightRatio": 0.9083769633507853,
+    "centerXRatio": 0.4986910994764398
+  },
+  "venus_99": {
+    "topRatio": 0.09765625,
+    "bottomRatio": 0.90234375,
+    "leftRatio": 0.09090909090909091,
+    "rightRatio": 0.9125874125874126,
+    "centerXRatio": 0.5
+  },
+  "cranium_bot": {
+    "topRatio": 0.125,
+    "bottomRatio": 0.875,
+    "leftRatio": 0.08900523560209424,
+    "rightRatio": 0.9109947643979057,
+    "centerXRatio": 0.4986910994764398
+  },
+  "chad_frame": {
+    "topRatio": 0.11328125,
+    "bottomRatio": 0.888671875,
+    "leftRatio": 0.08900523560209424,
+    "rightRatio": 0.9109947643979057,
+    "centerXRatio": 0.4986910994764398
+  },
+  "lucian_boss": {
+    "topRatio": 0.099609375,
+    "bottomRatio": 0.900390625,
+    "leftRatio": 0.0944055944055944,
+    "rightRatio": 0.9090909090909091,
+    "centerXRatio": 0.5
+  }
 };

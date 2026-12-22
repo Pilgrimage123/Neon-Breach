@@ -6,6 +6,7 @@ import { MATRIARCH_CANONICAL_HEIGHT } from './matriarchSpriteSheet';
 import { MUTDOG_CANONICAL_HEIGHT } from './mutdogSpriteSheet';
 import { SPITTER_CANONICAL_HEIGHT } from './spitterSpriteSheet';
 import { STALKER_CANONICAL_HEIGHT } from './stalkerSpriteSheet';
+import { TRANSHUMAN_CANONICAL_HEIGHT } from './transhumanSpriteSheet';
 
 export type MutantAnimationTier = 'tier_a' | 'legacy_transitional';
 export type MutantBlendPolicy = 'crisp_only' | 'spectral_cloak_only' | 'eyelid_blink_only';
@@ -24,7 +25,7 @@ export interface MutantAnimationSpec {
 export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSpec> = {
   larva: {
     archetype: 'larva',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: CRAWLER_ARCH_SCALE.larva,
     canonicalHeight: CRAWLER_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
@@ -33,7 +34,7 @@ export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSp
   },
   skitter: {
     archetype: 'skitter',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: CRAWLER_ARCH_SCALE.skitter,
     canonicalHeight: CRAWLER_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
@@ -42,7 +43,7 @@ export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSp
   },
   stinger: {
     archetype: 'stinger',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: CRAWLER_ARCH_SCALE.stinger,
     canonicalHeight: CRAWLER_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
@@ -51,7 +52,7 @@ export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSp
   },
   stalker: {
     archetype: 'stalker',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: 1.04,
     canonicalHeight: STALKER_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
@@ -96,7 +97,7 @@ export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSp
   },
   boss: {
     archetype: 'boss',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: 1.36,
     canonicalHeight: MATRIARCH_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
@@ -105,54 +106,54 @@ export const MUTANT_ANIMATION_REGISTRY: Record<EnemyArchetype, MutantAnimationSp
   },
   wirehead: {
     archetype: 'wirehead',
-    tier: 'legacy_transitional',
-    archScale: 0.92,
-    canonicalHeight: null,
+    tier: 'tier_a',
+    archScale: 0.96,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,
   },
   headspace: {
     archetype: 'headspace',
-    tier: 'legacy_transitional',
-    archScale: 0.9,
-    canonicalHeight: null,
+    tier: 'tier_a',
+    archScale: 0.92,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,
   },
   venus_99: {
     archetype: 'venus_99',
-    tier: 'legacy_transitional',
-    archScale: 1.0,
-    canonicalHeight: null,
+    tier: 'tier_a',
+    archScale: 1.04,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,
   },
   cranium_bot: {
     archetype: 'cranium_bot',
-    tier: 'legacy_transitional',
-    archScale: 1.0,
-    canonicalHeight: null,
+    tier: 'tier_a',
+    archScale: 1.04,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,
   },
   chad_frame: {
     archetype: 'chad_frame',
-    tier: 'legacy_transitional',
-    archScale: 1.28,
-    canonicalHeight: null,
+    tier: 'tier_a',
+    archScale: 1.3,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,
   },
   lucian_boss: {
     archetype: 'lucian_boss',
-    tier: 'legacy_transitional',
+    tier: 'tier_a',
     archScale: 1.36,
-    canonicalHeight: null,
+    canonicalHeight: TRANSHUMAN_CANONICAL_HEIGHT,
     nativeFacingSign: 1,
     blendPolicy: 'crisp_only',
     devLabTabId: null,

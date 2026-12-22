@@ -114,7 +114,16 @@ export function computeEnemyHitBoxes(
 
     const visualWidth = Math.max(
       40,
-      size * (isCrawlerArchetype(arch) ? 0.78 : arch === 'brute' ? 0.94 : arch === 'stalker' ? 0.8 : 0.74),
+      size *
+        (isCrawlerArchetype(arch)
+          ? 0.78
+          : arch === 'brute' || arch === 'chad_frame'
+            ? 0.94
+            : arch === 'boss' || arch === 'lucian_boss'
+              ? 0.88
+              : arch === 'stalker'
+                ? 0.8
+                : 0.74),
     );
     const visualHeight = Math.max(44, size * Math.min(0.95, bottomRatio));
 

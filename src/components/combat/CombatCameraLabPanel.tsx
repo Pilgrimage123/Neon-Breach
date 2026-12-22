@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import type { CharacterId } from '../../engine/types';
 import type { CombatPresentationConfig } from './combatPresentationConfig';
 import type { CameraLabTriggerKind } from './combatDevLabsTypes';
@@ -36,13 +36,21 @@ export function CombatCameraLabPanel({
   onReset,
   onClose,
 }: CombatCameraLabPanelProps) {
+  const [dockSide, setDockSide] = useState<'center' | 'right' | 'left'>('center');
+  const dockClass =
+    dockSide === 'center'
+      ? 'right-2 bottom-2 md:right-auto md:bottom-auto md:left-[42%] md:top-10 md:-translate-x-1/2'
+      : dockSide === 'right'
+        ? 'right-2 bottom-2'
+        : 'left-2 bottom-2';
+
   return (
     <div
       role="region"
       data-testid="camera-lab-panel"
       aria-label="Combat Action Camera & Cut-In Lab"
       onClick={(e) => e.stopPropagation()}
-      className="aaa-charcoal-surface pointer-events-auto absolute left-2 bottom-2 z-30 w-[332px] max-w-[calc(100vw-16px)] max-h-[calc(100%-8px)] overflow-y-auto sm:w-[376px] rounded-xl border border-cyan-400/65 bg-[#0B121E]/95 p-2.5 text-[10px] font-mono-tabular text-slate-100 shadow-2xl"
+      className={`aaa-charcoal-surface pointer-events-auto absolute ${dockClass} z-30 w-[312px] max-w-[calc(100vw-16px)] max-h-[calc(100%-12px)] overflow-y-auto sm:w-[348px] rounded-xl border border-cyan-400/65 bg-[#0B121E]/95 p-2.5 text-[10px] font-mono-tabular text-slate-100 shadow-2xl`}
     >
       <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-1.5">
         <div className="flex items-center gap-1.5">
@@ -96,6 +104,19 @@ export function CombatCameraLabPanel({
               ◈ Art
             </button>
           )}
+          <button
+            type="button"
+            data-testid="camera-lab-dock-btn"
+            title="Cycle panel dock position"
+            onClick={() =>
+              setDockSide((prev) =>
+                prev === 'center' ? 'right' : prev === 'right' ? 'left' : 'center',
+              )
+            }
+            className="rounded border border-white/15 bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-cyan-200 hover:text-white cursor-pointer"
+          >
+            ⇄
+          </button>
           <button
             type="button"
             data-testid="camera-lab-reset-btn"

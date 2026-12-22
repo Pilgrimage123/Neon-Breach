@@ -62,12 +62,12 @@ export function stepFeralNurseCombatSyncBranch(
       if (p >= 0.44 && !state.impactFired) {
         state.impactFired = true;
         out.pierceImpactTriggered = true;
-        applyFeralNurseSquash(state, 1.28, 0.75, 1.3, -1.4);
+        applyFeralNurseSquash(state, 1.34, 0.70, 1.8, -1.9);
       }
       // Forward surgical lunge: positive local dx bends spine LEFT (toward Hero) under facingSign = -1
-      out.deform.hips = { dx: 3.8 * deformScale, dy: 1.8 * deformScale, rotRad: 0.045 * deformScale, scaleX: 1.05 };
-      out.deform.chest = { dx: 10.0 * deformScale, dy: 2.2 * deformScale, rotRad: 0.105 * deformScale, scaleX: 1.06 };
-      out.deform.head = { dx: 12.0 * deformScale, dy: 1.4 * deformScale, rotRad: 0.105 * deformScale, scaleX: 1.03 };
+      out.deform.hips = { dx: 5.5 * deformScale, dy: 2.4 * deformScale, rotRad: 0.065 * deformScale, scaleX: 1.07 };
+      out.deform.chest = { dx: 14.5 * deformScale, dy: 3.2 * deformScale, rotRad: 0.145 * deformScale, scaleX: 1.09 };
+      out.deform.head = { dx: 18.0 * deformScale, dy: 2.2 * deformScale, rotRad: 0.145 * deformScale, scaleX: 1.05 };
     }
   } else if (sample.mode === 'cloakCast' || sample.mode === 'opticalCloak') {
     const ci = out.cloakIntensity;
@@ -116,12 +116,12 @@ export function stepFeralNurseCombatSyncBranch(
     out.deform.chest = { dx: 2.2 * deformScale, dy: 1.6 * deformScale, rotRad: 0.03 * deformScale, scaleX: 1.03 + brace * 0.015 };
     out.deform.head = { dx: 1.8 * deformScale, dy: 1.0 * deformScale, rotRad: 0.02 * deformScale, scaleX: 1.01 };
   } else if (!combatSync.dead) {
-    const breath = Math.sin(nowSec * 2.6);
-    const chestHeave = Math.sin(nowSec * 2.6 - 0.35);
-    const headNod = Math.sin(nowSec * 2.6 - 0.68);
-    out.deform.hips = { dx: breath * 0.55 * deformScale, dy: -breath * 0.65 * deformScale, rotRad: breath * 0.007 * deformScale, scaleX: 1 + breath * 0.008 };
-    out.deform.chest = { dx: chestHeave * 1.45 * deformScale, dy: -chestHeave * 1.75 * deformScale, rotRad: chestHeave * 0.016 * deformScale, scaleX: 1 + chestHeave * 0.018 };
-    out.deform.head = { dx: headNod * 1.95 * deformScale, dy: -headNod * 2.05 * deformScale, rotRad: headNod * 0.022 * deformScale, scaleX: 1 };
+    const breath = Math.sin(nowSec * 3.2);
+    const chestHeave = Math.sin(nowSec * 3.2 - 0.35);
+    const headNod = Math.sin(nowSec * 3.2 - 0.68);
+    out.deform.hips = { dx: breath * 1.15 * deformScale, dy: -breath * 1.25 * deformScale, rotRad: breath * 0.015 * deformScale, scaleX: 1 + breath * 0.018 };
+    out.deform.chest = { dx: chestHeave * 2.85 * deformScale, dy: -chestHeave * 3.15 * deformScale, rotRad: chestHeave * 0.032 * deformScale, scaleX: 1 + chestHeave * 0.034 };
+    out.deform.head = { dx: headNod * 3.85 * deformScale, dy: -headNod * 3.65 * deformScale, rotRad: headNod * 0.042 * deformScale, scaleX: 1 };
     state.impactFired = false;
     state.cloakPulseFired = false;
     state.ichorBurstFired = false;
